@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tes Kemampuan Akademik / TKA</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+   
+    .big-btn {
+      display: inline-block;
+      width: 250px;
+      padding: 20px;
+      margin: 15px;
+      font-size: 20px;
+      font-weight: bold;
+      background: linear-gradient(135deg, #ff9ec4, #f48fb1);
+      color: white;
+      border-radius: 18px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: all 0.3s ease;
+      border: none;
+    }
+
+    .big-btn:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    .menu {
+      display: none;
+      margin-top: 15px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 15px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      max-width: 600px;
+      margin-left: auto;
+      margin-right: auto;
+      animation: fadeIn 0.4s ease-in-out;
+    }
+
+    /* Animasi */
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-10px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .menu a {
+      display: inline-block;
+      margin: 10px;
+      padding: 12px 20px;
+      background: #f8bcd9;
+      color: #6d8e5b;
+      font-weight: bold;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      text-shadow:
+      2px 2px 0 #f6f4ce,
+      -2px 2px 0 #f6f4ce,
+      2px -2px 0 #f6f4ce,
+      -2px -2px 0 #f6f4ce,
+      0 2px 0 #f6f4ce,
+      2px 0 0 #f6f4ce,
+      0 -2px 0 #f6f4ce,
+      -2px 0 0 #f6f4ce;
+    }
+
+    .menu a:hover {
+      background: #ff9ec4;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .button-container {
+     display: flex;
+     justify-content: center;
+     align-items: center; 
+     margin-top: 15px;     
+     gap: 15px;         
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Web Belajar - TKA</h1>
+  <div class="header-actions">
+    <a href="index.html" class="login-btn">Beranda</a>
+  </div>
+</header>
+
+  <div class="button-container">
+  <button class="big-btn" onclick="toggleMenu('wajib')">📘 Mata Pelajaran Wajib</button>
+  <button class="big-btn" onclick="toggleMenu('pilihan')">📚 Mata Pelajaran Pilihan</button>
+</div>
+
+  <div id="menu-wajib" class="menu">
+    <a href="bahasa_indonesia.html">Bahasa Indonesia</a>
+    <a href="matematika.html">Matematika</a>
+    <a href="bahasa_inggris.html">Bahasa Inggris</a>
+  </div>
+
+  <div id="menu-pilihan" class="menu">
+    <a href="biologi.html">Biologi</a>
+    <a href="fisika.html">Fisika</a>
+    <a href="kimia.html">Kimia</a>
+    <a href="sejarah.html">Sejarah</a>
+    <a href="pkn.html">PKN</a>
+    <a href="ekonomi.html">Ekonomi</a>
+    <a href="sosiologi.html">Sosiologi</a>
+    <a href="geografi.html">Geografi</a>
+    <a href="antropologi.html">Antropologi</a>
+    <a href="bahasa_arab.html">Bahasa Arab</a>
+    <a href="bahasa_prancis.html">Bahasa Prancis</a>
+    <a href="bahasa_jerman.html">Bahasa Jerman</a>
+  </div>
+
+  <script>
+    function toggleMenu(type) {
+      const menuWajib = document.getElementById("menu-wajib");
+      const menuPilihan = document.getElementById("menu-pilihan");
+
+      if (type === "wajib") {
+        menuWajib.style.display = menuWajib.style.display === "block" ? "none" : "block";
+        menuPilihan.style.display = "none";
+      } else {
+        menuPilihan.style.display = menuPilihan.style.display === "block" ? "none" : "block";
+        menuWajib.style.display = "none";
+      }
+    }
+  </script>
+
+<footer>
+  <div class="footer-menu">
+    
+    <a href="index.html" class="footer-item">
+      <div class="icon-circle">
+        <img src="icons/home.png" alt="Beranda">
+      </div>
+      <span>Beranda</span>
+    </a>
+    
+    <a href="pages/leaderboard.html" class="footer-item">
+      <div class="icon-circle">
+        <img src="icons/rank.png" alt="Leaderboard">
+      </div>
+      <span>Leaderboard</span>
+    </a>
+    
+    <a href="pages/tryout.html" class="footer-item">
+      <div class="icon-circle">
+        <img src="icons/test.png" alt="Try Out">
+      </div>
+      <span>Try Out</span>
+    </a>
+    
+    <a href="pages/tracker.html" class="footer-item">
+      <div class="icon-circle">
+        <img src="icons/tracker.png" alt="Tracker">
+      </div>
+      <span>Tracker</span>
+    </a>
+    
+  </div>
+</footer>
+</body>
+</html>

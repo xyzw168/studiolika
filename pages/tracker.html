@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riwayat & Pelacak Kemajuan | Studiolika</title>
+  
+  <link rel="stylesheet" href="../style.css"> 
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  
+  <style>
+    /* STYLE KHUSUS TRACKER */
+    .tracker-container {
+        padding: 30px;
+        max-width: 900px;
+        margin: 20px auto;
+        background: #fff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+    .tracker-container h2 {
+        color: #6d8e5b;
+        text-align: center;
+        margin-bottom: 25px;
+        font-size: 28px;
+    }
+
+    /* Statistik Ringkasan - Disesuaikan untuk 4 item */
+    .stats-summary {
+        display: flex;
+        justify-content: space-around;
+        gap: 15px; 
+        margin-bottom: 30px;
+        padding: 15px; 
+        background-color: #f6f4ce; 
+        border-radius: 8px;
+        flex-wrap: wrap; 
+    }
+    .stat-item {
+        text-align: center;
+        /* Fleksibel, tapi minimal 200px jika memungkinkan */
+        flex: 1 1 200px; 
+        padding: 10px;
+    }
+    .stat-item h3 {
+        font-size: 30px; 
+        color: #f8bcd9; 
+        margin-bottom: 5px;
+        font-weight: 700;
+    }
+    .stat-item p {
+        font-size: 14px; 
+        color: #333;
+        font-weight: 600;
+    }
+    
+    /* Tabel Riwayat (Digunakan untuk semua tabel) */
+    .history-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 10px;
+    }
+    .history-table th, .history-table td {
+        padding: 12px 15px;
+        text-align: left;
+        border-bottom: 1px solid #eee;
+    }
+    .history-table th {
+        background-color: #f8bcd9; 
+        color: #333;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+    .history-table tr:nth-child(even) {
+        background-color: #f9f9f9;
+    }
+    .history-table tr:hover {
+        background-color: #f6f4ce;
+    }
+  </style>
+</head>
+<body>
+<header>
+  <h1>Riwayat & Tracker</h1>
+  <div class="header-actions">
+    <a href="../index.html" class="login-btn">← Beranda</a> 
+    <a href="../login.html" class="login-btn">Login / Register</a>
+  </div>
+</header>
+
+<main>
+  <div class="tracker-container">
+    <h2>Pelacak Kemajuan Belajar Anda di Studiolika</h2>
+    
+    <div class="stats-summary">
+        <div class="stat-item">
+            <h3>0</h3> 
+            <p>Materi Selesai (Bab)</p>
+        </div>
+        <div class="stat-item">
+            <h3>0</h3> 
+            <p>Kuis/Tryout Selesai</p>
+        </div>
+        <div class="stat-item">
+            <h3>0 Jam</h3>
+            <p>Total Waktu Belajar</p>
+        </div>
+        <div class="stat-item">
+            <h3>0%</h3>
+            <p>Rata-rata Skor Kuis</p>
+        </div>
+    </div>
+    
+    
+    <h3 style="margin-bottom: 15px; color: #6d8e5b; margin-top: 40px;">Log Waktu Belajar Harian</h3>
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th style="width: 25%;">Tanggal</th>
+                <th style="width: 35%;">Durasi</th>
+                <th style="width: 40%;">Aktivitas Terakhir</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="3" style="text-align: center; color: #777;">
+                    Data waktu belajar (dicatat otomatis saat Anda menyelesaikan materi atau kuis).
+                </td>
+            </tr>
+            </tbody>
+    </table>
+
+    
+    <h3 style="margin-bottom: 15px; color: #6d8e5b; margin-top: 40px;">Riwayat Materi Selesai</h3>
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>Tanggal Selesai</th>
+                <th>Mata Pelajaran</th>
+                <th>Topik/Bab</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="3" style="text-align: center; color: #777;">
+                    Riwayat materi yang telah Anda tandai 'Selesai' akan muncul di sini.
+                </td>
+            </tr>
+            </tbody>
+    </table>
+    
+    <h3 style="margin-bottom: 15px; color: #6d8e5b; margin-top: 40px;">Riwayat Kuis & Try Out</h3>
+    <table class="history-table">
+        <thead>
+            <tr>
+                <th>Tanggal</th>
+                <th>Tipe Soal</th>
+                <th>Subjek/Topik</th>
+                <th>Skor</th>
+                <th>Detail</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td colspan="5" style="text-align: center; color: #777;">
+                    Data riwayat kuis akan muncul di sini setelah Anda mengerjakan kuis atau tryout.
+                </td>
+            </tr>
+            </tbody>
+    </table>
+    
+    <div style="text-align: center; margin-top: 40px;">
+        <a href="tryout.html" class="btn" style="width: auto; padding: 10px 25px; background-color: #f8bcd9; color: #333; font-weight: 700;">Mulai Belajar/Latihan Sekarang →</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <div class="footer-menu">
+    
+    <a href="../index.html" class="footer-item">
+      <div class="icon-circle">
+        <img src="../icons/home.png" alt="Beranda">
+      </div>
+      <span>Beranda</span>
+    </a>
+    
+    <a href="leaderboard.html" class="footer-item">
+      <div class="icon-circle">
+        <img src="../icons/rank.png" alt="Leaderboard">
+      </div>
+      <span>Leaderboard</span>
+    </a>
+    
+    <a href="tryout.html" class="footer-item">
+      <div class="icon-circle">
+        <img src="../icons/test.png" alt="Try Out">
+      </div>
+      <span>Try Out</span>
+    </a>
+    
+    <a href="tracker.html" class="footer-item">
+      <div class="icon-circle">
+        <img src="../icons/tracker.png" alt="Tracker">
+      </div>
+      <span>Tracker</span>
+    </a>
+    
+  </div>
+</footer>
+</body>
+</html>

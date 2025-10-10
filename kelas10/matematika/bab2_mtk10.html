@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1: Eksponen dan Logaritma</title>
+    
+    <link rel="stylesheet" href="../../style.css"> 
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script type="text/javascript" id="MathJax-script" async
+        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
+    </script>
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']] 
+            }
+        };
+    </script>
+    <style>
+        /* (Style CSS khusus materi bab 1 dihilangkan untuk mempersingkat kode) */
+        .materi-container { padding: 20px; max-width: 900px; margin: 20px auto; background: #fff; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        .video-section { margin-bottom: 30px; }
+        .two-column-ringkasan { display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap; }
+        .kolom { flex: 1; min-width: 300px; background-color: #f6f4ce; padding: 20px; border-radius: 10px; border: 1px solid #ffe082; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
+        .contoh-soal p { background: #e0f2f1; padding: 10px; border-radius: 5px; margin-bottom: 10px; }
+        .navigasi-materi { margin-top: 40px; display: flex; justify-content: space-between; align-items: center; }
+        .nav-btn { padding: 10px 20px; background-color: #f8bcd9; color: #333; text-decoration: none; border-radius: 5px; font-weight: 600; transition: background-color 0.2s; }
+        /* Style Tambahan untuk Footer */
+        footer { position: fixed; bottom: 0; width: 100%; background-color: #6d8e5b; box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1); z-index: 1000; }
+        .footer-menu { display: flex; justify-content: space-around; max-width: 600px; margin: 0 auto; padding: 10px 0; }
+        .footer-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: white; font-size: 0.8em; }
+        .icon-circle { background-color: white; border-radius: 50%; padding: 5px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 3px; }
+        .icon-circle img { width: 25px; height: 25px; }
+    </style>
+    
+</head>
+<body>
+<header>
+    <h1>Bab 1: Eksponen dan Logaritma</h1>
+    <div class="header-actions">
+        <a href="../matematika_kelas_10.php" class="login-btn">← Daftar Bab</a> 
+        <a href="../../login.html" class="login-btn">Login / Register</a>
+    </div>
+</header>
+
+<main>
+    <div class="materi-container">
+        
+        <div class="video-section">
+            <h3>Video Pembelajaran: Eksponen dan Logaritma</h3>
+            <iframe 
+                width="100%" 
+                height="450" 
+                src="https://www.youtube.com/embed/lScgN1qnirY?si=67wgzyh_XMdQvjee" 
+                title="Sifat - sifat eksponen, Matematika kelas 10 kurikulum merdeka" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <h2>Ringkasan Materi</h2>
+        <div class="two-column-ringkasan">
+            
+            <div class="kolom">
+                <h3>Ringkasan Materi Eksponen</h3>
+                
+                <h4>1. Pengertian Eksponen</h4>
+                <p>Eksponen adalah cara singkat untuk menuliskan perkalian berulang suatu bilangan.</p>
+                <p><strong>Bentuk Umum:</strong> $a^n$</p>
+                <ul>
+                    <li>$a$ adalah **basis** atau bilangan pokok.</li>
+                    <li>$n$ adalah **eksponen** atau pangkat.</li>
+                </ul>
+                <p>Contoh: $2^3$ (dibaca "dua pangkat tiga") berarti $2 \times 2 \times 2 = 8$.</p>
+                
+                <h4>2. Jenis-jenis Eksponen</h4>
+                <ul>
+                    <li>Pangkat Bilangan Asli (Positif): Contoh: $5^4$.</li>
+                    <li>Pangkat Nol: $a^0 = 1$ (dengan $a \ne 0$).</li>
+                    <li>Pangkat Bulat Negatif: $a^{-n} = \frac{1}{a^n}$ (dengan $a \ne 0$).</li>
+                    <li>Pangkat Rasional (Pecahan): $a^{\frac{m}{n}} = \sqrt[n]{a^m}$.</li>
+                </ul>
+                
+                <h4>3. Sifat-sifat Operasi Eksponen</h4>
+                <ul>
+                    <li>Perkalian: $a^m \times a^n = a^{m+n}$.</li>
+                    <li>Pembagian: $\frac{a^m}{a^n} = a^{m-n}$.</li>
+                    <li>Perpangkatan: $(a^m)^n = a^{mn}$.</li>
+                    <li>Perkalian Basis Berbeda: $(ab)^m = a^m b^m$.</li>
+                    <li>Pembagian Basis Berbeda: $(\frac{a}{b})^m = \frac{a^m}{b^m}$ (dengan $b \ne 0$).</li>
+                </ul>
+                
+                <h4>4. Aplikasi Eksponen</h4>
+                <ul>
+                    <li>Persamaan Eksponen: Digunakan untuk menyelesaikan persamaan di mana variabelnya ada di posisi pangkat. Contoh: Jika $a^{f(x)} = a^{g(x)}$, maka $f(x) = g(x)$.</li>
+                    <li>Fungsi Eksponen: Digunakan untuk memodelkan pertumbuhan atau peluruhan, seperti pertumbuhan populasi.</li>
+                </ul>
+            </div>
+            
+            <div class="kolom">
+                <h3>Ringkasan Materi Logaritma</h3>
+                
+                <p>Logaritma adalah kebalikan dari eksponen. Berfungsi untuk mencari pangkat (eksponen) dari suatu bilangan pokok (basis) hingga menghasilkan nilai tertentu.</p>
+                
+                <p><strong>Bentuk Umum Logaritma:</strong></p>
+                $$^a\log b = c \iff a^c = b$$
+                <ul>
+                    <li>$a$: basis atau bilangan pokok, dengan syarat $a>0$ dan $a \ne 1$.</li>
+                    <li>$b$: numerus (bilangan yang dicari logaritmanya), dengan syarat $b>0$.</li>
+                    <li>$c$: hasil logaritma.</li>
+                </ul>
+                
+                <h4>Sifat-sifat Logaritma</h4>
+                <ul>
+                    <li>Sifat perkalian: $^a\log(x \cdot y) = ^a\log x + ^a\log y$.</li>
+                    <li>Sifat pembagian: $^a\log (\frac{x}{y}) = ^a\log x - ^a\log y$.</li>
+                    <li>Sifat perpangkatan: $^a\log x^n = n \cdot ^a\log x$.</li>
+                    <li>Sifat perubahan basis: $^a\log x = \frac{^p\log x}{^p\log a}$ atau $^a\log x = \frac{1}{^x\log a}$.</li>
+                    <li>Sifat identitas: $^a\log a = 1$.</li>
+                    <li>Sifat numerus 1: $^a\log 1 = 0$.</li>
+                    <li>Sifat kebalikan basis-numerus: $^a\log b \cdot ^b\log a = 1$.</li>
+                    <li>Sifat pangkat logaritma: $a^{^a\log b} = b$.</li>
+                </ul>
+                
+                <h4>Contoh Soal Logaritma</h4>
+                <div class="contoh-soal">
+                    <p><strong>Contoh 1:</strong> Hitunglah nilai dari $^2\log 8$.</p>
+                    <p>Penyelesaian: Kita tahu bahwa $2^3 = 8$. Jadi, $^2\log 8 = 3$.</p>
+                </div>
+                
+                <h4>Manfaat Logaritma</h4>
+                <ul>
+                    <li>Menghitung laju pertumbuhan (biologi dan ekonomi).</li>
+                    <li>Mengukur tingkat intensitas (skala Richter, desibel).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="navigasi-materi">
+            <a href="kuis_bab1_mtk10.php" class="nav-btn" style="background-color: #6d8e5b; color: white;">Latihan Soal Bab 1 →</a>
+            
+            <a href="bab2_mtk10.php" class="nav-btn">Bab Selanjutnya →</a>
+        </div>
+        
+    </div>
+</main>
+
+<footer>
+  <div class="footer-menu">
+    
+    <a href="../../index.html" class="footer-item">
+      <div class="icon-circle">
+        <img src="../../icons/home.png" alt="Beranda">
+      </div>
+      <span>Beranda</span>
+    </a>
+    
+    <a href="../../pages/leaderboard.html" class="footer-item">
+      <div class="icon-circle">
+        <img src="../../icons/rank.png" alt="Leaderboard">
+      </div>
+      <span>Leaderboard</span>
+    </a>
+    
+    <a href="../../pages/tryout.html" class="footer-item">
+      <div class="icon-circle">
+        <img src="../../icons/test.png" alt="Try Out">
+      </div>
+      <span>Try Out</span>
+    </a>
+    
+    <a href="../../pages/tracker.html" class="footer-item">
+      <div class="icon-circle">
+        <img src="../../icons/history.png" alt="Riwayat">
+      </div>
+      <span>Riwayat</span>
+    </a>
+  </div>
+</footer>
+
+<script src="../../script.js"></script>
+</body>
+</html>
