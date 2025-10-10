@@ -12,230 +12,242 @@
         src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
     </script>
     <script>
+        // Menggunakan double backslash (\\) di dalam string JavaScript 
+        // agar sintaks escape MathJax (\( dan \)) terbaca benar.
         MathJax = {
             tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']] 
+                // Konfigurasi agar MathJax mengenali rumus yang diapit tanda $ (inline)
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                // Konfigurasi untuk rumus di baris terpisah (display math)
+                displayMath: [['$$', '$$'], ['\\[', '\\]']] 
             }
         };
     </script>
     <style>
-        /* CSS KHUSUS MATERI BAB */
-        .materi-container { padding: 20px; max-width: 900px; margin: 20px auto; background: #fff; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+        /* STYLE KHUSUS MATERI BAB 2 */
+        .materi-container {
+            padding: 20px;
+            max-width: 900px;
+            margin: 20px auto;
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
         .video-section { margin-bottom: 30px; }
-        .two-column-ringkasan { display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap; }
-        .kolom { flex: 1; min-width: 300px; background-color: #f6f4ce; padding: 20px; border-radius: 10px; border: 1px solid #ffe082; box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05); }
-        .contoh-soal p { background: #e0f2f1; padding: 10px; border-radius: 5px; margin-bottom: 10px; }
+        .video-section h3 { color: #6d8e5b; margin-bottom: 10px; border-bottom: 2px solid #f6f4ce; padding-bottom: 5px; }
+        .two-column-ringkasan {
+            display: flex;
+            gap: 30px; 
+            margin-top: 30px;
+            flex-wrap: wrap; 
+        }
+        .kolom {
+            flex: 1; 
+            min-width: 300px; 
+            background-color: #f6f4ce; 
+            padding: 20px; 
+            border-radius: 10px; 
+            border: 1px solid #ffe082; 
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        .kolom h3 {
+            border-bottom: 2px solid #f8bcd9; 
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            color: #6d8e5b; 
+            font-size: 1.3em;
+        }
+        .kolom ul {
+            margin-left: 20px;
+            padding-left: 0;
+        }
+        .kolom ul li {
+            margin-bottom: 8px;
+        }
+        .contoh-soal p {
+            background: #e0f2f1; 
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
         .navigasi-materi { margin-top: 40px; display: flex; justify-content: space-between; align-items: center; }
         .nav-btn { padding: 10px 20px; background-color: #f8bcd9; color: #333; text-decoration: none; border-radius: 5px; font-weight: 600; transition: background-color 0.2s; }
-        .video-wrapper { margin-bottom: 25px; padding-bottom: 10px; border-bottom: 1px solid #eee;}
-        .video-wrapper:last-child { border-bottom: none; }
-        /* Style untuk Responsive Video Embed */
-        .video-responsive {
-            overflow: hidden;
-            padding-bottom: 56.25%; /* Ratio 16:9 */
-            position: relative;
-            height: 0;
-        }
-        .video-responsive iframe {
-            left: 0;
-            top: 0;
-            height: 100%;
-            width: 100%;
-            position: absolute;
-        }
-
-        /* STYLE FOOTER STATIS (Warna Pink #f8bcd9) */
-        footer { 
-            position: fixed; 
-            bottom: 0; 
-            width: 100%; 
-            background-color: #f8bcd9; 
-            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1); 
-            z-index: 1000; 
-        }
-        .footer-menu { display: flex; justify-content: space-around; max-width: 600px; margin: 0 auto; padding: 10px 0; }
-        .footer-item { display: flex; flex-direction: column; align-items: center; text-decoration: none; color: #333; font-size: 0.8em; } 
-        .icon-circle { background-color: white; border-radius: 50%; padding: 5px; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; margin-bottom: 3px; }
-        .icon-circle img { width: 25px; height: 25px; }
-        .footer-item span { color: #333; } 
+        .nav-btn:hover { background-color: #f6f4ce; }
         
-        /* Tambahkan style untuk tombol navigasi ke Bab Sebelumnya */
-        .nav-btn.prev-bab {
-             background-color: #f6f4ce; 
-             border: 1px solid #e0e0e0;
+        @media (min-width: 900px) {
+            main {
+                margin-left: 150px; 
+                padding-top: 100px; 
+            }
         }
     </style>
+    
 </head>
 <body>
 <header>
     <h1>Bab 2: Barisan dan Deret</h1>
     <div class="header-actions">
-        <a href="../matematika_kelas_10.html" class="login-btn">← Daftar Bab</a> 
-        <a href="../../login.html" class="login-btn">Login / Register</a>
+        <a href="../../matematika_kelas_10.html" class="login-btn">← Daftar Bab</a> 
+        <a href="../../login.html" class="login-btn">
+            Profil Saya
+        </a>
     </div>
 </header>
 
 <main>
     <div class="materi-container">
         
-        <div class="video-section">
-            <h2>Video Pembelajaran</h2>
-            
-            <div class="video-wrapper">
-                <h3>Part 1: Barisan Aritmatika & Dasar-dasar</h3>
-                <div class="video-responsive">
-                    <iframe 
-                        src="https://www.youtube.com/embed/-K5ZRuJowTA" 
-                        title="Part 1: Barisan Aritmatika & Dasar-dasar" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
-
-            <div class="video-wrapper">
-                <h3>Part 2: Deret Aritmatika & Aplikasi Soal</h3>
-                <div class="video-responsive">
-                    <iframe 
-                        src="https://www.youtube.com/embed/pSBp-cMFjGI" 
-                        title="Part 2: Deret Aritmatika & Aplikasi Soal" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
-
-            <div class="video-wrapper">
-                <h3>Part 3: Barisan Geometri & Rasio</h3>
-                <div class="video-responsive">
-                    <iframe 
-                        src="https://www.youtube.com/embed/9N5_22wGnL0" 
-                        title="Part 3: Barisan Geometri & Rasio" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
-
-            <div class="video-wrapper">
-                <h3>Part 4: Deret Geometri & Tak Hingga</h3>
-                <div class="video-responsive">
-                    <iframe 
-                        src="https://www.youtube.com/embed/iQqN-m3VSEA" 
-                        title="Part 4: Deret Geometri & Tak Hingga" 
-                        frameborder="0" 
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                        allowfullscreen>
-                    </iframe>
-                </div>
-            </div>
-        </div>
+        <h2>📺 Video Pembelajaran Barisan dan Deret (4 Video)</h2>
         
-        <hr style="border: 0; height: 1px; background-image: linear-gradient(to right, rgba(0, 0, 0, 0), #f8bcd9, rgba(0, 0, 0, 0)); margin: 30px 0;">
+        <div class="video-section">
+            <h3>1. Pengenalan Barisan dan Deret Aritmetika</h3>
+            <iframe 
+                width="100%" 
+                height="450" 
+                src="https://www.youtube.com/embed/JkSlJZjKmkI" 
+                title="Barisan dan Deret Aritmatika - Kelas 10" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="video-section">
+            <h3>2. Barisan dan Deret Geometri (Konsep Dasar)</h3>
+            <iframe 
+                width="100%" 
+                height="450" 
+                src="https://www.youtube.com/embed/zyglN6v6ID8" 
+                title="Barisan dan Deret Geometri | Kelas 10 Kurikulum Merdeka" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="video-section">
+            <h3>3. Pembeda Aritmetika dan Geometri (Ringkas)</h3>
+            <iframe 
+                width="100%" 
+                height="450" 
+                src="https://www.youtube.com/embed/Z-ZAtxr_kxs" 
+                title="BELAJAR BARISAN DAN DERET GEOMETRI DALAM 10 MENIT!" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <div class="video-section">
+            <h3>4. Contoh Soal Aplikasi Barisan Aritmetika</h3>
+            <iframe 
+                width="100%" 
+                height="450" 
+                src="https://www.youtube.com/embed/uDLAn0wu0ow" 
+                title="Barisan dan Deret Aritmatika - Aplikasi" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
 
         <h2>Ringkasan Materi</h2>
         <div class="two-column-ringkasan">
             
             <div class="kolom">
-                <h3>Barisan & Deret Aritmatika</h3>
+                <h3>📚 Barisan dan Deret Aritmetika</h3>
                 
-                <h4>1. Barisan Aritmatika</h4>
-                <p>Barisan bilangan di mana selisih antara suku yang berurutan selalu tetap (disebut **beda**, disimbolkan $b$).</p>
+                <h4>1. Barisan Aritmetika ($U_n$)</h4>
+                <p>Barisan yang memiliki selisih (**beda**, $b$) antara dua suku yang berurutan selalu **tetap**.</p>
                 <p><strong>Rumus Suku ke-$n$:</strong></p>
                 $$U_n = a + (n-1)b$$
                 <ul>
                     <li>$a$: Suku pertama ($U_1$).</li>
-                    <li>$b$: Beda ($U_n - U_{n-1}$).</li>
+                    <li>$b$: Beda (selisih), dihitung $b = U_n - U_{n-1}$.</li>
                 </ul>
                 
-                <h4>2. Deret Aritmatika</h4>
-                <p>Jumlah dari semua suku-suku pada barisan aritmatika.</p>
-                <p><strong>Rumus Jumlah Suku ke-$n$ ($S_n$):</strong></p>
+                <h4>2. Deret Aritmetika ($S_n$)</h4>
+                <p>Deret adalah jumlah dari suku-suku pada barisan aritmetika.</p>
+                <p><strong>Rumus Jumlah $n$ Suku Pertama:</strong></p>
                 $$S_n = \frac{n}{2}(a + U_n) \quad \text{atau} \quad S_n = \frac{n}{2}(2a + (n-1)b)$$
                 
-                <h4>Contoh Soal Aritmatika</h4>
+                <h4>Contoh Aritmetika</h4>
                 <div class="contoh-soal">
-                    <p><strong>Contoh 1:</strong> Tentukan suku ke-5 dari barisan 2, 5, 8, 11, ...</p>
-                    <p>Penyelesaian: $a=2$, $b=3$. $U_5 = 2 + (5-1)3 = 2 + 12 = 14$.</p>
+                    <p>Barisan: $2, 5, 8, 11, \dots$</p>
+                    <p>Suku pertama $a=2$. Beda $b = 5-2 = 3$.</p>
+                    <p>Suku ke-10 ($U_{10}$): $U_{10} = 2 + (10-1)3 = 2 + 27 = 29$.</p>
                 </div>
             </div>
             
             <div class="kolom">
-                <h3>Barisan & Deret Geometri</h3>
+                <h3>🚀 Barisan dan Deret Geometri</h3>
                 
-                <h4>1. Barisan Geometri</h4>
-                <p>Barisan bilangan di mana perbandingan (rasio) antara suku yang berurutan selalu tetap (disebut **rasio**, disimbolkan $r$).</p>
+                <h4>1. Barisan Geometri ($U_n$)</h4>
+                <p>Barisan yang memiliki perbandingan (**rasio**, $r$) antara dua suku yang berurutan selalu **tetap**.</p>
                 <p><strong>Rumus Suku ke-$n$:</strong></p>
-                $$U_n = a \cdot r^{n-1}$$
+                $$U_n = ar^{n-1}$$
                 <ul>
                     <li>$a$: Suku pertama ($U_1$).</li>
-                    <li>$r$: Rasio ($\frac{U_n}{U_{n-1}}$).</li>
+                    <li>$r$: Rasio (perbandingan), dihitung $r = \frac{U_n}{U_{n-1}}$.</li>
                 </ul>
                 
-                <h4>2. Deret Geometri</h4>
-                <p>Jumlah dari semua suku-suku pada barisan geometri.</p>
-                <p><strong>Rumus Jumlah Suku ke-$n$ ($S_n$):</strong></p>
-                $$S_n = \frac{a(r^n - 1)}{r - 1} \quad \text{untuk } r > 1$$
-                $$S_n = \frac{a(1 - r^n)}{1 - r} \quad \text{untuk } r < 1$$
+                <h4>2. Deret Geometri ($S_n$)</h4>
+                <p>Deret adalah jumlah dari suku-suku pada barisan geometri.</p>
+                <p><strong>Rumus Jumlah $n$ Suku Pertama:</strong></p>
+                $$S_n = \frac{a(r^n - 1)}{r - 1} \quad \text{(untuk } r > 1 \text{)} \quad \text{atau} \quad S_n = \frac{a(1 - r^n)}{1 - r} \quad \text{(untuk } r < 1 \text{)}$$
                 
-                <h4>Deret Geometri Tak Hingga</h4>
-                <p>Jumlah deret geometri yang memiliki rasio $|r| < 1$.</p>
-                <p><strong>Rumus:</strong></p>
-                $$S_{\infty} = \frac{a}{1 - r}$$
-                
-                <h4>Contoh Soal Geometri</h4>
+                <h4>Contoh Geometri</h4>
                 <div class="contoh-soal">
-                    <p><strong>Contoh 1:</strong> Tentukan suku ke-4 dari barisan 3, 6, 12, ...</p>
-                    <p>Penyelesaian: $a=3$, $r=2$. $U_4 = 3 \cdot 2^{4-1} = 3 \cdot 8 = 24$.</p>
+                    <p>Barisan: $3, 6, 12, 24, \dots$</p>
+                    <p>Suku pertama $a=3$. Rasio $r = 6/3 = 2$.</p>
+                    <p>Suku ke-5 ($U_5$): $U_5 = 3 \cdot 2^{5-1} = 3 \cdot 2^4 = 3 \cdot 16 = 48$.</p>
                 </div>
             </div>
         </div>
-
+        
         <div class="navigasi-materi">
-            <a href="bab1_mtk10.html" class="nav-btn prev-bab">← Bab Sebelumnya</a>
+            <a href="../matematika/bab1_mtk10.html" class="nav-btn">← Bab Sebelumnya</a>
             
             <a href="kuis_bab2_mtk10.html" class="nav-btn" style="background-color: #6d8e5b; color: white;">Latihan Soal Bab 2 →</a>
             
-            <a href="bab3_mtk10.html" class="nav-btn">Bab Selanjutnya →</a>
+            <a href="../bab3_mtk10.html" class="nav-btn">Bab Selanjutnya →</a>
         </div>
         
     </div>
 </main>
 
 <footer>
-  <div class="footer-menu">
-    
-    <a href="../../index.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="../../icons/home.png" alt="Beranda">
-      </div>
-      <span>Beranda</span>
-    </a>
-    
-    <a href="../../pages/leaderboard.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="../../icons/rank.png" alt="Leaderboard">
-      </div>
-      <span>Leaderboard</span>
-    </a>
-    
-    <a href="../../pages/tryout.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="../../icons/test.png" alt="Try Out">
-      </div>
-      <span>Try Out</span>
-    </a>
-    
-    <a href="../../pages/tracker.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="../../icons/tracker.png" alt="Riwayat">
-      </div>
-      <span>Tracker</span>
-    </a>
-  </div>
+    <div class="footer-menu">
+        
+        <a href="../../index.html" class="footer-item">
+            <div class="icon-circle">
+                <img src="../../icons/home.png" alt="Beranda">
+            </div>
+            <span>Beranda</span>
+        </a>
+        
+        <a href="../../pages/leaderboard.html" class="footer-item">
+            <div class="icon-circle">
+                <img src="../../icons/rank.png" alt="Leaderboard">
+            </div>
+            <span>Leaderboard</span>
+        </a>
+        
+        <a href="../../pages/tryout.html" class="footer-item">
+            <div class="icon-circle">
+                <img src="../../icons/test.png" alt="Try Out">
+            </div>
+            <span>Try Out</span>
+        </a>
+        
+        <a href="../../pages/tracker.html" class="footer-item">
+            <div class="icon-circle">
+                <img src="../../icons/tracker.png" alt="Tracker">
+            </div>
+            <span>Tracker</span>
+        </a>
+        
+    </div>
 </footer>
 
 <script src="../../script.js"></script>
