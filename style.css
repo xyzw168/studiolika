@@ -221,7 +221,6 @@ footer {
 }
 
 .footer-item {
-  /* Ini sudah benar untuk mobile: menumpuk ikon dan teks secara vertikal */
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -268,16 +267,12 @@ footer {
   color: #405d36;
 }
 
-/* Default main padding untuk mobile/default */
 main {
   padding-bottom: 120px; 
 }
 
-/* ---------------------------------------------------------------------- */
-/* LAYOUT KHUSUS DEKSTOP (FOOTER SIDEBAR KIRI) */
-/* ---------------------------------------------------------------------- */
+/* LAYOUT DEKSTOP */
 @media (min-width: 900px) {
-    /* FOOTER SIDEBAR */
     footer {
         position: fixed; 
         top: 0; 
@@ -296,12 +291,10 @@ main {
         align-items: center;
         justify-content: flex-start;
         
-        /* Overrides dari gaya mobile/default */
         bottom: auto; 
         transform: none; 
     }
 
-    /* Mengatur menu di dalam footer */
     .footer-menu {
         flex-direction: column;
         gap: 20px;
@@ -311,35 +304,26 @@ main {
     
     .footer-item {
         padding: 10px 0;
-        /* Hapus text-shadow agar teks terlihat lebih jelas di sidebar */
         text-shadow: none; 
-        /* Pastikan stacking di desktop juga (diwarisi dari atas, tapi lebih aman jika diset) */
         display: flex;
         flex-direction: column; 
         align-items: center;
     }
     
-    /* BARIS INI TELAH DIHAPUS/DIKOREKSI: */
-    /* .footer-menu span { display: none; } */
-    /* Menghapus baris di atas membuat teks Beranda, dll., muncul kembali */
-    
-    /* MAIN CONTENT */
+ 
     main {
-        margin-left: 150px; /* Margin sebesar lebar footer */
-        padding-bottom: 20px; /* Kurangi padding bawah */
+        margin-left: 150px;
+        padding-bottom: 20px;
     }
     
-    /* HEADER */
     header {
-        width: calc(100% - 150px); /* Header mengambil sisa lebar */
-        margin-left: 150px; /* Sejajarkan header dengan konten main */
-        border-radius: 0 0 15px 0; /* Sesuaikan sudut */
+        width: calc(100% - 150px); 
+        margin-left: 150px;
+        border-radius: 0 0 15px 0;
     }
 }
 
-/* ---------------------------------------------------------------------- */
-/* LAYOUT RESPONSIVE UMUM (Mobile/Tablet) */
-/* ---------------------------------------------------------------------- */
+/* LAYOUT Mobile */
 
 @media (max-width: 1024px) {
   .menu {
@@ -385,7 +369,6 @@ main {
   }
 }
 
-/* STYLE KHUSUS KUIS */
   .kuis-container {
       padding: 30px;
       max-width: 800px;
@@ -401,7 +384,7 @@ main {
       margin-bottom: 30px;
   }
   .soal {
-      background: #f6f4ce; /* Warna kuning muda */
+      background: #f6f4ce;
       padding: 20px;
       border-radius: 8px;
       margin-bottom: 25px;
@@ -443,7 +426,6 @@ main {
       color: white;
   }
   
-  /* STYLE NAVIGASI MATERI */
   .navigasi-materi { 
       margin-top: 40px; 
       display: flex; 
@@ -471,9 +453,7 @@ main {
       }
   }
 
-  /* ==================================== */
-/* STYLE LEADERBOARD */
-/* ==================================== */
+
 .leaderboard-container {
     padding: 30px;
     max-width: 800px;
@@ -501,34 +481,28 @@ main {
     border-bottom: 1px solid #eee;
 }
 
-/* Header Tabel */
 .leaderboard-table th {
-    background-color: #f8bcd9; /* Warna pink muda dari tema Anda */
+    background-color: #f8bcd9;
     color: #333;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 
-/* Warna selang-seling */
 .leaderboard-table tr:nth-child(even) {
     background-color: #f9f9f9;
 }
 
-/* Hover effect */
 .leaderboard-table tr:hover {
-    background-color: #f6f4ce; /* Warna kuning muda dari tema Anda */
-}
+    background-color: #f6f4ce; 
 
-/* Kolom Peringkat (nomor) */
 .leaderboard-table td:first-child {
     text-align: center;
     font-weight: 700;
 }
 
-/* Highlight untuk pengguna yang sedang login */
 .highlight-row {
-    background-color: #6d8e5b !important; /* Warna hijau dari tema Anda */
+    background-color: #6d8e5b !important; 
     color: white;
     font-weight: bold;
 }
