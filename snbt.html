@@ -2,63 +2,33 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Materi SNBT | Studiolika</title>
-  <link rel="stylesheet" href="style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SNBT | Studiolika</title>
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/app.css">
+  
 </head>
 <body>
-<header>
-  <h1>Materi SNBT | Studiolika</h1>
-  <div class="header-center">
-    <a href="login.html" class="login-btn">Login / Register</a>
+  <div class="app">
+    <div class="top">
+      <nav id="nav" aria-label="Menu utama"></nav>
+      <div class="actions">
+        <button id="theme" type="button" class="round"></button>
+        <a id="account" class="pill solid" href="login.html">Masuk</a>
+      </div>
+    </div>
+    <main class="page">
+<a class="back" href="index.html">← Beranda</a><h1>Materi SNBT</h1><div class="folders"><div class="folder soon"><span class="paper"></span><span class="front"><h3>Penalaran Umum</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>Pengetahuan & Pemahaman Umum</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>Pemahaman Bacaan & Menulis</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>Pengetahuan Kuantitatif</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>Penalaran Matematika</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>Literasi Bahasa Indonesia</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>Literasi Bahasa Inggris</h3><span>Segera hadir</span></span></div></div>
+    </main>
   </div>
-</header>
-
-<main>
-  <div class="menu-snbt">
-    <a href="pu_snbt.html" class="btn">Penalaran Umum</a>
-    <a href="ppu_snbt.html" class="btn">Pengetahuan & Pemahaman Umum</a>
-    <a href="pbm_snbt.html" class="btn">Pemahaman Bacaan & Menulis</a>
-    <a href="pk_snbt.html" class="btn">Pengetahuan Kuantitatif</a>
-    <a href="pm_snbt.html" class="btn">Penalaran Matematika</a>
-    <a href="lbi_snbt.html" class="btn">Literasi Bahasa Indonesia</a>
-    <a href="lbe_snbt.html" class="btn">Literasi Bahasa Inggris</a>
-  </div>
-</main>
-
-<footer>
-  <div class="footer-menu">
-    
-    <a href="index.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="icons/home.png" alt="Beranda">
-      </div>
-      <span>Beranda</span>
-    </a>
-    
-    <a href="pages/leaderboard.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="icons/rank.png" alt="Leaderboard">
-      </div>
-      <span>Leaderboard</span>
-    </a>
-    
-    <a href="pages/tryout.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="icons/test.png" alt="Try Out">
-      </div>
-      <span>Try Out</span>
-    </a>
-    
-    <a href="pages/tracker.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="icons/tracker.png" alt="Tracker">
-      </div>
-      <span>Tracker</span>
-    </a>
-    
-  </div>
-</footer>
+  <script type="module">
+    import {mountShell} from './js/shell.js';
+    mountShell('materi', '');
+  </script>
 </body>
 </html>
