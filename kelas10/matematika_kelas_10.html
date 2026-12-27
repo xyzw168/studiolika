@@ -2,95 +2,33 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Matematika Kelas 10 | Studiolika</title>
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/app.css">
   
-  <link rel="stylesheet" href="../style.css">
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    /* CSS internal dari file PHP, dipertahankan */
-    .menu { 
-     grid-template-columns: 1fr; 
-     }
-    .btn {
-    text-align: left;
-    padding: 15px 30px;
-    font-size: 20px;
-    }
-    .menu h2 {
-    font-family: 'Poppins';
-    font-size: 32px;      
-    font-weight: 700;
-    color: #6d8e5b;
-    text-align: center;
-    text-shadow:
-    2px 2px 0 #f6f4ce,
-    -2px 2px 0 #f6f4ce,
-    2px -2px 0 #f6f4ce,
-    -2px -2px 0 #f6f4ce,
-    0 2px 0 #f6f4ce,
-    2px 0 0 #f6f4ce,
-    0 -2px 0 #f6f4ce,
-    -2px 0 0 #f6f4ce;
-    }
- </style>
 </head>
 <body>
-<header>
-  <h1>Matematika Kelas 10</h1>
-  <div class="header-actions">
-    <a href="../kelas10.html" class="login-btn">← Daftar Mapel</a> 
-    <a href="../login.html" class="login-btn">Login / Register</a>
+  <div class="app">
+    <div class="top">
+      <nav id="nav" aria-label="Menu utama"></nav>
+      <div class="actions">
+        <button id="theme" type="button" class="round"></button>
+        <a id="account" class="pill solid" href="../login.html">Masuk</a>
+      </div>
+    </div>
+    <main class="page">
+<a class="back" href="../kelas10.html">← Semua mapel</a><h1>Matematika kelas 10</h1><div class="folders"><a class="folder" href="matematika/bab1_mtk10.html"><span class="paper"></span><span class="front"><h3>Bab 1: Eksponen dan Logaritma</h3><span>Buka</span></span></a><a class="folder" href="matematika/bab2_mtk10.html"><span class="paper"></span><span class="front"><h3>Bab 2: Barisan dan Deret</h3><span>Buka</span></span></a><div class="folder soon"><span class="paper"></span><span class="front"><h3>Bab 3: Geometri</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>Bab 4: Trigonometri</h3><span>Segera hadir</span></span></div></div>
+    </main>
   </div>
-</header>
-
-<main>
-  <div class="menu">
-    <h2>Daftar Bab</h2>
-    
-    <a href="matematika/bab1_mtk10.html" class="btn">Bab 1: Eksponen dan Logaritma</a>
-    
-    <a href="matematika/bab2_mtk10.html" class="btn">Bab 2: Barisan dan Deret</a> 
-    
-    <a href="matematika/bab3_mtk10.html" class="btn">Bab 3: Geometri</a>
-    
-    <a href="matematika/bab4_mtk10.html" class="btn">Bab 4: Trigonometri</a>
-  </div>
-</main>
-
-<footer>
-  <div class="footer-menu">
-    
-    <a href="../index.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="../icons/home.png" alt="Beranda">
-      </div>
-      <span>Beranda</span>
-    </a>
-    
-    <a href="../pages/leaderboard.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="../icons/rank.png" alt="Leaderboard">
-      </div>
-      <span>Leaderboard</span>
-      
-    </a>
-    
-    <a href="../pages/tryout.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="../icons/test.png" alt="Try Out">
-      </div>
-      <span>Try Out</span>
-    </a>
-    
-    <a href="../pages/tracker.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="../icons/tracker.png" alt="Tracker">
-      </div>
-      <span>Tracker</span>
-    </a>
-    
-  </div>
-</footer>
+  <script type="module">
+    import {mountShell} from './../js/shell.js';
+    mountShell('materi', '../');
+  </script>
 </body>
 </html>

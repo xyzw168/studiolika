@@ -2,143 +2,33 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Try Out & Latihan Soal | Studiolika</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Try Out | Studiolika</title>
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/app.css">
   
-  <link rel="stylesheet" href="../style.css"> 
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-  
-  <style>
-    /* Style untuk mengatur tata letak menu utama */
-    .menu-group {
-        max-width: 700px;
-        margin: 40px auto; /* Memberi jarak antar grup menu */
-    }
-    
-    .menu-group h2 {
-        color: #6d8e5b;
-        text-align: center;
-        margin-bottom: 20px;
-        font-size: 28px;
-        /* Menambahkan style text-shadow agar konsisten dengan header dan menu lain */
-        text-shadow: 
-            2px 2px 0 #f6f4ce, -2px 2px 0 #f6f4ce, 
-            2px -2px 0 #f6f4ce, -2px -2px 0 #f6f4ce;
-    }
-    
-    /* Memastikan tombol dalam grup menu hanya 1 kolom (list) */
-    .menu { 
-        grid-template-columns: 1fr; 
-    }
-    
-    .btn {
-        text-align: left;
-        padding: 15px 30px;
-        font-size: 20px;
-        margin-bottom: 10px; 
-    }
-    
-    /* Style untuk tombol Leaderboard Try Out */
-    .leaderboard-btn {
-        background-color: #6d8e5b !important;
-        color: white;
-        margin-top: 30px;
-        text-align: center;
-    }
-    
-    /* Style khusus untuk tombol Try Out (biar beda dengan Latihan Soal) */
-    .special-btn {
-        background-color: #f6f4ce;
-        border: 2px solid #6d8e5b;
-    }
-  </style>
 </head>
 <body>
-<header>
-  <h1>Try Out & Latihan</h1>
-  <div class="header-actions">
-    <a href="../index.html" class="login-btn">← Beranda</a> 
-    <a href="../login.html" class="login-btn">Login / Register</a>
+  <div class="app">
+    <div class="top">
+      <nav id="nav" aria-label="Menu utama"></nav>
+      <div class="actions">
+        <button id="theme" type="button" class="round"></button>
+        <a id="account" class="pill solid" href="../login.html">Masuk</a>
+      </div>
+    </div>
+    <main class="page">
+<h1>Try out dan latihan</h1><h2>Latihan soal</h2><div class="folders"><a class="folder" href="../kelas10/matematika/kuis_bab1_mtk10.html"><span class="paper"></span><span class="front"><h3>Eksponen dan Logaritma</h3><span>Buka</span></span></a><a class="folder" href="../kelas10/matematika/kuis_bab2_mtk10.html"><span class="paper"></span><span class="front"><h3>Barisan dan Deret</h3><span>Buka</span></span></a></div><h2>Try out</h2><div class="folders"><div class="folder soon"><span class="paper"></span><span class="front"><h3>UTBK/SNBT</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>TKA</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>SKD</h3><span>Segera hadir</span></span></div></div><a class="pill ghost" href="leaderboard.html">Lihat leaderboard</a>
+    </main>
   </div>
-</header>
-
-<main>
-  
-    <div class="menu-group">
-        <h2>Try Out</h2>
-        <div class="menu">
-            <a href="../snbt.html" class="btn special-btn">
-                UTBK/SNBT (Ujian Nasional Masuk PTN)
-            </a>
-            <a href="../tka.html" class="btn special-btn">
-                Tes Kompetensi Akademik (TKA)
-            </a>
-            <a href="../skd.html" class="btn special-btn">
-                Seleksi Kompetensi Dasar (SKD)
-            </a>
-        </div>
-    </div>
-    
-    <div class="menu-group">
-        <h2>Latihan Soal</h2>
-        <div class="menu">
-            <a href="#" class="btn">
-                Matematika
-            </a>
-            <a href="#" class="btn">
-                Fisika
-            </a>
-            <a href="#" class="btn">
-                Biologi
-            </a>
-            <a href="#" class="btn">
-                Sejarah
-            </a>
-        </div>
-    </div>
-    
-    <div class="menu-group" style="margin-top: 10px;">
-        <div class="menu">
-            <a href="leaderboard.html" class="btn leaderboard-btn">
-                Lihat Leaderboard Try Out
-            </a>
-        </div>
-    </div>
-
-</main>
-
-<footer>
-  <div class="footer-menu">
-    
-    <a href="../index.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="../icons/home.png" alt="Beranda">
-      </div>
-      <span>Beranda</span>
-    </a>
-    
-    <a href="leaderboard.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="../icons/rank.png" alt="Leaderboard">
-      </div>
-      <span>Leaderboard</span>
-    </a>
-    
-    <a href="tryout.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="../icons/test.png" alt="Try Out">
-      </div>
-      <span>Try Out</span>
-    </a>
-    
-    <a href="tracker.html" class="footer-item">
-      <div class="icon-circle">
-        <img src="../icons/tracker.png" alt="Tracker">
-      </div>
-      <span>Tracker</span>
-    </a>
-    
-  </div>
-</footer>
+  <script type="module">
+    import {mountShell} from './../js/shell.js';
+    mountShell('tryout', '../');
+  </script>
 </body>
 </html>

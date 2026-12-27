@@ -1,105 +1,32 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bab 2: Barisan dan Deret</title>
-    
-    <link rel="stylesheet" href="../../style.css"> 
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
-    
-    <script type="text/javascript" id="MathJax-script" async
-        src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
-    </script>
-    <script>
-        // Menggunakan double backslash (\\) di dalam string JavaScript 
-        // agar sintaks escape MathJax (\( dan \)) terbaca benar.
-        MathJax = {
-            tex: {
-                // Konfigurasi agar MathJax mengenali rumus yang diapit tanda $ (inline)
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                // Konfigurasi untuk rumus di baris terpisah (display math)
-                displayMath: [['$$', '$$'], ['\\[', '\\]']] 
-            }
-        };
-    </script>
-    <style>
-        /* STYLE KHUSUS MATERI BAB 2 */
-        .materi-container {
-            padding: 20px;
-            max-width: 900px;
-            margin: 20px auto;
-            background: #fff;
-            border-radius: 10px;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-        }
-        .video-section { margin-bottom: 30px; }
-        .video-section h3 { color: #6d8e5b; margin-bottom: 10px; border-bottom: 2px solid #f6f4ce; padding-bottom: 5px; }
-        .two-column-ringkasan {
-            display: flex;
-            gap: 30px; 
-            margin-top: 30px;
-            flex-wrap: wrap; 
-        }
-        .kolom {
-            flex: 1; 
-            min-width: 300px; 
-            background-color: #f6f4ce; 
-            padding: 20px; 
-            border-radius: 10px; 
-            border: 1px solid #ffe082; 
-            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
-        }
-        .kolom h3 {
-            border-bottom: 2px solid #f8bcd9; 
-            padding-bottom: 5px;
-            margin-bottom: 15px;
-            color: #6d8e5b; 
-            font-size: 1.3em;
-        }
-        .kolom ul {
-            margin-left: 20px;
-            padding-left: 0;
-        }
-        .kolom ul li {
-            margin-bottom: 8px;
-        }
-        .contoh-soal p {
-            background: #e0f2f1; 
-            padding: 10px;
-            border-radius: 5px;
-            margin-bottom: 10px;
-        }
-        .navigasi-materi { margin-top: 40px; display: flex; justify-content: space-between; align-items: center; }
-        .nav-btn { padding: 10px 20px; background-color: #f8bcd9; color: #333; text-decoration: none; border-radius: 5px; font-weight: 600; transition: background-color 0.2s; }
-        .nav-btn:hover { background-color: #f6f4ce; }
-        
-        @media (min-width: 900px) {
-            main {
-                margin-left: 150px; 
-                padding-top: 100px; 
-            }
-        }
-    </style>
-    
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bab 2: Barisan dan Deret | Studiolika</title>
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="../../css/app.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}};</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-<header>
-    <h1>Bab 2: Barisan dan Deret</h1>
-    <div class="header-actions">
-        <a href="../../matematika_kelas_10.html" class="login-btn">← Daftar Bab</a> 
-        <a href="../../login.html" class="login-btn">
-            Profil Saya
-        </a>
+  <div class="app">
+    <div class="top">
+      <nav id="nav" aria-label="Menu utama"></nav>
+      <div class="actions">
+        <button id="theme" type="button" class="round"></button>
+        <a id="account" class="pill solid" href="../../login.html">Masuk</a>
+      </div>
     </div>
-</header>
-
-<main>
-    <div class="materi-container">
-        
-        <h2>📺 Video Pembelajaran Barisan dan Deret (4 Video)</h2>
-        
-        <div class="video-section">
+    <main class="page">
+<a class="back" href="../matematika_kelas_10.html">← Daftar bab</a><h1>Bab 2: Barisan dan Deret</h1>
+<article class="materi">
+<div class="video-section">
             <h3>1. Pengenalan Barisan dan Deret Aritmetika</h3>
             <iframe 
                 width="100%" 
@@ -158,7 +85,7 @@
                 <h3>📚 Barisan dan Deret Aritmetika</h3>
                 
                 <h4>1. Barisan Aritmetika ($U_n$)</h4>
-                <p>Barisan yang memiliki selisih (**beda**, $b$) antara dua suku yang berurutan selalu **tetap**.</p>
+                <p>Barisan yang memiliki selisih (<strong>beda</strong>, $b$) antara dua suku yang berurutan selalu <strong>tetap</strong>.</p>
                 <p><strong>Rumus Suku ke-$n$:</strong></p>
                 $$U_n = a + (n-1)b$$
                 <ul>
@@ -183,7 +110,7 @@
                 <h3>🚀 Barisan dan Deret Geometri</h3>
                 
                 <h4>1. Barisan Geometri ($U_n$)</h4>
-                <p>Barisan yang memiliki perbandingan (**rasio**, $r$) antara dua suku yang berurutan selalu **tetap**.</p>
+                <p>Barisan yang memiliki perbandingan (<strong>rasio</strong>, $r$) antara dua suku yang berurutan selalu <strong>tetap</strong>.</p>
                 <p><strong>Rumus Suku ke-$n$:</strong></p>
                 $$U_n = ar^{n-1}$$
                 <ul>
@@ -204,52 +131,17 @@
                 </div>
             </div>
         </div>
-        
-        <div class="navigasi-materi">
-            <a href="../matematika/bab1_mtk10.html" class="nav-btn">← Bab Sebelumnya</a>
-            
-            <a href="kuis_bab2_mtk10.html" class="nav-btn" style="background-color: #6d8e5b; color: white;">Latihan Soal Bab 2 →</a>
-            
-            <a href="../bab3_mtk10.html" class="nav-btn">Bab Selanjutnya →</a>
-        </div>
-        
-    </div>
-</main>
-
-<footer>
-    <div class="footer-menu">
-        
-        <a href="../../index.html" class="footer-item">
-            <div class="icon-circle">
-                <img src="../../icons/home.png" alt="Beranda">
-            </div>
-            <span>Beranda</span>
-        </a>
-        
-        <a href="../../pages/leaderboard.html" class="footer-item">
-            <div class="icon-circle">
-                <img src="../../icons/rank.png" alt="Leaderboard">
-            </div>
-            <span>Leaderboard</span>
-        </a>
-        
-        <a href="../../pages/tryout.html" class="footer-item">
-            <div class="icon-circle">
-                <img src="../../icons/test.png" alt="Try Out">
-            </div>
-            <span>Try Out</span>
-        </a>
-        
-        <a href="../../pages/tracker.html" class="footer-item">
-            <div class="icon-circle">
-                <img src="../../icons/tracker.png" alt="Tracker">
-            </div>
-            <span>Tracker</span>
-        </a>
-        
-    </div>
-</footer>
-
-<script src="../../script.js"></script>
+</article>
+<div class="row">
+  <button id="done" type="button" class="pill solid">Tandai selesai</button>
+  <a class="pill ghost" href="kuis_bab2_mtk10.html">Latihan soal bab 2</a>
+  <a class="pill ghost" href="bab1_mtk10.html">Bab sebelumnya</a>
+</div>
+    </main>
+  </div>
+  <script type="module">
+    import {chapterPage} from '../../js/chapter.js';
+    chapterPage('mtk10-bab2');
+  </script>
 </body>
 </html>
