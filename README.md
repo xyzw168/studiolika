@@ -1,3 +1,3 @@
-# studiolika
 
-Documentation updated.
+
+Community discussions are enabled.
