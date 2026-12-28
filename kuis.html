@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Latihan soal | Studiolika</title>
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/app.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}};</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <nav id="nav" aria-label="Menu utama"></nav>
+      <div class="actions">
+        <button id="theme" type="button" class="round"></button>
+        <a id="account" class="pill solid" href="login.html">Masuk</a>
+      </div>
+    </div>
+    <main class="page">
+<a class="back" id="source" href="materi.html">← Materi</a><h1>Latihan</h1><div id="quiz"></div><p id="result" class="result" role="status" tabindex="-1"></p>
+    </main>
+  </div>
+  <script type="module">
+    import {quizPage} from './js/quiz.js';
+    import {byId} from './js/lessons.js';
+    const lesson = byId(new URLSearchParams(location.search).get('id')) ?? byId('mtk10-bab1');
+    document.querySelector('h1').textContent = `Latihan: ${lesson.title}`;
+    document.querySelector('#source').href = lesson.href;
+    quizPage(lesson.id, '');
+  </script>
+</body>
+</html>

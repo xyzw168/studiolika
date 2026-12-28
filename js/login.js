@@ -38,7 +38,7 @@ if (user) {
   $('#forms').hidden = true;
   $('#profile').hidden = false;
   $('#who').textContent = user.name;
-  $('#mail').textContent = [user.email, user.kelas && `Kelas ${user.kelas}`].filter(Boolean).join(', ');
+  $('#mail').textContent = [user.email, user.kelas && (Number(user.kelas) ? `Kelas ${user.kelas}` : user.kelas)].filter(Boolean).join(', ');
   $('#logout').addEventListener('click', async () => {
     const auth = await import('./auth.js');
     if (await auth.logout()) location.href = 'index.html';

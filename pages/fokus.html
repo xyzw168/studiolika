@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fokus | Studiolika</title>
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="../css/app.css">
+  
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <nav id="nav" aria-label="Menu utama"></nav>
+      <div class="actions">
+        <button id="theme" type="button" class="round"></button>
+        <a id="account" class="pill solid" href="../login.html">Masuk</a>
+      </div>
+    </div>
+    <main class="page">
+<h1>Timer fokus</h1>
+<div class="study panel"><div class="row" role="group" aria-label="Lama fokus"><button type="button" class="pill ghost" data-min="15" aria-pressed="false">15 menit</button><button type="button" class="pill solid" data-min="25" aria-pressed="true">25 menit</button><button type="button" class="pill ghost" data-min="50" aria-pressed="false">50 menit</button></div>
+<div id="dial" class="dial big"><div><strong id="time" role="timer"></strong></div></div>
+<div class="row"><button type="button" id="start" class="pill solid">Mulai</button><button type="button" id="reset" class="pill ghost">Reset</button></div>
+<p id="message" role="status"></p><p class="hint">Waktu fokus masuk ke target harian. Biarkan halaman ini tetap terbuka.</p></div>
+    </main>
+  </div>
+  <script type="module">
+    import '../js/focus.js';
+  </script>
+</body>
+</html>

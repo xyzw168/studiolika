@@ -105,5 +105,6 @@ export async function logout() {
   await terminate(db);
   await clearIndexedDbPersistence(db).catch(console.warn);
   setAccount(null);
+  localStorage.removeItem('sl_cards');
   return true;
 }
