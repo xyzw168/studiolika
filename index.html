@@ -23,12 +23,20 @@
       </div>
     </div>
     <main class="home">
-      <section id="hero"></section>
-      <section id="today" class="panel" aria-label="Target hari ini"></section>
-      <section class="wide" id="path"><h2></h2><div id="paths"></div></section>
-      <section class="wide" data-path-only><h2>Folder mapel</h2><div id="subjects" class="folders"></div></section>
-      <section class="wide" data-path-only><h2>Lanjut belajar</h2><div id="chapters"></div></section>
-      <section class="wide" data-path-only><h2>Mulai cepat</h2><div id="quick"></div></section>
+      <div class="col">
+        <section id="hero"></section>
+        <section id="path"><h2></h2><div id="paths"></div></section>
+        <section data-path-only><h2>Mulai cepat</h2><div id="quick"></div></section>
+        <section data-path-only><h2>Lanjut belajar</h2><div id="chapters"></div></section>
+        <section data-path-only><h2>Folder mapel</h2><div id="subjects" class="folders"></div></section>
+      </div>
+      <aside class="side">
+        <section id="today" class="panel" aria-label="Target hari ini"></section>
+        <section class="panel plan"><h2>Tugas belajarku</h2><ul id="todo"></ul>
+          <form id="add"><input name="task" maxlength="80" placeholder="Tambah tugas" aria-label="Tugas baru"><button class="chip">Tambah</button></form></section>
+        <section class="panel plan"><h2>Hitung mundur</h2><p id="countdown"></p>
+          <form id="exam"><input name="name" maxlength="30" placeholder="Nama ujian" aria-label="Nama ujian"><input name="date" type="date" aria-label="Tanggal ujian"><button class="chip">Simpan</button></form></section>
+      </aside>
     </main>
   </div>
 </body>

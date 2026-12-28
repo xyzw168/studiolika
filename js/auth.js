@@ -8,6 +8,7 @@ import {initializeFirestore, persistentLocalCache, persistentMultipleTabManager,
 import {firebaseConfig} from './firebase-config.js';
 import {load, merge, normalise} from './store.js';
 import {account, setAccount} from './progress.js';
+import {KEYS} from './library.js';
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -105,6 +106,6 @@ export async function logout() {
   await terminate(db);
   await clearIndexedDbPersistence(db).catch(console.warn);
   setAccount(null);
-  localStorage.removeItem('sl_cards');
+  for (const key of ['sl_cards', ...KEYS]) localStorage.removeItem(key);
   return true;
 }
