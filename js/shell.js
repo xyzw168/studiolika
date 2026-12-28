@@ -2,6 +2,8 @@ const ICONS = {
   clock: 'M12 8v5l3 2M12 4a9 9 0 100 18 9 9 0 000-18zM9 2h6',
   search: 'M11 4a7 7 0 100 14 7 7 0 000-14zm5 12l5 5',
   cards: 'M8 7h12v13H8zM4 17V4h12',
+  redo: 'M4 12a8 8 0 108-8 8 8 0 00-6 3M5 3v5h5',
+  saved: 'M6 3h12v18l-6-4-6 4z',
   home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
   book: 'M4 5a2 2 0 012-2h14v16H6a2 2 0 00-2 2zm0 16V5',
   test: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M8 13l3 3 5-6',
@@ -16,6 +18,7 @@ const NAV = [
   ['home', 'Beranda', 'index.html', 'home'],
   ['materi', 'Materi', 'materi.html', 'book'],
   ['tryout', 'Latihan', 'pages/tryout.html', 'test'],
+  ['koleksi', 'Koleksi', 'koleksi.html', 'saved'],
   ['fokus', 'Fokus', 'pages/fokus.html', 'clock'],
   ['tracker', 'Progres', 'pages/tracker.html', 'chart'],
 ];

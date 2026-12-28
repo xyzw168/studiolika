@@ -2,6 +2,7 @@ import {mountShell} from './shell.js';
 import {read, apply, today} from './progress.js';
 import {PATHS, byId, inPath, quizHref, cardsHref} from './lessons.js';
 import {trackTime} from './chapter.js';
+import {studyTools, watchSections} from './tools.js';
 
 mountShell('materi');
 const $ = sel => document.querySelector(sel);
@@ -56,5 +57,7 @@ if (!lesson?.sections) {
   paint();
   apply({type: 'last', id: lesson.id});
   trackTime();
+  studyTools(lesson.id, $('.reader .materi'));
+  watchSections($('.toc'), [...document.querySelectorAll('.reader .materi section[id]')]);
   window.MathJax?.typesetPromise?.([$('#lesson')]);
 }

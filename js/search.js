@@ -8,6 +8,7 @@ export function searchDialog(base, icon) {
       [`Kartu hafalan ${l.title}`, 'Latihan', cardsHref(l)],
     ]),
     ['Try out SNBT', 'Latihan', 'pages/tryout-snbt.html'],
+    ['Catatan, tanda, dan soal salah', 'Halaman', 'koleksi.html'],
     ['Timer fokus', 'Alat', 'pages/fokus.html'],
     ['Progres dan lencana', 'Halaman', 'pages/tracker.html'],
     ['Semua latihan', 'Halaman', 'pages/tryout.html'],
@@ -35,9 +36,9 @@ export function searchDialog(base, icon) {
   });
   const button = document.createElement('button');
   button.type = 'button';
-  button.className = 'round';
+  button.className = 'round find-button';
   button.setAttribute('aria-label', 'Cari (Ctrl+K)');
-  button.innerHTML = icon('search');
+  button.innerHTML = `${icon('search')}<span>Cari</span><kbd>Ctrl K</kbd>`;
   button.addEventListener('click', open);
   document.querySelector('.actions').prepend(button);
 }

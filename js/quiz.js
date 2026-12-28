@@ -3,6 +3,7 @@ import {score} from './quiz-score.js';
 import {mountShell} from './shell.js';
 import {trackTime} from './chapter.js';
 import {byId} from './lessons.js';
+import {recordAnswers} from './library.js';
 
 const typeset = el => window.MathJax?.typesetPromise?.([el]);
 const clock = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -16,6 +17,8 @@ export function runQuiz(box, {id, questions, exam = false, seconds = 0, onDone})
   let at = 0, over = false, timer = 0;
   const note = document.querySelector('#result');
   if (note) note.textContent = '';
+  const remember = indexes => recordAnswers(indexes.filter(i => list[i].from)
+    .map(i => ({from: list[i].from, q: list[i].q, ok: answers[i] === list[i].k})));
   const locked = i => !exam && answers[i] !== undefined;
 
   box.onquizkey = e => {
@@ -70,6 +73,7 @@ export function runQuiz(box, {id, questions, exam = false, seconds = 0, onDone})
   function pick(j) {
     if (locked(at)) return;
     answers[at] = j;
+    if (!exam) remember([at]);
     show();
     box.querySelector(exam ? `.choice[data-j="${j}"]` : '#next').focus({preventScroll: true});
   }
@@ -91,6 +95,7 @@ export function runQuiz(box, {id, questions, exam = false, seconds = 0, onDone})
   function finish() {
     over = true;
     clearInterval(timer);
+    remember(list.map((_, i) => i));
     const value = score(answers, list.map(q => q.k));
     const missed = list.filter((q, i) => answers[i] !== q.k);
     const groups = [...new Set(list.map(q => q.group).filter(Boolean))].map(name => {
@@ -149,6 +154,7 @@ export function quizPage(id, base = '../../') {
   const box = document.querySelector('#quiz');
   const result = document.querySelector('#result');
   const lesson = byId(id);
+  const questions = lesson.quiz.map(q => ({...q, from: id}));
   quizKeys(box);
   const onDone = value => {
     result.textContent = value >= 70 ? 'Mantap, materi ini lulus kuis.' : 'Skor 70 ke atas untuk lulus. Coba lagi, ya.';
@@ -162,6 +168,6 @@ export function quizPage(id, base = '../../') {
     </div>`;
   box.querySelectorAll('.mode').forEach(b => b.addEventListener('click', () => {
     const exam = b.dataset.exam === '1';
-    runQuiz(box, {id, questions: lesson.quiz, exam, seconds: exam ? lesson.quiz.length * 75 : 0, onDone});
+    runQuiz(box, {id, questions, exam, seconds: exam ? lesson.quiz.length * 75 : 0, onDone});
   }));
 }

@@ -37,7 +37,11 @@ function grade(ok) {
   draw();
 }
 trackTime();
-$('#card').addEventListener('click', () => { flipped = !flipped; draw(); });
+$('#card').addEventListener('click', () => {
+  flipped = !flipped;
+  draw();
+  $('#card').animate?.([{transform: 'rotateY(70deg)'}, {transform: 'none'}], {duration: matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 260, easing: 'ease-out'});
+});
 $('#yes').addEventListener('click', () => grade(true));
 $('#no').addEventListener('click', () => grade(false));
 $('#reset').addEventListener('click', () => { setKnown(id, []); queue = all(); flipped = false; draw(); });

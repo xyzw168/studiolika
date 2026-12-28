@@ -1,5 +1,6 @@
 import {mountShell} from './shell.js';
 import {read, apply, applyLater, today} from './progress.js';
+import {studyTools} from './tools.js';
 
 export function chapterPage(id) {
   mountShell('materi', '../../');
@@ -14,6 +15,7 @@ export function chapterPage(id) {
   button.addEventListener('click', () => { apply({type: 'done', id, date: today()}); paint(); });
   paint();
   trackTime();
+  studyTools(id, document.querySelector('.materi'));
 }
 
 // Waktu belajar dihitung hanya saat tab terlihat.
