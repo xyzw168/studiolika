@@ -48,3 +48,21 @@ test('skor kuis', () => {
   assert.equal(score([0, 1, 2], [0, 1, 1]), 67);
   assert.equal(score([], [0, 1]), 0);
 });
+
+import {streak, chapterSteps, badges} from '../js/insights.js';
+test('streak: hari beruntun, kemarin masih dihitung', () => {
+  const s = {...empty(), seconds: {'2026-12-25': 60, '2026-12-26': 60}, quizzes: [{date: '2026-12-24', score: 50}]};
+  assert.equal(streak(s, '2026-12-27'), 3);
+  assert.equal(streak(s, '2026-12-28'), 0);
+  assert.equal(streak({...empty(), done: {a: '2027-01-01', b: '2026-12-31'}}, '2027-01-01'), 2);
+});
+test('langkah bab: baca, kuis >= 70, kartu lengkap', () => {
+  const s = {...empty(), done: {a: 'd'}, quizzes: [{id: 'a', score: 60}, {id: 'a', score: 80}]};
+  assert.deepEqual(chapterSteps(s, 'a', 3, 8), {read: true, best: 80, quiz: true, cards: false, percent: 67});
+  assert.equal(chapterSteps(empty(), 'a', 8, 8).percent, 33);
+});
+test('lencana terbuka sesuai data', () => {
+  const on = s => badges(s, '2026-12-27').filter(b => b.earned).map(b => b.id);
+  assert.deepEqual(on(empty()), []);
+  assert.deepEqual(on({...empty(), quizzes: [{score: 100, date: '2026-12-27'}]}), ['quiz', 'perfect']);
+});

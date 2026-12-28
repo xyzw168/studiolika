@@ -1,100 +1,107 @@
 import {mountShell, icon} from './shell.js';
-import {stats} from './store.js';
-import {read} from './progress.js';
-import {FOLDERS, CHAPTERS} from './data.js';
+import {read, account, today} from './progress.js';
+import {PATHS, byId, pathFor, pickNext, subjects, inPath, quizHref, cardsHref} from './lessons.js';
+import {streak, activeDays} from './insights.js';
+import {stepsOf, subjectFolders, lessonCards} from './ui.js';
+import * as prefs from './prefs.js';
 
 mountShell('home');
 const state = read();
-const s = stats(state);
-const total = Object.keys(CHAPTERS).length;
-
-const cards = [
-  ['green', 'book', s.done, 'Bab selesai', s.done / total],
-  ['peach', 'test', s.quizzes, 'Kuis dikerjakan', s.quizzes / total],
-  ['lilac', 'chart', String(s.hours).replace('.', ','), 'Jam belajar', s.hours / 10],
-];
-document.querySelector('#stats').innerHTML = cards.map(([tone, ic, value, label, part]) => `
-  <div class="stat ${tone}">
-    <span class="ring" style="--p:${Math.min(part, 1) * 100}">${icon(ic)}</span>
-    <strong>${value}</strong><span>${label}</span>
-  </div>`).join('');
-
-const ids = Object.keys(CHAPTERS);
-const lastId = CHAPTERS[state.last] ? state.last : null;
-const next = lastId ?? ids.find(id => !state.done[id]) ?? ids[0];
-const doneCount = ids.filter(id => state.done[id]).length;
-const percent = Math.round(doneCount / total * 100);
+const now = today();
 const $ = sel => document.querySelector(sel);
-const bar = label => `<div class="bar" role="img" aria-label="${label}"><b style="width:${percent}%"></b></div>`;
+const path = pathFor(prefs.get('sl_path', null), account()?.kelas);
+const percent = l => stepsOf(state, l).percent;
+const next = path && pickNext(path, state.last, percent);
+const minutes = Math.floor((state.seconds[now] || 0) / 60);
+const days = streak(state, now);
+const hour = new Date().getHours();
+const greet = hour < 11 ? 'Selamat pagi' : hour < 15 ? 'Selamat siang' : hour < 18 ? 'Selamat sore' : 'Selamat malam';
+const name = account()?.name.split(' ')[0];
 
-$('#continue').innerHTML = `
-  <div>
-    <h2>${icon('book')} ${lastId ? 'Lanjut belajar' : 'Mulai dari sini'}</h2>
-    <p>${CHAPTERS[next].title}</p>
-    ${bar(`${percent}% bab selesai`)}
+$('#hero').innerHTML = `
+  <div class="hello">
+    <h1 id="greet"></h1>
+    ${next ? `
+    <p>${percent(next) ? 'Lanjutkan' : 'Mulai dari'} <strong>${next.title}</strong> (${next.subject}, ${PATHS[path].name}).</p>
+    <div class="row">
+      <a class="pill solid" href="${next.href}">${stepsOf(state, next).read ? 'Baca ulang' : 'Buka materi'}</a>
+      <a class="pill ghost" href="${quizHref(next)}">Kerjakan kuis</a>
+    </div>` : '<p>Pilih dulu kamu belajar untuk apa. Materinya menyesuaikan.</p>'}
   </div>
-  <a class="go" href="${CHAPTERS[next].href}" aria-label="Buka ${CHAPTERS[next].title}">→</a>`;
+  <div class="buddy">
+    <p class="bubble" role="status"></p>
+    <button type="button" class="mascot" aria-label="Sapa maskot"><img src="img/maskot.webp" width="600" height="600" alt=""></button>
+  </div>`;
+$('#greet').textContent = `${greet}${name ? `, ${name}` : ''}!`;
 
-// Ilustrasi asli Studiolika: bentuk geometri dan deret batang.
-const art = [
-  '<svg class="art" viewBox="0 0 120 100"><circle cx="70" cy="34" r="26" fill="#fff"/><path d="M70 34V8a26 26 0 0124 36z" fill="#f29ac0"/><rect x="14" y="52" width="40" height="40" rx="9" fill="#6d8e5b" transform="rotate(-14 34 72)"/><path d="M76 94l22-38 22 38z" fill="#1d231b"/></svg>',
-  '<svg class="art" viewBox="0 0 120 100"><rect x="10" y="68" width="20" height="30" rx="7" fill="#fff"/><rect x="36" y="50" width="20" height="48" rx="7" fill="#f29ac0"/><rect x="62" y="30" width="20" height="68" rx="7" fill="#6d8e5b"/><rect x="88" y="6" width="20" height="92" rx="7" fill="#1d231b"/></svg>',
-];
-$('#courses').innerHTML = ids.map((id, i) => `
-  <a class="course ${i ? 'lilac' : 'pink'}" href="${CHAPTERS[id].href}">
-    <span><h3>${CHAPTERS[id].title}</h3><small>Matematika kelas 10, bab ${i + 1}</small></span>
-    ${art[i % art.length]}
-    <span class="badge">${state.done[id] ? '100' : '0'}<small>%</small></span>
-  </a>`).join('');
-
-// Maskot asli Studiolika (dirender oleh tools/render_mascot.py).
-$('#progress').innerHTML = `
-  <div class="head"><span>Progres</span><span>${percent}%</span></div>
-  ${bar(`Progres ${percent}%`)}
-  <button type="button" class="mascot" aria-label="Sapa maskot Studiolika"><img src="img/maskot.webp" width="600" height="600" alt=""></button>`;
-
-const today = new Date();
-const monday = new Date(today);
-monday.setDate(today.getDate() - (today.getDay() + 6) % 7);
-$('#week').innerHTML = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map((name, i) => {
-  const d = new Date(monday);
-  d.setDate(monday.getDate() + i);
-  return `<span${d.getDate() === today.getDate() ? ' class="today" aria-current="date"' : ''}><small>${name}</small>${d.getDate()}</span>`;
-}).join('');
-
-const subjects = [['Matematika', percent, '#7766c6', '∑'], ['Fisika', 0, '#ffc983', 'F'], ['Kimia', 0, '#dcea78', 'K'], ['Biologi', 0, '#ff74bd', 'B']];
-$('#bars').innerHTML = subjects.map(([name, part, color, mark]) => `
-  <div role="img" aria-label="${name} ${part}%">
-    <span class="tube"><i style="height:${Math.max(part, 34)}%;background:${color}"></i><b>${mark}</b></span>
-    <small>${name}</small>
-  </div>`).join('');
-
-$('#next').innerHTML = ids.map((id, i) => `
-  <a href="${CHAPTERS[id].href}"><span class="dot ${i ? 'lilac' : 'pink'}">${i + 1}</span><span><strong>${CHAPTERS[id].title}</strong><small>${state.done[id] ? 'Selesai' : 'Belum selesai'}</small></span><em>→</em></a>`).join('');
-
-$('#quick').addEventListener('submit', e => {
-  e.preventDefault();
-  const value = $('#answer').value.trim();
-  $('#result').textContent = !value ? 'Tulis dulu jawabanmu.' : value === '3' ? 'Benar, karena 2³ = 8.' : 'Belum tepat. 2 pangkat berapa hasilnya 8?';
+// Pemilih jalur
+$('#path h2').textContent = path ? 'Jalur belajarmu' : 'Kamu lagi di mana?';
+$('#paths').innerHTML = Object.entries(PATHS).map(([key, p]) =>
+  `<button type="button" data-path="${key}" aria-pressed="${key === path}"><strong>${p.name}</strong><small>${p.note}</small></button>`).join('');
+$('#paths').addEventListener('click', e => {
+  const key = e.target.closest('button')?.dataset.path;
+  if (!key) return;
+  prefs.set('sl_path', key);
+  location.reload();
 });
 
-const list = document.querySelector('#folders');
-function draw(query = '') {
-  const found = FOLDERS.filter(f => f.title.toLowerCase().includes(query.trim().toLowerCase()));
-  list.innerHTML = found.map(f => {
-    const tag = f.href ? 'a' : 'div';
-    return `<${tag} class="folder${f.href ? '' : ' soon'}"${f.href ? ` href="${f.href}"` : ''}>
-      <span class="paper"></span><span class="front"><h3>${f.title}</h3><span>${f.note ?? 'Segera hadir'}</span></span>
-    </${tag}>`;
-  }).join('') || '<p>Tidak ada yang cocok. Coba kata lain.</p>';
-}
-document.querySelector('#search').addEventListener('input', e => draw(e.target.value));
-draw();
-
-// Maskot melompat kalau disapa.
-const mascot = document.querySelector('.mascot');
+const lines = [
+  days > 1 ? `${days} hari beruntun. Keren!` : 'Sedikit tiap hari sudah cukup.',
+  'Coba kartu hafalan, cuma 3 menit.',
+  'Salah di kuis itu bagian dari belajar.',
+  'Istirahat juga penting, ya.',
+];
+let line = 0;
+const bubble = $('.bubble'), mascot = $('.mascot');
+bubble.textContent = lines[0];
 mascot.addEventListener('click', () => {
+  bubble.textContent = lines[++line % lines.length];
   mascot.classList.remove('hop');
   void mascot.offsetWidth;
   mascot.classList.add('hop');
 });
+
+const active = activeDays(state);
+const week = [...Array(7)].map((_, i) => {
+  const d = new Date();
+  d.setDate(d.getDate() - 6 + i);
+  const iso = today(d);
+  return `<span class="${active.has(iso) ? 'on' : ''}${iso === now ? ' now' : ''}" aria-label="${iso}: ${active.has(iso) ? 'belajar' : 'belum'}"><i></i><small>${d.toLocaleDateString('id-ID', {weekday: 'narrow'})}</small></span>`;
+}).join('');
+
+let goal = prefs.get('sl_goal', 20);
+function paintGoal() {
+  const part = Math.min(100, minutes / goal * 100);
+  $('#today').innerHTML = `
+    <h2>Target hari ini</h2>
+    <div class="dial" style="--p:${part}"><div><strong>${minutes}</strong><small>dari ${goal} menit</small></div></div>
+    <label class="goal">Ubah target
+      <select>${[10, 20, 30, 45, 60].map(m => `<option value="${m}"${m === goal ? ' selected' : ''}>${m} menit</option>`).join('')}</select>
+    </label>
+    <p><strong>${days}</strong> hari beruntun</p>
+    <div class="week">${week}</div>`;
+  $('#today select').addEventListener('change', e => {
+    goal = Number(e.target.value);
+    prefs.set('sl_goal', goal);
+    paintGoal();
+    $('#today select').focus();
+  });
+}
+paintGoal();
+
+for (const el of document.querySelectorAll('[data-path-only]')) el.hidden = !path;
+if (path) {
+  const tiles = [
+    ['green', 'test', 'Kuis cepat', `${next.quiz.length} soal ${next.subject}`, quizHref(next)],
+    ['lilac', 'cards', 'Kartu hafalan', 'Balik kartu, ingat inti', cardsHref(next)],
+    path === 'snbt'
+      ? ['peach', 'chart', 'Try out SNBT', 'Berwaktu, dibahas di akhir', 'pages/tryout-snbt.html']
+      : ['peach', 'clock', 'Timer fokus', 'Belajar tanpa gangguan', 'pages/fokus.html'],
+  ];
+  $('#quick').innerHTML = tiles.map(([tone, ic, title, note, href]) =>
+    `<a class="tile ${tone}" href="${href}">${icon(ic)}<span><strong>${title}</strong><small>${note}</small></span></a>`).join('');
+  $('#subjects').innerHTML = subjectFolders(state, path, subjects(path));
+  const start = inPath(path).indexOf(next);
+  const soon = [...inPath(path).slice(start), ...inPath(path).slice(0, start)].filter(l => percent(l) < 100).slice(0, 4);
+  $('#chapters').innerHTML = lessonCards(state, soon.length ? soon : inPath(path).slice(0, 4));
+}

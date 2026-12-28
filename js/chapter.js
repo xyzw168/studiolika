@@ -13,8 +13,11 @@ export function chapterPage(id) {
   };
   button.addEventListener('click', () => { apply({type: 'done', id, date: today()}); paint(); });
   paint();
+  trackTime();
+}
 
-  // Waktu belajar dihitung hanya saat tab terlihat.
+// Waktu belajar dihitung hanya saat tab terlihat.
+export function trackTime() {
   let seconds = 0;
   const flush = (send = apply) => {
     if (seconds) send({type: 'seconds', date: today(), n: seconds});
