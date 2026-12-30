@@ -6,9 +6,8 @@ const NAV = [
   ['home', 'Beranda', 'index.html', 'home'],
   ['materi', 'Materi', 'pages/materi.html', 'book'],
   ['tryout', 'Latihan', 'pages/tryout.html', 'test'],
-  ['koleksi', 'Koleksi', 'pages/koleksi.html', 'saved'],
-  ['fokus', 'Fokus', 'pages/fokus.html', 'clock'],
   ['tracker', 'Progres', 'pages/tracker.html', 'chart'],
+  ['profil', 'Profil', 'pages/profil.html', 'user'],
 ];
 
 import {account, flushLater} from './progress.js';
@@ -47,6 +46,7 @@ export function mountShell(active) {
   const user = account();
   if (login && user) {
     login.textContent = user.name.split(' ')[0];
+    login.href = url('pages/profil.html');
     login.setAttribute('aria-label', `Profil ${user.name}`);
   }
   if (firebaseConfig) import('./auth.js').catch(error => console.warn('Akun tidak bisa dimuat:', error));

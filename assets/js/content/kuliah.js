@@ -2,7 +2,7 @@ export default [
   {
     id: 'kul-limit-kekontinuan',
     path: 'kuliah',
-    subject: 'Matematika',
+    subject: 'Kalkulus',
     title: 'Limit dan Kekontinuan',
     minutes: 15,
     sections: [
@@ -71,7 +71,7 @@ export default [
   {
     id: 'kul-dasar-algoritma',
     path: 'kuliah',
-    subject: 'Informatika',
+    subject: 'Algoritma',
     title: 'Dasar Algoritma',
     minutes: 14,
     sections: [
@@ -106,7 +106,7 @@ export default [
   {
     id: 'kul-menulis-akademik',
     path: 'kuliah',
-    subject: 'Keterampilan',
+    subject: 'Menulis Akademik',
     title: 'Menulis Akademik dan Sitasi',
     minutes: 13,
     sections: [
@@ -263,6 +263,1038 @@ export default [
      ],
      "k": 0,
      "why": "De Morgan."
+    }
+   ]
+  },
+  {
+   "id": "kul-pancasila",
+   "path": "kuliah",
+   "subject": "Pancasila",
+   "title": "Pancasila di Perguruan Tinggi",
+   "minutes": 12,
+   "sections": [
+    {
+     "h": "Mengapa dipelajari lagi?",
+     "html": "<p>Pancasila termasuk mata kuliah wajib di pendidikan tinggi menurut UU Nomor 12 Tahun 2012. Di kuliah, fokusnya analisis: menguji kebijakan dan persoalan nyata dengan nilai Pancasila.</p>"
+    },
+    {
+     "h": "Kedudukan",
+     "html": "<ul><li><strong>Dasar negara:</strong> sumber dari segala sumber hukum negara.</li><li><strong>Pandangan hidup:</strong> pedoman bersikap.</li><li><strong>Ideologi terbuka:</strong> nilai dasar tetap, penerapan mengikuti zaman.</li></ul>"
+    },
+    {
+     "h": "Tiga tingkat nilai",
+     "html": "<ul><li><strong>Nilai dasar:</strong> lima sila.</li><li><strong>Nilai instrumental:</strong> aturan yang menjabarkannya.</li><li><strong>Nilai praksis:</strong> perilaku sehari-hari.</li></ul>"
+    }
+   ],
+   "example": {
+    "q": "UU perlindungan anak termasuk nilai dasar, instrumental, atau praksis?",
+    "steps": [
+     "Undang-undang adalah aturan penjabaran.",
+     "Bukan sila itu sendiri dan bukan perilaku.",
+     "Jadi nilai instrumental."
+    ]
+   },
+   "cards": [
+    [
+     "Nilai dasar",
+     "Lima sila."
+    ],
+    [
+     "Nilai instrumental",
+     "Peraturan penjabaran."
+    ],
+    [
+     "Nilai praksis",
+     "Pengamalan nyata."
+    ],
+    [
+     "Ideologi terbuka",
+     "Luwes tanpa mengubah nilai dasar."
+    ],
+    [
+     "Dasar negara",
+     "Sumber hukum."
+    ],
+    [
+     "UU 12/2012",
+     "Tentang pendidikan tinggi."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Pengamalan gotong royong di kampus termasuk nilai",
+     "o": [
+      "dasar",
+      "instrumental",
+      "praksis",
+      "yuridis murni",
+      "material"
+     ],
+     "k": 2,
+     "why": "Perilaku nyata."
+    },
+    {
+     "q": "Ciri ideologi terbuka",
+     "o": [
+      "nilai dasarnya bisa diganti",
+      "dapat mengikuti perkembangan zaman",
+      "tertutup dari kritik",
+      "dipaksakan satu kelompok",
+      "hanya berlaku sekali"
+     ],
+     "k": 1,
+     "why": "Nilai dasar tetap, penerapan luwes."
+    },
+    {
+     "q": "Peraturan pemerintah yang menjabarkan sila termasuk nilai",
+     "o": [
+      "dasar",
+      "praksis",
+      "estetis",
+      "instrumental",
+      "vital"
+     ],
+     "k": 3,
+     "why": "Alat penjabaran."
+    },
+    {
+     "q": "Kedudukan Pancasila sebagai dasar negara berarti",
+     "o": [
+      "menjadi sumber hukum",
+      "menggantikan semua undang-undang",
+      "hanya slogan upacara",
+      "berlaku untuk pejabat saja",
+      "dapat diabaikan daerah"
+     ],
+     "k": 0,
+     "why": "Sumber segala sumber hukum."
+    },
+    {
+     "q": "Rumusan Pancasila yang sah terdapat pada",
+     "o": [
+      "Pembukaan UUD 1945 alinea keempat",
+      "Proklamasi",
+      "Pasal 33",
+      "Sumpah Pemuda",
+      "Piagam PBB"
+     ],
+     "k": 0,
+     "why": "Alinea keempat."
+    },
+    {
+     "q": "Musyawarah menyusun program himpunan mencerminkan sila",
+     "o": [
+      "pertama",
+      "kedua",
+      "ketiga",
+      "kelima",
+      "keempat"
+     ],
+     "k": 4,
+     "why": "Kerakyatan dan permusyawaratan."
+    }
+   ]
+  },
+  {
+   "id": "kul-kewarganegaraan",
+   "path": "kuliah",
+   "subject": "Kewarganegaraan",
+   "title": "Negara, Warga, dan Konstitusi",
+   "minutes": 12,
+   "sections": [
+    {
+     "h": "Unsur negara",
+     "html": "<p>Negara memiliki rakyat, wilayah, dan pemerintah yang berdaulat. Pengakuan negara lain bersifat deklaratif.</p>"
+    },
+    {
+     "h": "Hak dan kewajiban",
+     "html": "<p>Diatur terutama pada Pasal 27 sampai 34 UUD 1945. Hak selalu berjalan bersama kewajiban menghormati hak orang lain.</p>"
+    },
+    {
+     "h": "Demokrasi dan konstitusi",
+     "html": "<p>Konstitusi membatasi kekuasaan dan menjamin hak warga. Kekuasaan dibagi ke legislatif, eksekutif, dan yudikatif agar saling mengawasi.</p>"
+    }
+   ],
+   "example": {
+    "q": "Mengapa kekuasaan dipisah?",
+    "steps": [
+     "Kekuasaan terpusat mudah disalahgunakan.",
+     "Pemisahan membuat tiap lembaga bisa diawasi.",
+     "Tujuannya saling mengimbangi."
+    ]
+   },
+   "cards": [
+    [
+     "Unsur konstitutif",
+     "Rakyat, wilayah, pemerintah."
+    ],
+    [
+     "Unsur deklaratif",
+     "Pengakuan negara lain."
+    ],
+    [
+     "Legislatif",
+     "Membentuk undang-undang."
+    ],
+    [
+     "Eksekutif",
+     "Menjalankan undang-undang."
+    ],
+    [
+     "Yudikatif",
+     "Mengadili pelanggaran."
+    ],
+    [
+     "Konstitusi",
+     "Hukum dasar negara."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Yang bukan unsur konstitutif negara",
+     "o": [
+      "pengakuan negara lain",
+      "rakyat",
+      "wilayah",
+      "pemerintah berdaulat",
+      "penduduk tetap"
+     ],
+     "k": 0,
+     "why": "Pengakuan bersifat deklaratif."
+    },
+    {
+     "q": "Lembaga yang membentuk undang-undang termasuk",
+     "o": [
+      "eksekutif",
+      "yudikatif",
+      "legislatif",
+      "konsultatif",
+      "eksaminatif"
+     ],
+     "k": 2,
+     "why": "Di Indonesia DPR."
+    },
+    {
+     "q": "Fungsi utama konstitusi",
+     "o": [
+      "menghapus hak warga",
+      "mengatur harga pasar",
+      "menggantikan pengadilan",
+      "memilih presiden tiap hari",
+      "membatasi kekuasaan"
+     ],
+     "k": 4,
+     "why": "Sekaligus menjamin hak."
+    },
+    {
+     "q": "Mahkamah Agung termasuk kekuasaan",
+     "o": [
+      "yudikatif",
+      "legislatif",
+      "eksekutif",
+      "federatif",
+      "moneter"
+     ],
+     "k": 0,
+     "why": "Kekuasaan kehakiman."
+    },
+    {
+     "q": "Membayar pajak adalah contoh",
+     "o": [
+      "hak istimewa",
+      "pilihan pribadi",
+      "kebiasaan adat",
+      "hak politik",
+      "kewajiban warga negara"
+     ],
+     "k": 4,
+     "why": "Kewajiban hukum."
+    },
+    {
+     "q": "Upaya bela negara diatur antara lain pada",
+     "o": [
+      "Pasal 1 ayat 1",
+      "Pasal 27 ayat 3",
+      "Pasal 7",
+      "Pasal 16",
+      "Pasal 37"
+     ],
+     "k": 1,
+     "why": "Hak dan wajib bela negara."
+    }
+   ]
+  },
+  {
+   "id": "kul-fisika",
+   "path": "kuliah",
+   "subject": "Fisika Dasar",
+   "title": "Usaha dan Energi",
+   "minutes": 15,
+   "sections": [
+    {
+     "h": "Usaha",
+     "html": "<p>Usaha oleh gaya tetap: $W=Fs\\cos\\theta$, satuan joule. Gaya tegak lurus perpindahan tidak melakukan usaha.</p>"
+    },
+    {
+     "h": "Energi",
+     "html": "<p>Energi kinetik $E_k=\\frac12mv^2$. Energi potensial gravitasi dekat permukaan $E_p=mgh$.</p>"
+    },
+    {
+     "h": "Kekekalan",
+     "html": "<p>Tanpa gaya nonkonservatif, $E_k+E_p$ tetap. Teorema usaha-energi: $W_{total}=\\Delta E_k$.</p>"
+    }
+   ],
+   "example": {
+    "q": "Benda jatuh bebas dari 5 m ($g=10$). Kelajuan di tanah?",
+    "steps": [
+     "$mgh=\\frac12mv^2$.",
+     "$v^2=2\\cdot10\\cdot5=100$.",
+     "$v=10$ m/s."
+    ]
+   },
+   "cards": [
+    [
+     "$W$",
+     "$Fs\\cos\\theta$"
+    ],
+    [
+     "$E_k$",
+     "$\\frac12mv^2$"
+    ],
+    [
+     "$E_p$",
+     "$mgh$"
+    ],
+    [
+     "Satuan energi",
+     "joule"
+    ],
+    [
+     "Daya",
+     "$P=W/t$"
+    ],
+    [
+     "Teorema usaha-energi",
+     "$W=\\Delta E_k$"
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Gaya 10 N searah perpindahan 3 m. Usahanya",
+     "o": [
+      "30 J",
+      "13 J",
+      "3,3 J",
+      "7 J",
+      "300 J"
+     ],
+     "k": 0,
+     "why": "$10\\times3$."
+    },
+    {
+     "q": "Massa 2 kg berkelajuan 3 m/s. $E_k$",
+     "o": [
+      "9 J",
+      "6 J",
+      "18 J",
+      "3 J",
+      "12 J"
+     ],
+     "k": 0,
+     "why": "$\\frac12\\cdot2\\cdot9$."
+    },
+    {
+     "q": "Jika kelajuan jadi dua kali, $E_k$ menjadi",
+     "o": [
+      "dua kali",
+      "setengah",
+      "tetap",
+      "empat kali",
+      "delapan kali"
+     ],
+     "k": 3,
+     "why": "Sebanding $v^2$."
+    },
+    {
+     "q": "Gaya tegak lurus perpindahan menghasilkan usaha",
+     "o": [
+      "maksimum",
+      "negatif",
+      "sama dengan $Fs$",
+      "nol",
+      "tak hingga"
+     ],
+     "k": 3,
+     "why": "$\\cos90^\\circ=0$."
+    },
+    {
+     "q": "Usaha 600 J dalam 20 s. Dayanya",
+     "o": [
+      "30 W",
+      "12.000 W",
+      "580 W",
+      "620 W",
+      "3 W"
+     ],
+     "k": 0,
+     "why": "$600/20$."
+    },
+    {
+     "q": "Massa 1 kg pada ketinggian 4 m ($g=10$). $E_p$",
+     "o": [
+      "4 J",
+      "40 J",
+      "14 J",
+      "400 J",
+      "2,5 J"
+     ],
+     "k": 1,
+     "why": "$1\\cdot10\\cdot4$."
+    }
+   ]
+  },
+  {
+   "id": "kul-biologi",
+   "path": "kuliah",
+   "subject": "Biologi Dasar",
+   "title": "DNA dan Sintesis Protein",
+   "minutes": 15,
+   "sections": [
+    {
+     "h": "DNA",
+     "html": "<p>DNA berupa dua untai berpilin. Basanya berpasangan: A dengan T, G dengan C.</p>"
+    },
+    {
+     "h": "Transkripsi",
+     "html": "<p>Terjadi di inti sel eukariot. DNA dicetak menjadi mRNA. Pada RNA, urasil (U) menggantikan timin.</p>"
+    },
+    {
+     "h": "Translasi",
+     "html": "<p>Ribosom membaca mRNA per tiga basa (kodon). tRNA membawa asam amino yang sesuai. AUG adalah kodon awal.</p>"
+    }
+   ],
+   "example": {
+    "q": "Cetakan DNA TAC GGA. Apa mRNA-nya?",
+    "steps": [
+     "Pasangkan: T→A, A→U, C→G.",
+     "TAC menjadi AUG.",
+     "GGA menjadi CCU, hasilnya AUG CCU."
+    ]
+   },
+   "cards": [
+    [
+     "Pasangan DNA",
+     "A–T dan G–C."
+    ],
+    [
+     "RNA",
+     "Memakai U, bukan T."
+    ],
+    [
+     "Kodon",
+     "Tiga basa mRNA."
+    ],
+    [
+     "Transkripsi",
+     "DNA ke mRNA."
+    ],
+    [
+     "Translasi",
+     "mRNA ke protein."
+    ],
+    [
+     "Kodon awal",
+     "AUG."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Basa yang berpasangan dengan G",
+     "o": [
+      "C",
+      "A",
+      "T",
+      "U",
+      "G"
+     ],
+     "k": 0,
+     "why": "Guanin dengan sitosin."
+    },
+    {
+     "q": "Translasi berlangsung di",
+     "o": [
+      "nukleolus saja",
+      "lisosom",
+      "dinding sel",
+      "sentriol",
+      "ribosom"
+     ],
+     "k": 4,
+     "why": "Ribosom merakit protein."
+    },
+    {
+     "q": "Basa yang hanya ada pada RNA",
+     "o": [
+      "timin",
+      "adenin",
+      "guanin",
+      "urasil",
+      "sitosin"
+     ],
+     "k": 3,
+     "why": "U menggantikan T."
+    },
+    {
+     "q": "Sembilan basa mRNA menyandi paling banyak",
+     "o": [
+      "3 asam amino",
+      "9 asam amino",
+      "6 asam amino",
+      "1 asam amino",
+      "27 asam amino"
+     ],
+     "k": 0,
+     "why": "Satu kodon tiga basa."
+    },
+    {
+     "q": "Hasil transkripsi",
+     "o": [
+      "DNA baru dua untai",
+      "protein",
+      "lipid",
+      "glukosa",
+      "RNA"
+     ],
+     "k": 4,
+     "why": "Transkripsi membuat RNA."
+    },
+    {
+     "q": "Pembawa asam amino ke ribosom",
+     "o": [
+      "tRNA",
+      "mRNA",
+      "rDNA",
+      "DNA polimerase",
+      "ATP sintase"
+     ],
+     "k": 0,
+     "why": "Transfer RNA."
+    }
+   ]
+  },
+  {
+   "id": "kul-ekonomi",
+   "path": "kuliah",
+   "subject": "Pengantar Ekonomi",
+   "title": "Permintaan dan Penawaran",
+   "minutes": 14,
+   "sections": [
+    {
+     "h": "Hukum permintaan",
+     "html": "<p>Jika harga naik dan hal lain tetap, jumlah yang diminta turun.</p>"
+    },
+    {
+     "h": "Hukum penawaran",
+     "html": "<p>Jika harga naik dan hal lain tetap, jumlah yang ditawarkan naik.</p>"
+    },
+    {
+     "h": "Keseimbangan",
+     "html": "<p>Harga keseimbangan terjadi saat jumlah diminta sama dengan jumlah ditawarkan. Perubahan selain harga (pendapatan, biaya, selera) <strong>menggeser</strong> kurva.</p>"
+    }
+   ],
+   "example": {
+    "q": "$Q_d=100-2P$, $Q_s=20+2P$. Harga keseimbangan?",
+    "steps": [
+     "$100-2P=20+2P$.",
+     "$4P=80$.",
+     "$P=20$, $Q=60$."
+    ]
+   },
+   "cards": [
+    [
+     "Permintaan",
+     "Harga naik, jumlah diminta turun."
+    ],
+    [
+     "Penawaran",
+     "Harga naik, jumlah ditawarkan naik."
+    ],
+    [
+     "Keseimbangan",
+     "$Q_d=Q_s$"
+    ],
+    [
+     "Kelebihan penawaran",
+     "Harga di atas keseimbangan."
+    ],
+    [
+     "Barang substitusi",
+     "Saling menggantikan."
+    ],
+    [
+     "Biaya peluang",
+     "Pilihan terbaik yang dikorbankan."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Harga di bawah keseimbangan menimbulkan",
+     "o": [
+      "kelebihan penawaran",
+      "kelebihan permintaan",
+      "keseimbangan baru otomatis",
+      "penawaran nol",
+      "harga turun terus"
+     ],
+     "k": 1,
+     "why": "Pembeli lebih banyak dari barang."
+    },
+    {
+     "q": "Biaya produksi naik membuat kurva penawaran",
+     "o": [
+      "bergeser ke kanan",
+      "tidak berubah",
+      "menjadi datar pasti",
+      "hilang",
+      "bergeser ke kiri"
+     ],
+     "k": 4,
+     "why": "Penawaran berkurang di tiap harga."
+    },
+    {
+     "q": "Harga kopi naik, permintaan teh naik. Keduanya",
+     "o": [
+      "substitusi",
+      "komplementer",
+      "inferior",
+      "bebas",
+      "mewah"
+     ],
+     "k": 0,
+     "why": "Saling menggantikan."
+    },
+    {
+     "q": "$Q_d=50-P$ dan $Q_s=P$. Harga keseimbangan",
+     "o": [
+      "50",
+      "10",
+      "20",
+      "30",
+      "25"
+     ],
+     "k": 4,
+     "why": "$50-P=P$."
+    },
+    {
+     "q": "Kuliah berarti melepas gaji bekerja. Gaji itu disebut",
+     "o": [
+      "biaya tetap",
+      "subsidi",
+      "laba",
+      "inflasi",
+      "biaya peluang"
+     ],
+     "k": 4,
+     "why": "Yang dikorbankan."
+    },
+    {
+     "q": "Perubahan harga barang itu sendiri menyebabkan",
+     "o": [
+      "pergeseran kurva",
+      "kurva terbalik",
+      "selera berubah",
+      "gerak sepanjang kurva",
+      "pendapatan naik"
+     ],
+     "k": 3,
+     "why": "Bukan pergeseran."
+    }
+   ]
+  },
+  {
+   "id": "kul-akuntansi",
+   "path": "kuliah",
+   "subject": "Akuntansi Dasar",
+   "title": "Persamaan Dasar Akuntansi",
+   "minutes": 14,
+   "sections": [
+    {
+     "h": "Persamaan",
+     "html": "<p>Aset = Liabilitas + Ekuitas. Setiap transaksi harus menjaga kedua sisi seimbang.</p>"
+    },
+    {
+     "h": "Debit dan kredit",
+     "html": "<p>Aset dan beban bertambah di debit. Liabilitas, ekuitas, dan pendapatan bertambah di kredit.</p>"
+    },
+    {
+     "h": "Laporan",
+     "html": "<ul><li>Laba rugi: pendapatan dikurangi beban.</li><li>Neraca: aset, liabilitas, ekuitas.</li><li>Arus kas: kas masuk dan keluar.</li></ul>"
+    }
+   ],
+   "example": {
+    "q": "Beli perlengkapan Rp1 juta secara utang. Efeknya?",
+    "steps": [
+     "Perlengkapan (aset) bertambah 1 juta.",
+     "Utang (liabilitas) bertambah 1 juta.",
+     "Persamaan tetap seimbang."
+    ]
+   },
+   "cards": [
+    [
+     "Aset",
+     "Sumber daya milik usaha."
+    ],
+    [
+     "Liabilitas",
+     "Kewajiban atau utang."
+    ],
+    [
+     "Ekuitas",
+     "Hak pemilik."
+    ],
+    [
+     "Debit",
+     "Sisi kiri."
+    ],
+    [
+     "Kredit",
+     "Sisi kanan."
+    ],
+    [
+     "Laba",
+     "Pendapatan minus beban."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Aset 90 juta, liabilitas 30 juta. Ekuitas",
+     "o": [
+      "60 juta",
+      "120 juta",
+      "30 juta",
+      "90 juta",
+      "3 juta"
+     ],
+     "k": 0,
+     "why": "$90-30$."
+    },
+    {
+     "q": "Akun yang bertambah di debit",
+     "o": [
+      "utang usaha",
+      "kas",
+      "modal",
+      "pendapatan jasa",
+      "utang bank"
+     ],
+     "k": 1,
+     "why": "Kas adalah aset."
+    },
+    {
+     "q": "Pendapatan 8 juta, beban 5 juta. Laba",
+     "o": [
+      "3 juta",
+      "13 juta",
+      "5 juta",
+      "8 juta",
+      "40 juta"
+     ],
+     "k": 0,
+     "why": "$8-5$."
+    },
+    {
+     "q": "Membayar utang dengan kas membuat",
+     "o": [
+      "aset naik",
+      "ekuitas naik",
+      "liabilitas naik",
+      "tidak ada perubahan",
+      "aset dan liabilitas turun"
+     ],
+     "k": 4,
+     "why": "Kas dan utang berkurang."
+    },
+    {
+     "q": "Laporan yang menunjukkan posisi keuangan",
+     "o": [
+      "laba rugi",
+      "neraca",
+      "arus kas saja",
+      "jurnal umum",
+      "buku besar"
+     ],
+     "k": 1,
+     "why": "Posisi pada satu tanggal."
+    },
+    {
+     "q": "Setoran modal tunai oleh pemilik",
+     "o": [
+      "menambah utang",
+      "mengurangi aset",
+      "menambah aset dan ekuitas",
+      "menambah beban",
+      "menambah pendapatan"
+     ],
+     "k": 2,
+     "why": "Bukan pendapatan."
+    }
+   ]
+  },
+  {
+   "id": "kul-hukum",
+   "path": "kuliah",
+   "subject": "Pengantar Hukum",
+   "title": "Dasar Ilmu Hukum",
+   "minutes": 13,
+   "sections": [
+    {
+     "h": "Apa itu hukum",
+     "html": "<p>Hukum adalah seperangkat aturan yang mengatur tingkah laku, dibuat oleh pihak berwenang, dan memiliki sanksi.</p>"
+    },
+    {
+     "h": "Penggolongan",
+     "html": "<ul><li><strong>Publik:</strong> pidana, tata negara, administrasi negara.</li><li><strong>Privat:</strong> perdata dan dagang.</li></ul>"
+    },
+    {
+     "h": "Asas penting",
+     "html": "<ul><li><em>Legalitas:</em> tiada pidana tanpa aturan lebih dulu.</li><li><em>Lex specialis:</em> aturan khusus mengesampingkan yang umum.</li><li><em>Lex superior:</em> aturan lebih tinggi didahulukan.</li><li><em>Praduga tak bersalah.</em></li></ul>"
+    }
+   ],
+   "example": {
+    "q": "Peraturan daerah bertentangan dengan undang-undang. Asas apa?",
+    "steps": [
+     "Keduanya berbeda tingkat.",
+     "Undang-undang lebih tinggi.",
+     "Berlaku lex superior."
+    ]
+   },
+   "cards": [
+    [
+     "Legalitas",
+     "Harus ada aturan sebelum perbuatan."
+    ],
+    [
+     "Lex specialis",
+     "Khusus mengalahkan umum."
+    ],
+    [
+     "Lex superior",
+     "Tinggi mengalahkan rendah."
+    ],
+    [
+     "Lex posterior",
+     "Baru mengalahkan lama."
+    ],
+    [
+     "Hukum perdata",
+     "Hubungan antarperorangan."
+    ],
+    [
+     "Hukum pidana",
+     "Kejahatan dan pelanggaran."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Sengketa jual beli antarwarga termasuk hukum",
+     "o": [
+      "pidana",
+      "tata negara",
+      "administrasi",
+      "perdata",
+      "internasional publik"
+     ],
+     "k": 3,
+     "why": "Hubungan privat."
+    },
+    {
+     "q": "Aturan baru mengesampingkan aturan lama yang setingkat",
+     "o": [
+      "lex specialis",
+      "lex posterior",
+      "lex superior",
+      "praduga tak bersalah",
+      "legalitas"
+     ],
+     "k": 1,
+     "why": "Yang belakangan berlaku."
+    },
+    {
+     "q": "Orang dianggap tidak bersalah sampai ada putusan berkekuatan tetap",
+     "o": [
+      "lex superior",
+      "kebebasan berkontrak",
+      "itikad baik",
+      "nebis in idem",
+      "praduga tak bersalah"
+     ],
+     "k": 4,
+     "why": "Asas peradilan pidana."
+    },
+    {
+     "q": "Ciri khas hukum dibanding sopan santun",
+     "o": [
+      "sanksi yang dapat dipaksakan negara",
+      "tidak tertulis",
+      "berlaku sukarela",
+      "hanya untuk keluarga",
+      "tanpa lembaga"
+     ],
+     "k": 0,
+     "why": "Daya paksa."
+    },
+    {
+     "q": "Yang termasuk hukum publik",
+     "o": [
+      "hukum dagang",
+      "hukum waris",
+      "hukum perikatan",
+      "hukum keluarga",
+      "hukum pidana"
+     ],
+     "k": 4,
+     "why": "Melibatkan kepentingan umum."
+    },
+    {
+     "q": "Konstitusi Indonesia adalah",
+     "o": [
+      "KUHP",
+      "KUHPerdata",
+      "UUD 1945",
+      "Perpres",
+      "Perda"
+     ],
+     "k": 2,
+     "why": "Hukum dasar tertulis."
+    }
+   ]
+  },
+  {
+   "id": "kul-sosiologi",
+   "path": "kuliah",
+   "subject": "Pengantar Sosiologi",
+   "title": "Interaksi dan Sosialisasi",
+   "minutes": 12,
+   "sections": [
+    {
+     "h": "Interaksi sosial",
+     "html": "<p>Syaratnya kontak dan komunikasi. Bentuknya bisa asosiatif (kerja sama, akomodasi) atau disosiatif (persaingan, konflik).</p>"
+    },
+    {
+     "h": "Sosialisasi",
+     "html": "<p>Proses mempelajari nilai dan norma. Primer terjadi di keluarga, sekunder di sekolah, pertemanan, kerja, dan media.</p>"
+    },
+    {
+     "h": "Stratifikasi",
+     "html": "<p>Pelapisan masyarakat berdasarkan kekayaan, kekuasaan, kehormatan, atau pendidikan. Perpindahan antarlapisan disebut mobilitas sosial.</p>"
+    }
+   ],
+   "example": {
+    "q": "Anak petani menjadi dokter. Disebut apa?",
+    "steps": [
+     "Posisi sosial berubah antargenerasi.",
+     "Arahnya naik.",
+     "Mobilitas vertikal naik antargenerasi."
+    ]
+   },
+   "cards": [
+    [
+     "Syarat interaksi",
+     "Kontak dan komunikasi."
+    ],
+    [
+     "Asosiatif",
+     "Menyatukan."
+    ],
+    [
+     "Disosiatif",
+     "Merenggangkan."
+    ],
+    [
+     "Sosialisasi primer",
+     "Keluarga."
+    ],
+    [
+     "Mobilitas vertikal",
+     "Naik atau turun lapisan."
+    ],
+    [
+     "Norma",
+     "Aturan perilaku bersama."
+    ]
+   ],
+   "quiz": [
+    {
+     "q": "Agen sosialisasi pertama",
+     "o": [
+      "sekolah",
+      "media massa",
+      "tempat kerja",
+      "partai",
+      "keluarga"
+     ],
+     "k": 4,
+     "why": "Sosialisasi primer."
+    },
+    {
+     "q": "Contoh interaksi asosiatif",
+     "o": [
+      "tawuran",
+      "kerja bakti",
+      "persaingan tender",
+      "boikot",
+      "pertikaian"
+     ],
+     "k": 1,
+     "why": "Kerja sama."
+    },
+    {
+     "q": "Pindah kerja dengan jabatan setingkat disebut mobilitas",
+     "o": [
+      "horizontal",
+      "vertikal naik",
+      "vertikal turun",
+      "antargenerasi naik",
+      "struktural naik"
+     ],
+     "k": 0,
+     "why": "Lapisan tidak berubah."
+    },
+    {
+     "q": "Mediasi untuk meredakan sengketa termasuk",
+     "o": [
+      "konflik",
+      "kontravensi",
+      "persaingan",
+      "segregasi",
+      "akomodasi"
+     ],
+     "k": 4,
+     "why": "Upaya meredakan."
+    },
+    {
+     "q": "Dua syarat interaksi sosial",
+     "o": [
+      "uang dan jabatan",
+      "nilai dan harta",
+      "tempat dan waktu libur",
+      "umur dan gender",
+      "kontak dan komunikasi"
+     ],
+     "k": 4,
+     "why": "Tanpa keduanya tidak ada interaksi."
+    },
+    {
+     "q": "Dasar stratifikasi yang umum",
+     "o": [
+      "warna baju",
+      "kekayaan dan kekuasaan",
+      "nomor absen",
+      "golongan darah",
+      "zodiak"
+     ],
+     "k": 1,
+     "why": "Ukuran penghargaan masyarakat."
     }
    ]
   }

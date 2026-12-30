@@ -13,7 +13,8 @@ export function searchDialog(icon) {
     ['Timer fokus', 'Alat', 'pages/fokus.html'],
     ['Progres dan lencana', 'Halaman', 'pages/tracker.html'],
     ['Semua latihan', 'Halaman', 'pages/tryout.html'],
-    ['Masuk atau profil', 'Halaman', 'pages/login.html'],
+    ['Profil dan tujuan belajar', 'Halaman', 'pages/profil.html'],
+    ['Masuk atau daftar', 'Halaman', 'pages/login.html'],
   ];
   const dialog = document.createElement('dialog');
   dialog.className = 'search';

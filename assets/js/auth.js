@@ -21,6 +21,7 @@ const profileOf = (user, data) => ({
   name: data?.profile?.name || user.displayName || user.email.split('@')[0],
   email: user.email,
   kelas: data?.profile?.kelas || '',
+  bio: data?.profile?.bio || null,
 });
 
 // Gabungkan progres tamu ke akun, lalu hapus salinan tamu.
@@ -69,6 +70,11 @@ export async function push(op) {
     seconds: () => ({seconds: {[op.date]: increment(op.n)}}),
   }[op.type]();
   await setDoc(ref(user.uid), data, {merge: true});
+}
+
+export async function saveProfile(bio) {
+  const user = await ready;
+  if (user) await setDoc(ref(user.uid), {profile: {bio}}, {merge: true});
 }
 
 export async function register({name, kelas, email, password}) {

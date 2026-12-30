@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Profil | Studiolika</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="../assets/js/cards-data.js">
+  <link rel="modulepreload" href="../assets/js/content/k10.js">
+  <link rel="modulepreload" href="../assets/js/content/k11.js">
+  <link rel="modulepreload" href="../assets/js/content/k12.js">
+  <link rel="modulepreload" href="../assets/js/content/kuliah.js">
+  <link rel="modulepreload" href="../assets/js/content/skd.js">
+  <link rel="modulepreload" href="../assets/js/content/snbt.js">
+  <link rel="modulepreload" href="../assets/js/firebase-config.js">
+  <link rel="modulepreload" href="../assets/js/icons.js">
+  <link rel="modulepreload" href="../assets/js/insights.js">
+  <link rel="modulepreload" href="../assets/js/lessons.js">
+  <link rel="modulepreload" href="../assets/js/motion.js">
+  <link rel="modulepreload" href="../assets/js/paths.js">
+  <link rel="modulepreload" href="../assets/js/polish.js">
+  <link rel="modulepreload" href="../assets/js/prefs.js">
+  <link rel="modulepreload" href="../assets/js/profil.js">
+  <link rel="modulepreload" href="../assets/js/progress.js">
+  <link rel="modulepreload" href="../assets/js/quiz-data.js">
+  <link rel="modulepreload" href="../assets/js/search.js">
+  <link rel="modulepreload" href="../assets/js/shell.js">
+  <link rel="modulepreload" href="../assets/js/store.js">
+  <link rel="modulepreload" href="../assets/js/ui.js">
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <nav id="nav" aria-label="Menu utama"></nav>
+      <div class="actions">
+        <button id="theme" type="button" class="round"></button>
+        <a id="account" class="pill solid" href="login.html">Masuk</a>
+      </div>
+    </div>
+    <main class="page">
+<h1>Profil</h1>
+<section class="panel me"><span id="avatar" class="avatar"></span><div><h2 id="who"></h2><p id="now"></p></div><span id="session"></span></section>
+<h2>Sekarang mau apa?</h2>
+<div id="goals" class="folders" role="group" aria-label="Tujuan belajar"></div>
+<section id="rumpunbox" class="panel" hidden><h2>Rumpun prodimu</h2><div id="rumpun" class="tabs" role="group" aria-label="Rumpun"></div></section>
+<section class="panel"><h2>Biodata</h2>
+  <form id="bio" class="bio">
+    <label>Nama panggilan<input name="name" maxlength="40" autocomplete="nickname"></label>
+    <label>Sekolah atau kampus<input name="school" maxlength="60"></label>
+    <label>Kota<input name="city" maxlength="40"></label>
+    <label>Target kampus<input name="campus" maxlength="60"></label>
+    <label>Target prodi<input name="major" maxlength="60"></label>
+    <button class="pill solid">Simpan biodata</button>
+  </form>
+  <p class="hint" id="where"></p>
+</section>
+<div class="folders">
+  <a class="folder lilac" href="koleksi.html"><span class="paper"></span><span class="front"><h3>Koleksiku</h3><span>Catatan, tanda, soal salah</span></span></a>
+  <a class="folder peach" href="fokus.html"><span class="paper"></span><span class="front"><h3>Timer fokus</h3><span>Belajar tanpa gangguan</span></span></a>
+</div>
+    </main>
+  </div>
+  <script type="module" blocking="render">
+    import '../assets/js/profil.js';
+  </script>
+</body>
+</html>

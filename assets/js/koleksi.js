@@ -5,7 +5,7 @@ import {marks, notes, wrong} from './library.js';
 import {lessonCards} from './ui.js';
 import {runQuiz, quizKeys} from './quiz.js';
 
-mountShell('koleksi');
+mountShell('profil');
 const $ = sel => document.querySelector(sel);
 const questions = () => wrong().flatMap(x => {
   const q = byId(x.from)?.quiz.find(item => item.q === x.q);

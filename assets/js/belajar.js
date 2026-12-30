@@ -5,6 +5,8 @@ import {trackTime} from './chapter.js';
 import {url} from './paths.js';
 import {toast} from './polish.js';
 import {studyTools, watchSections} from './tools.js';
+import {visual} from './visuals.js';
+import {VIDEOS} from './videos.js';
 
 mountShell('materi');
 const $ = sel => document.querySelector(sel);
@@ -25,14 +27,19 @@ if (!lesson?.sections) {
       <nav class="toc panel" aria-label="Isi materi">
         ${lesson.sections.map((s, i) => `<a href="#s${i}">${s.h}</a>`).join('')}
         <a href="#contoh">Contoh soal</a>
-        <a href="${video}" target="_blank" rel="noopener">Cari video di YouTube</a>
+        <a href="#video">Video</a>
       </nav>
       <article class="materi">
+        ${visual(lesson.id)}
         ${lesson.sections.map((s, i) => `<section class="panel" id="s${i}"><h2>${s.h}</h2>${s.html}</section>`).join('')}
         <section class="panel example" id="contoh"><h2>Contoh soal</h2><div class="ask">${lesson.example.q}</div>
           <ol>${lesson.example.steps.map(s => `<li hidden>${s}</li>`).join('')}</ol>
           <button type="button" class="pill solid" id="step">Lihat langkah 1</button>
         </section>
+        <section class="panel" id="video"><h2>Video penjelasan</h2>
+          <div class="videos">${(VIDEOS[lesson.id] ?? []).map((v, i) => `<button type="button" class="video" data-v="${v}" aria-label="Putar video ${i + 1}: ${lesson.title}">
+            <img src="https://i.ytimg.com/vi/${v}/mqdefault.jpg" width="320" height="180" loading="lazy" alt=""><span></span></button>`).join('')}</div>
+          <a class="pill ghost" href="${video}" target="_blank" rel="noopener">Cari video lain di YouTube</a></section>
         <div class="row">
           <a class="pill solid" href="${quizHref(lesson)}">Latihan soal</a>
           <a class="pill ghost" href="${cardsHref(lesson)}">Kartu hafalan</a>
@@ -41,6 +48,12 @@ if (!lesson?.sections) {
         </div>
       </article>
     </div>`;
+
+  document.querySelectorAll('.video').forEach(b => b.addEventListener('click', () => {
+    b.replaceWith(Object.assign(document.createElement('iframe'), {className: 'video', allowFullscreen: true,
+      allow: 'autoplay; encrypted-media; picture-in-picture', title: `Video ${lesson.title}`,
+      src: `https://www.youtube-nocookie.com/embed/${b.dataset.v}?autoplay=1`}));
+  }));
 
   const steps = [...document.querySelectorAll('.example li')];
   let shown = 0;
