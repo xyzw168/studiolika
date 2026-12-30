@@ -19,6 +19,7 @@
   <link rel="modulepreload" href="../assets/js/content/k10.js">
   <link rel="modulepreload" href="../assets/js/content/k11.js">
   <link rel="modulepreload" href="../assets/js/content/k12.js">
+  <link rel="modulepreload" href="../assets/js/content/kuliah.js">
   <link rel="modulepreload" href="../assets/js/content/otomasi1.js">
   <link rel="modulepreload" href="../assets/js/content/otomasi2.js">
   <link rel="modulepreload" href="../assets/js/content/skd.js">
@@ -49,30 +50,21 @@
     </div>
     <main class="page">
 <div class="profile">
-<section class="panel me"><span id="avatar" class="avatar"></span><h1 id="who">Profil</h1><p id="sub"></p></section>
-<section class="panel"><h2>Tujuan belajar</h2>
-  <label class="field">Sekarang lagi fokus ke<select id="goal"></select></label>
-  <a id="open" class="pill ghost" hidden>Buka materinya</a>
-</section>
-<section class="panel"><h2>Biodata</h2>
-  <form id="bio" class="bio">
-    <label>Nama panggilan<input name="name" maxlength="40" autocomplete="nickname"></label>
-    <label>Sekolah atau kampus<input name="school" maxlength="60"></label>
-    <label>Kota<input name="city" maxlength="40"></label>
-    <label>Target kampus<input name="campus" maxlength="60"></label>
-    <label>Target atau prodi<input name="major" maxlength="60"></label>
-    <button class="pill solid">Simpan biodata</button>
-  </form>
-  <p class="hint" id="where"></p>
-</section>
-<section class="panel"><h2>Lainnya</h2>
-  <div class="lesson-list">
-    <a class="row-item" href="koleksi.html"><span class="name"><strong>Koleksiku</strong><small>Catatan, tanda, soal salah</small></span></a>
-    <a class="row-item" href="fokus.html"><span class="name"><strong>Timer fokus</strong><small>Belajar tanpa gangguan</small></span></a>
-    <a class="row-item" href="tracker.html"><span class="name"><strong>Progres belajar</strong><small>XP, runtutan hari, riwayat</small></span></a>
-  </div>
-  <div id="session"></div>
-</section>
+<h1 class="sr">Profil</h1>
+<form id="bio">
+  <section class="panel me"><span id="avatar" class="avatar"></span>
+    <input id="who" name="name" maxlength="40" autocomplete="nickname" placeholder="Namamu" aria-label="Nama panggilan">
+    <p id="sub"></p></section>
+  <section class="panel info">
+    <label><span>Sekolah atau kampus</span><input name="school" maxlength="60" placeholder="Ketuk untuk isi"></label>
+    <label><span>Prodi atau jurusan</span><input name="major" maxlength="60" placeholder="Ketuk untuk isi"></label>
+    <label><span>Kota</span><input name="city" maxlength="40" placeholder="Ketuk untuk isi"></label>
+    <label><span>Target</span><input name="campus" maxlength="60" placeholder="Ketuk untuk isi"></label>
+    <label><span>Fokus belajar</span><select id="goal"></select></label>
+  </section>
+</form>
+<p class="hint" id="where"></p>
+<div id="session"></div>
 </div>
     </main>
   </div>

@@ -1,18 +1,18 @@
 // Simulasi UTBK.
 import {runExam, minutes} from './exam.js';
 import {SUBTESTS, bank} from './utbk-data.js';
-import {TONES} from './ui.js';
 
-runExam({save: 'sl_utbk', quizId: 'snbt-tryout', word: 'subtes', subs: SUBTESTS, bank, intro(box, start) {
+runExam({save: 'sl_utbk', quizId: 'snbt-tryout', word: 'subtes', subs: SUBTESTS, bank,
+  title: 'SIMULASI UTBK', subtitle: 'Seleksi Nasional Berdasarkan Tes', intro(box, {full, single}) {
   box.innerHTML = `
-    <div class="panel start">
-      <p>160 soal, 195 menit, 7 subtes. Soal buatan Studiolika mengikuti pola UTBK, bukan soal resmi.</p>
-      <button type="button" class="pill solid" id="full">Mulai simulasi lengkap</button>
-    </div>
-    <h2>Atau latih satu subtes</h2>
-    <div class="folders">${SUBTESTS.map((s, i) => `<button type="button" class="folder ${TONES[i % TONES.length]}" data-sub="${s.id}">
-      <span class="paper"></span><span class="front"><h3>${s.name}</h3><span>${s.count} soal, ${minutes(s.seconds)}</span></span></button>`).join('')}</div>
-    <p class="hint">Di sini skor adalah persentase benar. UTBK asli memakai penilaian IRT.</p>`;
-  box.querySelector('#full').addEventListener('click', () => start(SUBTESTS.map(s => s.id)));
-  box.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => start([b.dataset.sub])));
+    <div class="panel sim">
+      <h2>Pilih jenis simulasi</h2>
+      <button type="button" class="sim-full" id="full"><strong>Simulasi Lengkap</strong><span>7 subtes, 160 soal, 195 menit</span></button>
+      <p class="hint">Ada dua mode: Ujian Asli dan Latihan Cepat.</p>
+      <h3>Latihan per subtes</h3>
+      <div class="sim-grid">${SUBTESTS.map(s => `<button type="button" data-sub="${s.id}"><strong>${s.code}</strong><span>${s.name}</span><small>${s.count} soal, ${minutes(s.seconds)}</small></button>`).join('')}</div>
+      <p class="hint">Soal buatan Studiolika mengikuti pola UTBK, bukan soal resmi. Skor = persentase benar, bukan IRT.</p>
+    </div>`;
+  box.querySelector('#full').addEventListener('click', () => full(SUBTESTS.map(s => s.id)));
+  box.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => single(b.dataset.sub)));
 }});

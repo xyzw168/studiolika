@@ -41,8 +41,11 @@ export const VISUALS = {
   'skd-tiu-deret': ['Cari pola deret', flow('Selisih', 'Selisih kedua', 'Rasio', 'Selang-seling')],
   'skd-tkp': ['Ciri pilihan terbaik', flow('Tenang', 'Layani', 'Taat aturan', 'Cari solusi')],
   'kul-limit-kekontinuan': ['Kurva dengan lubang: limit ada, fungsi tak kontinu', svg('Garis dengan titik berlubang', `<path class="line" d="M45 145L290 35"/><circle class="hole" cx="168" cy="90" r="7"/>${text(180, 108, 'limit ada')}`)],
+  'tro-mtk1-limit': ['Kurva dengan lubang: limit ada, fungsi tak kontinu', svg('Garis dengan titik berlubang', `<path class="line" d="M45 145L290 35"/><circle class="hole" cx="168" cy="90" r="7"/>${text(180, 108, 'limit ada')}`)],
   'kul-dasar-algoritma': ['Alur algoritma', flow('Masukan', 'Proses', 'Percabangan / perulangan', 'Keluaran')],
+  'tro-alpro': ['Alur algoritma', flow('Masukan', 'Proses', 'Percabangan / perulangan', 'Keluaran')],
   'kul-fisika': ['Energi berubah bentuk', flow('Energi potensial', 'jatuh', 'Energi kinetik')],
+  'tro-fisika': ['Energi berubah bentuk', flow('Energi potensial', 'jatuh', 'Energi kinetik')],
   'tro-mtk2-integral': ['Dari debit ke volume', flow('Debit $Q(t)$', 'integralkan', 'Volume')],
   'tro-mtk2-pd': ['Respons sistem orde satu', svg('Kurva naik menuju nilai akhir', `<path class="line" d="M30 160C80 60 150 45 300 40"/><path class="line two" d="M30 40H300"/>${text(96, 100, '63% saat t = τ')}`)],
   'tro-mekflu': ['Silinder hidrolik', flow('Gaya kecil', 'tekanan', 'diteruskan', 'gaya besar')],
@@ -62,6 +65,16 @@ export const VISUALS = {
   'tro-elan-prak': ['Catu daya sederhana', flow('Trafo', 'Penyearah', 'Filter', 'Beban')],
   'tro-rl': ['Dua hukum Kirchhoff', cols(['KCL', 'arus di simpul'], ['KVL', 'tegangan di loop'])],
   'tro-rl-prak': ['Alur praktikum', flow('Hitung', 'Rangkai', 'Ukur', 'Bandingkan')],
+  'kul-statistika-deskriptif': ['Ukuran data', cols(['Mean', 'rata-rata'], ['Median', 'nilai tengah'], ['Modus', 'paling sering'], ['Simpangan baku', 'sebaran'])],
+  'kul-menulis-akademik': ['Proses menulis', flow('Topik', 'Kerangka', 'Draf', 'Kutipan', 'Revisi')],
+  'kul-logika': ['Kapan bernilai salah', cols(['p ∧ q', 'salah satu salah'], ['p ∨ q', 'keduanya salah'], ['p → q', 'p benar, q salah'])],
+  'kul-pancasila': ['Kedudukan Pancasila', cols(['Dasar negara', 'sumber hukum'], ['Pandangan hidup', 'pedoman sikap'], ['Ideologi terbuka', 'mengikuti zaman'])],
+  'kul-kewarganegaraan': ['Hak dan kewajiban', cols(['Hak', 'pendidikan, pekerjaan, berpendapat'], ['Kewajiban', 'taat hukum, bela negara, pajak'])],
+  'kul-biologi': ['Dari gen ke protein', flow('DNA', 'transkripsi', 'RNA', 'translasi', 'Protein')],
+  'kul-ekonomi': ['Permintaan dan penawaran', svg('Kurva permintaan turun, penawaran naik', `<path class="line" d="M55 35L280 145"/><path class="line two" d="M55 145L280 35"/><circle cx="167" cy="90" r="6"/>${text(285, 150, 'D')}${text(285, 35, 'S')}${text(178, 94, 'seimbang')}`)],
+  'kul-akuntansi': ['Persamaan dasar akuntansi', cols(['Aset', 'milik usaha'], ['= Liabilitas', 'utang'], ['+ Ekuitas', 'modal'])],
+  'kul-hukum': ['Dua ranah hukum', cols(['Publik', 'negara dan warga: pidana, tata negara'], ['Privat', 'antarwarga: perdata, dagang'])],
+  'kul-sosiologi': ['Sosialisasi', flow('Keluarga', 'Sekolah', 'Teman sebaya', 'Masyarakat')],
 };
 
 export const visual = id => VISUALS[id]

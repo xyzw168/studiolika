@@ -29,11 +29,18 @@ test('tiap materi punya gambar, dan tiap matkul semester 1 dan 2 punya materi', 
   const {VISUALS} = await import('../assets/js/visuals.js');
   const {MATKUL} = await import('../assets/js/prodi.js');
   for (const l of LESSONS.filter(l => l.sections)) assert.ok(VISUALS[l.id], l.id);
-  for (const l of inPath('kuliah')) assert.ok(MATKUL.some(m => m.name === l.subject && m.sem === l.sem), l.id);
+  for (const l of inPath('tro')) assert.ok(MATKUL.some(m => m.name === l.subject && m.sem === l.sem), l.id);
   for (const m of MATKUL) {
-    const own = inPath('kuliah').filter(l => l.subject === m.name);
+    const own = inPath('tro').filter(l => l.subject === m.name);
     assert.ok(own.length >= (m.prac ? 2 : 1), m.name);
   }
+});
+
+test('kuliah umum: tiap matkul masuk tepat satu rumpun', async () => {
+  const {RUMPUN} = await import('../assets/js/lessons.js');
+  const all = Object.values(RUMPUN).flat();
+  assert.equal(new Set(all).size, all.length);
+  for (const l of inPath('kuliah')) assert.ok(all.includes(l.subject), l.subject);
 });
 
 test('TKA: jumlah soal dan waktu sesuai, tanpa soal ganda', async () => {

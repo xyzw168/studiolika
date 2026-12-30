@@ -28,6 +28,9 @@ const lines = [
 ];
 let line = 0;
 
+const tile = ([tone, ic, title, note, href]) =>
+  `<a class="tile ${tone}" href="${href}">${icon(ic)}<span><strong>${title}</strong><small>${note}</small></span></a>`;
+
 function paintPath() {
   const path = pathFor(prefs.get('sl_path', null), account()?.kelas);
   const next = path && pickNext(path, state.last, percent);
@@ -61,17 +64,12 @@ function paintPath() {
 
   for (const el of document.querySelectorAll('[data-path-only]')) el.hidden = !path;
   if (!path) return;
-  const missed = wrong().length;
   const tiles = [
     ['green', 'test', 'Kuis cepat', `${next.quiz.length} soal ${next.subject}`, quizHref(next)],
     ['lilac', 'cards', 'Kartu hafalan', 'Balik kartu, ingat inti', cardsHref(next)],
-    ['pink', 'redo', 'Soal salah', missed ? `${missed} soal menunggu diulang` : 'Belum ada, bagus', url('pages/koleksi.html')],
-    path === 'snbt'
-      ? ['peach', 'chart', 'Try out SNBT', 'Berwaktu, dibahas di akhir', url('pages/tryout-snbt.html')]
-      : ['peach', 'clock', 'Timer fokus', 'Belajar tanpa gangguan', url('pages/fokus.html')],
+    ...(path === 'snbt' ? [['peach', 'chart', 'Try out SNBT', 'Berwaktu, dibahas di akhir', url('pages/tryout-snbt.html')]] : []),
   ];
-  $('#quick').innerHTML = tiles.map(([tone, ic, title, note, href]) =>
-    `<a class="tile ${tone}" href="${href}">${icon(ic)}<span><strong>${title}</strong><small>${note}</small></span></a>`).join('');
+  $('#quick').innerHTML = tiles.map(tile).join('');
   $('#subjects').innerHTML = subjectFolders(state, path, subjects(path));
   const list = inPath(path), start = list.indexOf(next);
   const soon = [...list.slice(start), ...list.slice(0, start)].filter(l => percent(l) < 100).slice(0, 4);
@@ -79,6 +77,13 @@ function paintPath() {
 }
 
 paintPath();
+
+const missed = wrong().length;
+$('#tools').innerHTML = [
+  ['lilac', 'atom', 'TRO Undip', 'Materi khusus prodi', `${url('pages/materi.html')}?jalur=tro`],
+  ['peach', 'clock', 'Timer fokus', 'Belajar tanpa gangguan', url('pages/fokus.html')],
+  ['pink', 'redo', 'Koleksiku', missed ? `${missed} soal salah menunggu` : 'Catatan dan soal salah', url('pages/koleksi.html')],
+].map(tile).join('');
 
 const active = activeDays(state);
 const week = [...Array(7)].map((_, i) => {

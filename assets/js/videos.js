@@ -11,4 +11,5 @@ export const VIDEOS = {
   'snbt-pm': ['LMvgvLPibPs', 'cZKWNXRrPQQ'],
   'snbt-inggris': ['O4HB2D_yFVE', 'mRMAUKfvBmE'],
   'kul-limit-kekontinuan': ['8eY2OZMBWR8', '9-zjS25j7KQ'],
+  'tro-mtk1-limit': ['8eY2OZMBWR8', '9-zjS25j7KQ'],
 };
