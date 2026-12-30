@@ -73,3 +73,15 @@ $('#forgot').addEventListener('click', () => {
   if (!email.value || !email.checkValidity()) { $('#message').textContent = 'Isi email dulu.'; return email.focus(); }
   run(auth => auth.reset(email.value), 'Kalau email terdaftar, tautan ganti password sudah dikirim.');
 });
+
+// Tombol lihat password.
+const password = document.querySelector('[name="password"]');
+const peek = Object.assign(document.createElement('button'), {type: 'button', className: 'chip', textContent: 'Lihat'});
+const row = Object.assign(document.createElement('span'), {className: 'password'});
+password.replaceWith(row);
+row.append(password, peek);
+peek.addEventListener('click', () => {
+  const hidden = password.type === 'password';
+  password.type = hidden ? 'text' : 'password';
+  peek.textContent = hidden ? 'Sembunyikan' : 'Lihat';
+});

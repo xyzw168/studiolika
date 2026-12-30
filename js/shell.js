@@ -26,6 +26,8 @@ const NAV = [
 import {account, flushLater} from './progress.js';
 import {firebaseConfig} from './firebase-config.js';
 import {searchDialog} from './search.js';
+import {swapTheme} from './motion.js';
+import {polish} from './polish.js';
 
 const dark = () => document.documentElement.dataset.theme === 'dark';
 
@@ -41,13 +43,17 @@ export function mountShell(active, base = '') {
     button.setAttribute('aria-label', dark() ? 'Pakai mode terang' : 'Pakai mode gelap');
   };
   button.addEventListener('click', () => {
-    document.documentElement.dataset.theme = dark() ? 'light' : 'dark';
-    try { localStorage.setItem('sl_theme', document.documentElement.dataset.theme); } catch {}
-    paint();
+    swapTheme(button, () => {
+      document.documentElement.dataset.theme = dark() ? 'light' : 'dark';
+      try { localStorage.setItem('sl_theme', document.documentElement.dataset.theme); } catch {}
+      paint();
+    });
   });
   paint();
 
   flushLater();
+  fastPages(base);
+  polish(base);
   searchDialog(base, icon);
   const login = document.querySelector('#account');
   const user = account();
@@ -56,4 +62,16 @@ export function mountShell(active, base = '') {
     login.setAttribute('aria-label', `Profil ${user.name}`);
   }
   if (firebaseConfig) import('./auth.js').catch(error => console.warn('Akun tidak bisa dimuat:', error));
+}
+
+// Halaman berikutnya diambil lebih dulu saat tautan disentuh, plus bisa dipasang dan dibuka offline.
+function fastPages(base) {
+  if (!document.querySelector('link[rel="manifest"]')) {
+    document.head.append(Object.assign(document.createElement('link'), {rel: 'manifest', href: `${base}manifest.webmanifest`}));
+  }
+  if (HTMLScriptElement.supports?.('speculationrules')) {
+    document.head.append(Object.assign(document.createElement('script'), {type: 'speculationrules',
+      textContent: JSON.stringify({prefetch: [{where: {href_matches: '/*'}, eagerness: 'moderate'}]})}));
+  }
+  navigator.serviceWorker?.register(`${base}sw.js`).catch(() => {});
 }
