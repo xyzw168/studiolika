@@ -74,7 +74,7 @@ export async function push(op) {
 
 export async function saveProfile(bio) {
   const user = await ready;
-  if (user) await setDoc(ref(user.uid), {profile: {bio}}, {merge: true});
+  if (user) await setDoc(ref(user.uid), {profile: bio.name ? {name: bio.name, bio} : {bio}}, {merge: true});
 }
 
 export async function register({name, kelas, email, password}) {

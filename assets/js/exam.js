@@ -6,15 +6,21 @@ import {recordAnswers} from './library.js';
 import {ask} from './polish.js';
 import {get, set} from './prefs.js';
 import {url} from './paths.js';
+import {account} from './progress.js';
 
 export const minutes = s => `${String(s / 60).replace('.', ',')} menit`;
 
 // intro(box, {start, past}) menggambar layar awal milik tiap ujian.
-export function runExam({save: SAVE, quizId, word, subs, bank, intro: paintIntro}) {
+export function runExam({save: SAVE, quizId, word, subs, bank, title, subtitle, intro: paintIntro}) {
 mountShell('tryout');
 trackTime();
 const box = document.querySelector('#quiz');
-const clock = s => [Math.floor(s / 3600), Math.floor(s / 60) % 60, s % 60].map(n => String(n).padStart(2, '0')).join(':');
+const clock = s => [Math.floor(s / 60), s % 60].map(n => String(n).padStart(2, '0')).join(':');
+// Nomor peserta hanya hiasan simulasi, dibuat sekali per perangkat.
+const number = get('sl_nomor', null) ?? `SL-${String(Math.floor(Math.random() * 1e6)).padStart(6, '0')}`;
+set('sl_nomor', number);
+const who = account()?.name ?? get('sl_bio', {}).name ?? 'Peserta';
+let listOpen = false;
 const typeset = () => window.MathJax?.typesetPromise?.([box]);
 const subtest = id => subs.find(s => s.id === id);
 let run = null, timer = 0;
@@ -34,13 +40,27 @@ function intro() {
       <div class="row"><button type="button" class="pill solid" id="resume">Lanjutkan</button><button type="button" class="pill ghost" id="drop">Hapus</button></div></div>` : ''}
     <div id="setup" class="view"></div>
     ${past.length ? `<div class="panel"><h2>Hasil sebelumnya</h2>${past.map(q => `<p>${q.date}: skor ${Number(q.score) || 0}</p>`).join('')}</div>` : ''}`;
-  paintIntro(box.querySelector('#setup'), start);
+  paintIntro(box.querySelector('#setup'), {full: chooseMode, single: id => start([id], 'latihan')});
   box.querySelector('#resume')?.addEventListener('click', () => { run = saved; exam(true); run.ends ? work() : lobby(); });
   box.querySelector('#drop')?.addEventListener('click', () => { set(SAVE, null); intro(); });
 }
 
-function start(ids) {
-  run = {ids, at: 0, no: 0, ends: 0, answers: {}, doubt: {}};
+function chooseMode(ids) {
+  const total = ids.reduce((a, id) => a + subtest(id).seconds, 0);
+  const card = (mode, tone, name, points, note) => `<section class="panel mode-card ${tone}"><h2>${name}</h2>
+    <ul>${points.map(p => `<li>${p}</li>`).join('')}</ul>${note ? `<p><strong>${note}</strong></p>` : ''}
+    <button type="button" class="pill solid" data-mode="${mode}">Pilih ${name}</button></section>`;
+  box.innerHTML = `
+    <div class="mode-head"><button type="button" class="pill ghost" id="quit">Kembali</button><h2>Pilih mode simulasi</h2></div>
+    ${card('asli', 'asli', 'Mode Ujian Asli', [`Waktu tiap ${word} terkunci. Total ${minutes(total)}.`, `${word === 'subtes' ? 'Subtes' : 'Mapel'} berikutnya terbuka setelah waktunya habis.`, 'Hasil dan pembahasan muncul di akhir.'], 'Waktu tidak bisa dilewati, seperti ujian sebenarnya.')}
+    ${card('latihan', 'latihan', 'Mode Latihan Cepat', [`Tiap ${word} boleh dikumpulkan sebelum waktunya habis.`, 'Cocok kalau waktumu terbatas.', 'Hasil dan pembahasan muncul di akhir.'])}`;
+  box.querySelector('#quit').addEventListener('click', intro);
+  box.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => start(ids, b.dataset.mode)));
+  scrollTo(0, 0);
+}
+
+function start(ids, mode) {
+  run = {ids, mode, at: 0, no: 0, ends: 0, answers: {}, doubt: {}};
   lobby();
 }
 
@@ -55,7 +75,7 @@ function lobby() {
       <small>${s.group}, ${word} ${run.at + 1} dari ${run.ids.length}</small>
       <h2>${s.name}</h2>
       <p>${s.count} soal, ${minutes(s.seconds)}.</p>
-      <ul><li>Waktu habis, ${word} otomatis ditutup.</li><li>Yang sudah ditutup tidak bisa dibuka lagi.</li><li>Jawaban salah tidak mengurangi nilai.</li></ul>
+      <ul><li>Waktu habis, ${word} otomatis ditutup.</li>${run.mode === 'asli' ? `<li>Mode Ujian Asli: ${word} tidak bisa diakhiri lebih cepat.</li>` : ''}<li>Yang sudah ditutup tidak bisa dibuka lagi.</li><li>Jawaban salah tidak mengurangi nilai.</li></ul>
       <div class="row"><button type="button" class="pill solid" id="go">Mulai ${word}</button><button type="button" class="pill ghost" id="quit">Keluar</button></div>
     </div>`;
   box.querySelector('#go').addEventListener('click', () => { run.ends = Date.now() + s.seconds * 1000; run.no = 0; work(); });
@@ -82,39 +102,57 @@ function show() {
   const s = subtest(run.ids[run.at]), list = questions(), q = list[run.no];
   const mine = (run.answers[s.id] ??= []), unsure = (run.doubt[s.id] ??= []);
   const tone = i => unsure[i] ? 'doubt' : mine[i] != null ? 'filled' : '';
+  const locked = run.mode === 'asli', last = run.no + 1 === list.length;
+  const size = get('sl_cbt_size', 17);
+  const side = box.querySelector('.cbt-side')?.scrollTop ?? 0;
   save();
   box.innerHTML = `
-    <header class="cbt-top"><div><small>Bagian ${run.at + 1} dari ${run.ids.length}</small><strong>${s.name}</strong></div>
-      <div class="cbt-time"><small>Sisa waktu</small><time></time></div></header>
-    <div class="cbt">
-      <section class="panel question">
-        <p class="cbt-no">Soal nomor ${run.no + 1}</p>
-        ${q.s ? `<div class="stimulus">${q.s}</div>` : ''}
-        <div class="ask">${q.q}</div>
-        ${q.o.map((t, j) => `<button type="button" class="choice${mine[run.no] === j ? ' picked' : ''}" data-j="${j}" aria-pressed="${mine[run.no] === j}"><kbd>${'ABCDE'[j]}</kbd><span>${t}</span></button>`).join('')}
+    <div class="cbt" style="--read:${size}px">
+      <header class="cbt-top"><span class="cbt-brand">${title}</span><strong aria-label="Soal nomor ${run.no + 1}">${run.no + 1}</strong>
+        <div class="cbt-time"><small>Sisa waktu</small><time></time></div></header>
+      <aside class="cbt-side">
+        <div class="cbt-id"><h2>${title}</h2><p>${subtitle}</p><img src="${url('assets/img/maskot.webp')}" width="600" height="600" alt=""></div>
+        <div class="cbt-card"><strong class="cbt-who"></strong><small>${number}</small></div>
+        <details class="cbt-card cbt-list"${listOpen || matchMedia('(min-width: 861px)').matches ? ' open' : ''}>
+          <summary><strong>${s.group}</strong><span>${s.name}</span><small>${word === 'subtes' ? 'Subtes' : 'Mapel'} ${run.at + 1} dari ${run.ids.length}</small></summary>
+          <div class="cbt-map">${list.map((_, i) => `<button type="button" data-i="${i}" class="${tone(i)}"${i === run.no ? ' aria-current="step"' : ''}>${i + 1}</button>`).join('')}</div>
+          <p class="legend"><span class="filled">Dijawab</span><span class="doubt">Ragu</span><span>Kosong</span></p>
+          ${locked ? '' : `<button type="button" class="pill ghost" id="close">Akhiri ${word}</button>`}
+        </details>
+      </aside>
+      <section class="cbt-main">
+        <div class="cbt-head"><span>Soal ${run.no + 1} dari ${list.length}</span>
+          <span><button type="button" data-size="-1" aria-label="Kecilkan huruf">A−</button><button type="button" data-size="1" aria-label="Besarkan huruf">A+</button></span></div>
+        <div class="cbt-body">
+          ${q.s ? `<div class="stimulus">${q.s}</div>` : ''}
+          <div class="ask">${q.q}</div>
+          ${q.o.map((t, j) => `<button type="button" class="opt${mine[run.no] === j ? ' picked' : ''}" data-j="${j}" aria-pressed="${mine[run.no] === j}"><kbd>${'ABCDE'[j]}</kbd><span>${t}</span></button>`).join('')}
+        </div>
         <div class="cbt-nav">
-          <button type="button" class="pill ghost" id="prev"${run.no ? '' : ' disabled'}>Sebelumnya</button>
-          <label class="pill ragu"><input type="checkbox" id="mark"${unsure[run.no] ? ' checked' : ''}> Ragu-ragu</label>
-          <button type="button" class="pill solid" id="next">${run.no + 1 < list.length ? 'Selanjutnya' : 'Akhiri'}</button>
+          <button type="button" class="cbt-btn" id="prev"${run.no ? '' : ' disabled'}>‹ Sebelumnya</button>
+          <button type="button" class="cbt-btn ragu" id="mark" aria-pressed="${!!unsure[run.no]}">Ragu-ragu</button>
+          <button type="button" class="cbt-btn next" id="next"${last && locked ? ' disabled' : ''}>${!last ? 'Soal berikutnya ›' : locked ? 'Tunggu waktu habis' : `Akhiri ${word}`}</button>
         </div>
       </section>
-      <aside class="panel cbt-side"><h3>Nomor soal</h3>
-        <div class="cbt-map">${list.map((_, i) => `<button type="button" data-i="${i}" class="${tone(i)}"${i === run.no ? ' aria-current="step"' : ''}>${i + 1}</button>`).join('')}</div>
-        <p class="legend"><span class="filled">Dijawab</span><span class="doubt">Ragu</span><span>Kosong</span></p>
-        <button type="button" class="pill ghost" id="close">Akhiri ${word}</button>
-      </aside>
     </div>`;
-  const move = i => { run.no = i; show(); tick(); };
-  box.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => {
+  box.querySelector('.cbt-who').textContent = who;
+  box.querySelector('.cbt-side').scrollTop = side;
+  const redraw = focus => { show(); tick(); if (focus) box.querySelector(focus)?.focus({preventScroll: true}); };
+  const move = i => { run.no = i; redraw(); };
+  box.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
     mine[run.no] = Number(b.dataset.j);
-    show(); tick();
-    box.querySelector(`.choice[data-j="${b.dataset.j}"]`).focus({preventScroll: true});
+    redraw(`.opt[data-j="${b.dataset.j}"]`);
   }));
-  box.querySelectorAll('.cbt-map button').forEach(b => b.addEventListener('click', () => move(Number(b.dataset.i))));
+  box.querySelectorAll('.cbt-map button').forEach(b => b.addEventListener('click', () => { listOpen = false; move(Number(b.dataset.i)); }));
+  box.querySelectorAll('[data-size]').forEach(b => b.addEventListener('click', () => {
+    set('sl_cbt_size', Math.min(23, Math.max(14, size + Number(b.dataset.size) * 2)));
+    redraw(`[data-size="${b.dataset.size}"]`);
+  }));
+  box.querySelector('.cbt-list summary').addEventListener('click', () => { listOpen = !box.querySelector('.cbt-list').open; });
   box.querySelector('#prev').addEventListener('click', () => move(run.no - 1));
-  box.querySelector('#next').addEventListener('click', () => run.no + 1 < list.length ? move(run.no + 1) : confirmClose());
-  box.querySelector('#close').addEventListener('click', confirmClose);
-  box.querySelector('#mark').addEventListener('change', e => { unsure[run.no] = e.target.checked; show(); tick(); });
+  box.querySelector('#next').addEventListener('click', () => last ? confirmClose() : move(run.no + 1));
+  box.querySelector('#close')?.addEventListener('click', confirmClose);
+  box.querySelector('#mark').addEventListener('click', () => { unsure[run.no] = !unsure[run.no]; redraw('#mark'); });
   typeset();
 }
 

@@ -10,6 +10,8 @@ const NAV = [
   ['profil', 'Profil', 'pages/profil.html', 'user'],
 ];
 
+const EXTRA = [['TRO Undip', 'pages/materi.html?jalur=tro', 'atom'], ['Timer fokus', 'pages/fokus.html', 'clock'], ['Koleksiku', 'pages/koleksi.html', 'redo']];
+
 import {account, flushLater} from './progress.js';
 import {firebaseConfig} from './firebase-config.js';
 import {searchDialog} from './search.js';
@@ -22,7 +24,8 @@ export function mountShell(active) {
   const links = NAV.map(([key, label, href, ic]) =>
     `<a href="${url(href)}"${key === active ? ' aria-current="page"' : ''}>${icon(ic, key === active)}<span>${label}</span></a>`).join('');
   document.querySelector('#nav').innerHTML =
-    `<a class="brand" href="${url('index.html')}"><i></i>Studiolika</a><div class="links">${links}</div>`;
+    `<a class="brand" href="${url('index.html')}"><i></i>Studiolika</a><div class="links">${links}</div><div class="extra">${EXTRA.map(([label, href, ic]) =>
+      `<a href="${url(href)}">${icon(ic)}<span>${label}</span></a>`).join('')}</div>`;
 
   const button = document.querySelector('#theme');
   const paint = () => {

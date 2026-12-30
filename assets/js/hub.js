@@ -3,7 +3,7 @@
 import {mountShell} from './shell.js';
 import {read, account} from './progress.js';
 import {MATKUL, PRODI} from './prodi.js';
-import {PATHS, pathFor, subjects, inPath, quizHref, cardsHref} from './lessons.js';
+import {PATHS, RUMPUN, pathFor, subjects, inPath, quizHref, cardsHref} from './lessons.js';
 import {stepsOf, TONES} from './ui.js';
 import {subjectIcon, icon} from './icons.js';
 import {url} from './paths.js';
@@ -25,7 +25,10 @@ export function hub(kind) {
   const subject = path && subjects(path).find(s => s === query.get('mapel'));
   const mine = pathFor(prefs.get('sl_path', null), account()?.kelas);
   const link = (jalur, mapel) => url(page) + (jalur ? `?jalur=${jalur}${mapel ? `&mapel=${encodeURIComponent(mapel)}` : ''}` : '');
-  const course = path === 'kuliah' && MATKUL.find(m => m.name === subject);
+  const course = path === 'tro' && MATKUL.find(m => m.name === subject);
+  // Kuliah umum dibagi per rumpun: rumpun -> mata kuliah -> materi.
+  const rumpun = path === 'kuliah' ? Object.keys(RUMPUN).find(r => subject ? RUMPUN[r].includes(subject) : r === query.get('rumpun')) : null;
+  const inRumpun = name => `${link('kuliah')}&rumpun=${encodeURIComponent(name)}`;
   const sem = course ? course.sem : query.get('sem') === '1' ? 1 : 2;
   const done = list => list.filter(l => stepsOf(state, l).percent === 100).length;
   const folder = (href, tone, svg, name, note, on) => `<a class="folder ${tone}${on ? ' mine' : ''}" href="${href}">
@@ -50,35 +53,52 @@ export function hub(kind) {
     const exams = drill ? `<div class="exams">
       <a class="panel banner" href="${url('pages/tryout-snbt.html')}"><div><h2>Try out SNBT</h2><p>160 soal, 7 subtes, waktu seperti UTBK.</p></div><span class="pill solid">Buka</span></a>
       <a class="panel banner" href="${url('pages/tka.html')}"><div><h2>Try out TKA</h2><p>3 mapel wajib dan 2 pilihan.</p></div><span class="pill solid">Buka</span></a></div>` : '';
-    return exams + GROUPS.map(([label, keys], g) => `<h2>${label}</h2><div class="folders">${keys.map((k, i) => k === 'tka'
+    const tro = `<a class="panel tro-card" href="${link('tro')}"><span class="ic">${icon('atom', true)}</span>
+      <span><small>Khusus prodi</small><strong>Teknologi Rekayasa Otomasi Undip</strong><span>${inPath('tro').length} modul, semester 1 dan 2</span></span></a>`;
+    return exams + tro + GROUPS.map(([label, keys], g) => `<h2>${label}</h2><div class="folders">${keys.map((k, i) => k === 'tka'
       ? folder(url('pages/tka.html'), TONES[(g + i) % TONES.length], icon('test', true), 'TKA', 'Wajib dan pilihan', false)
-      : folder(link(k), TONES[(g + i) % TONES.length], icon(k === 'snbt' ? 'target' : k === 'skd' ? 'flag' : 'cap', true), k === 'kuliah' ? PRODI : PATHS[k].name,
+      : folder(link(k), TONES[(g + i) % TONES.length], icon(k === 'snbt' ? 'target' : k === 'skd' ? 'flag' : 'cap', true), PATHS[k].name,
         `${inPath(k).length} materi${k === mine ? ', tujuanmu' : ''}`, k === mine)).join('')}</div>`).join('');
   }
 
   // Kuliah disusun seperti KRS: pilih semester, lalu daftar mata kuliahnya.
   function courses() {
-    const tabs = [1, 2].map(n => `<a href="${link('kuliah')}&amp;sem=${n}"${n === sem ? ' aria-current="page"' : ''}>Semester ${n}</a>`).join('');
+    const tabs = [1, 2].map(n => `<a href="${link('tro')}&amp;sem=${n}"${n === sem ? ' aria-current="page"' : ''}>Semester ${n}</a>`).join('');
     return `<div class="tabs">${tabs}</div><div class="courses">${MATKUL.filter(m => m.sem === sem).map((m, i) => {
-      const list = inPath('kuliah').filter(l => l.subject === m.name);
-      return `<a class="course ${TONES[i % TONES.length]}" href="${link('kuliah', m.name)}"><span class="ic">${subjectIcon(m.name)}</span>
+      const list = inPath('tro').filter(l => l.subject === m.name);
+      return `<a class="course ${TONES[i % TONES.length]}" href="${link('tro', m.name)}"><span class="ic">${subjectIcon(m.name)}</span>
         <span class="name"><strong>${m.name}</strong><small>${SKS(m, list.length)}</small>
         <span class="bar" role="img" aria-label="${done(list)} dari ${list.length} modul tuntas"><b style="width:${done(list) / list.length * 100}%"></b></span></span></a>`;
     }).join('')}</div>`;
   }
 
+  const card = (href, tone, svg, name, note) => `<a class="course ${tone}" href="${href}"><span class="ic">${svg}</span>
+    <span class="name"><strong>${name}</strong><small>${note}</small></span></a>`;
+
+  function general() {
+    if (rumpun) return `<div class="courses">${RUMPUN[rumpun].map((name, i) => {
+      const list = inPath('kuliah').filter(l => l.subject === name);
+      return card(link('kuliah', name), TONES[i % TONES.length], subjectIcon(name), name, `${list.length} materi, ${done(list)} tuntas`);
+    }).join('')}</div>`;
+    return `<div class="courses">${Object.entries(RUMPUN).map(([name, matkul], i) =>
+      card(inRumpun(name), TONES[i % TONES.length], icon(i ? 'book' : 'flag', true), name, matkul.join(', '))).join('')}</div>`;
+  }
+
   function shelf() {
-    if (path === 'kuliah') return courses();
+    if (path === 'tro') return courses();
+    if (path === 'kuliah') return general();
     return `<div class="folders">${subjects(path).map(subjectFolder).join('')}</div>`;
   }
 
-  const back = subject ? link(path) + (course ? `&sem=${sem}` : '') : path ? link() : null;
+  const back = subject ? (rumpun ? inRumpun(rumpun) : link(path) + (course ? `&sem=${sem}` : '')) : rumpun ? link('kuliah') : path ? link() : null;
   document.title = `${subject || (path ? PATHS[path].name : title)} | Studiolika`;
   $('#hub').innerHTML = `
     ${back ? `<a class="back" href="${back}">Kembali</a>` : ''}
-    <h1>${subject || (path === 'kuliah' ? PRODI : path ? `${title} ${PATHS[path].name}` : title)}</h1>
+    <h1>${subject || rumpun || (path === 'tro' ? PRODI : path === 'kuliah' ? PATHS.kuliah.name : path ? `${title} ${PATHS[path].name}` : title)}</h1>
     ${course ? `<p class="total">Semester ${sem}, kode ${course.code}${course.prac ? ` dan ${course.prac}` : ''}</p>`
-      : subject ? `<p class="total">${PATHS[path].name}</p>` : path === 'kuliah' ? '<p class="total">Undip. Ringkasan buatan Studiolika, cek juga RPS dosenmu.</p>' : ''}
+      : path === 'tro' && !subject ? '<p class="total">Khusus prodi TRO Undip. Ringkasan buatan Studiolika, cek juga RPS dosenmu.</p>'
+      : path === 'kuliah' && !subject && !rumpun ? '<p class="total">Matkul dasar yang dipakai banyak prodi. Pilih rumpunmu.</p>'
+      : subject ? `<p class="total">${PATHS[path].name}</p>` : ''}
     <input id="find" class="find" type="search" placeholder="Cari materi" aria-label="Cari materi">
     <div id="view" class="view"></div>`;
   const view = () => subject ? rows(inPath(path).filter(l => l.subject === subject)) : path ? shelf() : home();
@@ -86,7 +106,7 @@ export function hub(kind) {
     const words = $('#find').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     if (!words.length) { $('#view').innerHTML = view(); return; }
     const scope = path ? inPath(path) : Object.keys(PATHS).flatMap(inPath);
-    const found = scope.filter(l => (!subject || l.subject === subject) && words.every(w => `${l.title} ${l.subject}`.toLowerCase().includes(w)));
+    const found = scope.filter(l => (!rumpun || RUMPUN[rumpun].includes(l.subject)) && (!subject || l.subject === subject) && words.every(w => `${l.title} ${l.subject}`.toLowerCase().includes(w)));
     $('#view').innerHTML = found.length ? rows(found) : '<p>Tidak ketemu. Coba kata lain.</p>';
   }
   $('#find').addEventListener('input', paint);

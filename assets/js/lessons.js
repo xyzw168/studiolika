@@ -7,8 +7,17 @@ import k11 from './content/k11.js';
 import k12 from './content/k12.js';
 import otomasi1 from './content/otomasi1.js';
 import otomasi2 from './content/otomasi2.js';
+import kuliah from './content/kuliah.js';
 import snbt from './content/snbt.js';
 import skd from './content/skd.js';
+
+export const RUMPUN = {
+  'Wajib umum': ['Pancasila', 'Kewarganegaraan', 'Menulis Akademik'],
+  'Teknik dan komputer': ['Kalkulus', 'Algoritma', 'Matematika Diskret', 'Fisika Dasar'],
+  'Sains dan kesehatan': ['Biologi Dasar', 'Statistika'],
+  'Ekonomi dan bisnis': ['Pengantar Ekonomi', 'Akuntansi Dasar'],
+  'Sosial dan hukum': ['Pengantar Hukum', 'Pengantar Sosiologi'],
+};
 
 export const PATHS = {
   '10': {name: 'Kelas 10', note: 'Fondasi SMA'},
@@ -16,7 +25,8 @@ export const PATHS = {
   '12': {name: 'Kelas 12', note: 'Menuju kelulusan'},
   snbt: {name: 'SNBT', note: 'Latihan UTBK 2027'},
   skd: {name: 'SKD', note: 'Latihan CPNS'},
-  kuliah: {name: 'Kuliah', note: 'Teknologi Rekayasa Otomasi'},
+  tro: {name: 'TRO Undip', note: 'Teknologi Rekayasa Otomasi'},
+  kuliah: {name: 'Kuliah umum', note: 'Matkul dasar lintas prodi'},
 };
 
 const old = (n, title) => {
@@ -26,7 +36,7 @@ const old = (n, title) => {
 };
 
 export const LESSONS = [old(1, 'Eksponen dan Logaritma'), old(2, 'Barisan dan Deret'),
-  ...k10, ...k11, ...k12, ...snbt, ...skd, ...otomasi1, ...otomasi2]
+  ...k10, ...k11, ...k12, ...snbt, ...skd, ...kuliah, ...otomasi2, ...otomasi1]
   .map(l => ({href: url(`pages/belajar.html?id=${l.id}`), ...l}));
 
 export const byId = id => LESSONS.find(l => l.id === id);

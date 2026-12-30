@@ -9,7 +9,7 @@ const lessons = (await Promise.all(files.map(f => import(`../assets/js/content/$
 test('setiap materi lengkap dan kunci jawabannya sah', () => {
   assert.equal(new Set(lessons.map(l => l.id)).size, lessons.length);
   for (const l of lessons) {
-    assert.ok(['10', '11', '12', 'snbt', 'kuliah', 'skd'].includes(l.path), l.id);
+    assert.ok(['10', '11', '12', 'snbt', 'kuliah', 'tro', 'skd'].includes(l.path), l.id);
     assert.ok(l.id && l.subject && l.title && l.minutes > 0, l.id);
     assert.ok(l.sections.length >= 2 && l.sections.every(s => s.h && s.html), l.id);
     assert.ok(l.example.q && l.example.steps.length, l.id);

@@ -105,8 +105,8 @@ L('tro-rl-prak', 'Rangkaian Listrik', 'Praktikum: Ukur dan Bandingkan', 14, [
  ['Besaran wajib ditulis bersama', 'satuan', ['warna', 'nama alat saja', 'harga', 'jam kuliah'], 'Tanpa satuan tidak bermakna.'],
  ['Selisih kecil teori dan ukur biasanya karena', 'toleransi komponen', ['hukum Ohm salah', 'arus hilang', 'KVL tidak berlaku', 'listrik acak'], 'Komponen nyata tak ideal.']]),
 {
- "id": "kul-limit-kekontinuan",
- "path": "kuliah",
+ "id": "tro-mtk1-limit",
+ "path": "tro",
  "subject": "Matematika 1",
  "title": "Limit dan Kekontinuan",
  "minutes": 15,
@@ -237,8 +237,8 @@ L('tro-rl-prak', 'Rangkaian Listrik', 'Praktikum: Ukur dan Bandingkan', 14, [
 },
 
 {
- "id": "kul-dasar-algoritma",
- "path": "kuliah",
+ "id": "tro-alpro",
+ "path": "tro",
  "subject": "Algoritma dan Pemrograman",
  "title": "Dasar Algoritma",
  "minutes": 14,
@@ -370,8 +370,8 @@ L('tro-rl-prak', 'Rangkaian Listrik', 'Praktikum: Ukur dan Bandingkan', 14, [
 },
 
 {
- "id": "kul-fisika",
- "path": "kuliah",
+ "id": "tro-fisika",
+ "path": "tro",
  "subject": "Fisika",
  "title": "Usaha dan Energi",
  "minutes": 15,

@@ -9,7 +9,8 @@ const need = TKA.filter(s => s.group === 'Wajib');
 const choice = TKA.filter(s => s.group === 'Pilihan');
 const MATERI = ['Bahasa Indonesia', 'Matematika', 'Bahasa Inggris', 'Fisika', 'Kimia', 'Biologi'];
 
-runExam({save: 'sl_tka', quizId: 'tka-tryout', word: 'mapel', subs: TKA, bank: tkaBank, intro(box, start) {
+runExam({save: 'sl_tka', quizId: 'tka-tryout', word: 'mapel', subs: TKA, bank: tkaBank,
+  title: 'SIMULASI TKA', subtitle: 'Tes Kemampuan Akademik', intro(box, {full: begin, single}) {
   let picked = get('sl_tka_pick', ['mtl', 'fis']).filter(id => choice.some(s => s.id === id)).slice(0, 2);
   box.innerHTML = `
     <div class="panel start">
@@ -37,7 +38,7 @@ runExam({save: 'sl_tka', quizId: 'tka-tryout', word: 'mapel', subs: TKA, bank: t
     set('sl_tka_pick', picked);
     paint();
   }));
-  full.addEventListener('click', () => start([...need.map(s => s.id), ...picked]));
-  box.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => start([b.dataset.sub])));
+  full.addEventListener('click', () => begin([...need.map(s => s.id), ...picked]));
+  box.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => single(b.dataset.sub)));
   paint();
 }});
