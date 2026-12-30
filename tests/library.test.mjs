@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import {nextWrong, daysUntil} from '../js/library.js';
+import {nextWrong, daysUntil} from '../assets/js/library.js';
 
 test('soal salah masuk sekali, jawaban benar mengeluarkannya', () => {
   let list = nextWrong([], [{from: 'a', q: '1', ok: false}, {from: 'a', q: '2', ok: true}]);

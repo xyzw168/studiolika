@@ -2,10 +2,8 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Masuk | Studiolika</title>
-  <link rel="icon" href="img/favicon.svg">
-  <link rel="apple-touch-icon" href="img/icon-192.png">
   <script>
     (function () {
       var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
@@ -26,7 +24,6 @@
     </div>
     <main class="page">
 <div class="auth">
-<a class="back" href="index.html">Kembali</a>
 <h1 id="title">Masuk</h1>
 <p id="notice" class="panel" hidden></p>
 <section id="profile" class="panel" hidden><h2 id="who"></h2><p id="mail"></p><button id="logout" type="button" class="pill solid">Keluar</button></section>
@@ -46,7 +43,7 @@
 </div>
     </main>
   </div>
-  <script type="module" blocking="render">
+  <script type="module">
     import './js/login.js';
   </script>
 </body>

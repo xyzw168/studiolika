@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Masuk | Studiolika</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="../assets/js/cards-data.js">
+  <link rel="modulepreload" href="../assets/js/content/k10.js">
+  <link rel="modulepreload" href="../assets/js/content/k11.js">
+  <link rel="modulepreload" href="../assets/js/content/k12.js">
+  <link rel="modulepreload" href="../assets/js/content/kuliah.js">
+  <link rel="modulepreload" href="../assets/js/content/skd.js">
+  <link rel="modulepreload" href="../assets/js/content/snbt.js">
+  <link rel="modulepreload" href="../assets/js/firebase-config.js">
+  <link rel="modulepreload" href="../assets/js/icons.js">
+  <link rel="modulepreload" href="../assets/js/lessons.js">
+  <link rel="modulepreload" href="../assets/js/login.js">
+  <link rel="modulepreload" href="../assets/js/motion.js">
+  <link rel="modulepreload" href="../assets/js/paths.js">
+  <link rel="modulepreload" href="../assets/js/polish.js">
+  <link rel="modulepreload" href="../assets/js/progress.js">
+  <link rel="modulepreload" href="../assets/js/quiz-data.js">
+  <link rel="modulepreload" href="../assets/js/search.js">
+  <link rel="modulepreload" href="../assets/js/shell.js">
+  <link rel="modulepreload" href="../assets/js/store.js">
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <nav id="nav" aria-label="Menu utama"></nav>
+      <div class="actions">
+        <button id="theme" type="button" class="round"></button>
+        <a id="account" class="pill solid" href="login.html">Masuk</a>
+      </div>
+    </div>
+    <main class="page">
+<div class="auth">
+<a class="back" href="../index.html">Kembali</a>
+<h1 id="title">Masuk</h1>
+<p id="notice" class="panel" hidden></p>
+<section id="profile" class="panel" hidden><h2 id="who"></h2><p id="mail"></p><button id="logout" type="button" class="pill solid">Keluar</button></section>
+<section id="forms" class="panel">
+  <div class="row" role="group" aria-label="Pilih"><button type="button" class="pill solid" data-mode="in" aria-pressed="true">Masuk</button><button type="button" class="pill ghost" data-mode="up" aria-pressed="false">Daftar</button></div>
+  <form id="auth">
+    <label data-up hidden>Nama<input name="name" autocomplete="name" maxlength="40"></label>
+    <label data-up hidden>Kelas<select name="kelas"><option>10</option><option>11</option><option>12</option><option>Gap year</option><option>Kuliah</option><option>Lainnya</option></select></label>
+    <label>Email<input name="email" type="email" autocomplete="email" required></label>
+    <label>Password<input name="password" type="password" autocomplete="current-password" minlength="6" required></label>
+    <button class="pill solid" id="submit">Masuk</button>
+  </form>
+  <button type="button" id="google" class="pill ghost">Masuk dengan Google</button>
+  <button type="button" id="forgot" class="link">Lupa password?</button>
+  <p id="message" role="status"></p>
+</section>
+</div>
+    </main>
+  </div>
+  <script type="module" blocking="render">
+    import '../assets/js/login.js';
+  </script>
+</body>
+</html>

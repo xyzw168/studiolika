@@ -3,13 +3,13 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readdirSync} from 'node:fs';
 
-const files = readdirSync(new URL('../js/content/', import.meta.url)).filter(f => f.endsWith('.js'));
-const lessons = (await Promise.all(files.map(f => import(`../js/content/${f}`)))).flatMap(m => m.default);
+const files = readdirSync(new URL('../assets/js/content/', import.meta.url)).filter(f => f.endsWith('.js'));
+const lessons = (await Promise.all(files.map(f => import(`../assets/js/content/${f}`)))).flatMap(m => m.default);
 
 test('setiap materi lengkap dan kunci jawabannya sah', () => {
   assert.equal(new Set(lessons.map(l => l.id)).size, lessons.length);
   for (const l of lessons) {
-    assert.ok(['10', '11', '12', 'snbt', 'kuliah'].includes(l.path), l.id);
+    assert.ok(['10', '11', '12', 'snbt', 'kuliah', 'skd'].includes(l.path), l.id);
     assert.ok(l.id && l.subject && l.title && l.minutes > 0, l.id);
     assert.ok(l.sections.length >= 2 && l.sections.every(s => s.h && s.html), l.id);
     assert.ok(l.example.q && l.example.steps.length, l.id);

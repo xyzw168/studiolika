@@ -1,12 +1,10 @@
 import {mountShell, icon} from './shell.js';
 import {read, account, today} from './progress.js';
 import {PATHS, pathFor, pickNext, subjects, inPath, quizHref, cardsHref} from './lessons.js';
-import {streak, activeDays, level} from './insights.js';
-import {follow, countUp} from './motion.js';
+import {streak, activeDays} from './insights.js';
 import {stepsOf, subjectFolders, lessonCards} from './ui.js';
 import {wrong, tasks, setTasks, exam, setExam, daysUntil} from './library.js';
 import * as prefs from './prefs.js';
-import {toast} from './polish.js';
 
 mountShell('home');
 const state = read();
@@ -46,7 +44,6 @@ function paintPath() {
     </div>`;
   $('#greet').textContent = `${greet}${name ? `, ${name}` : ''}!`;
   const mascot = $('.mascot');
-  follow($('#hero'), mascot);
   mascot.addEventListener('click', () => {
     $('.bubble').textContent = lines[++line % lines.length];
     mascot.classList.remove('hop');
@@ -95,7 +92,6 @@ const week = [...Array(7)].map((_, i) => {
 }).join('');
 
 let goal = prefs.get('sl_goal', 20);
-const rank = level(state);
 function paintGoal() {
   const part = Math.min(100, minutes / goal * 100);
   $('#today').innerHTML = `
@@ -105,9 +101,7 @@ function paintGoal() {
       <select>${[10, 20, 30, 45, 60].map(m => `<option value="${m}"${m === goal ? ' selected' : ''}>${m} menit</option>`).join('')}</select>
     </label>
     <p><strong>${days}</strong> hari beruntun</p>
-    <div class="week">${week}</div>
-    <div class="level"><p><strong>Level ${rank.level}</strong><small>${rank.xp} / ${rank.next} XP</small></p>
-      <span class="bar" role="img" aria-label="${rank.percent}% ke level berikutnya"><b style="width:${rank.percent}%"></b></span></div>`;
+    <div class="week">${week}</div>`;
   $('#today select').addEventListener('change', e => {
     goal = Number(e.target.value);
     prefs.set('sl_goal', goal);
@@ -116,7 +110,6 @@ function paintGoal() {
   });
 }
 paintGoal();
-countUp($('#today .dial strong'));
 
 // Daftar tugas. Teks dari pengguna selalu dipasang lewat textContent.
 function paintTasks() {
@@ -129,11 +122,7 @@ function paintTasks() {
     label.append(check, Object.assign(document.createElement('span'), {textContent: task.text}));
     const remove = Object.assign(document.createElement('button'), {type: 'button', className: 'x', textContent: '✕'});
     remove.setAttribute('aria-label', `Hapus ${task.text}`);
-    remove.addEventListener('click', () => {
-      setTasks(list.filter((_, j) => j !== i));
-      paintTasks();
-      toast('Tugas dihapus', () => { setTasks(tasks().toSpliced(i, 0, task)); paintTasks(); });
-    });
+    remove.addEventListener('click', () => { setTasks(list.filter((_, j) => j !== i)); paintTasks(); });
     item.append(label, remove);
     return item;
   }));

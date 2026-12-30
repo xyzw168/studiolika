@@ -4,8 +4,6 @@ import {mountShell} from './shell.js';
 import {trackTime} from './chapter.js';
 import {byId} from './lessons.js';
 import {recordAnswers} from './library.js';
-import {ask as confirmBox} from './polish.js';
-import {calm, confetti, countUp, swipe} from './motion.js';
 
 const typeset = el => window.MathJax?.typesetPromise?.([el]);
 const clock = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
@@ -32,10 +30,8 @@ export function runQuiz(box, {id, questions, exam = false, seconds = 0, onDone})
 
   function go(i) {
     if (i < 0 || i >= list.length) return;
-    const way = Math.sign(i - at);
     at = i;
     show();
-    if (way && !calm()) box.querySelector('.question').animate?.([{opacity: 0, translate: `${way * 32}px 0`}, {opacity: 1, translate: '0 0'}], {duration: 260, easing: 'ease-out'});
   }
 
   function show() {
@@ -66,7 +62,6 @@ export function runQuiz(box, {id, questions, exam = false, seconds = 0, onDone})
       ${exam ? '<button type="button" class="link" id="end">Kumpulkan sekarang</button>' : ''}`;
     box.querySelectorAll('.choice').forEach(b => b.addEventListener('click', () => pick(Number(b.dataset.j))));
     box.querySelectorAll('.map button').forEach(b => b.addEventListener('click', () => go(Number(b.dataset.i))));
-    swipe(box.querySelector('.question'), way => go(at - way));
     box.querySelector('#prev').addEventListener('click', () => go(at - 1));
     box.querySelector('#mark').addEventListener('click', () => { doubt.has(at) ? doubt.delete(at) : doubt.add(at); show(); });
     box.querySelector('#next').addEventListener('click', () => at + 1 < list.length ? go(at + 1) : ask());
@@ -83,10 +78,10 @@ export function runQuiz(box, {id, questions, exam = false, seconds = 0, onDone})
     box.querySelector(exam ? `.choice[data-j="${j}"]` : '#next').focus({preventScroll: true});
   }
 
-  async function ask() {
+  function ask() {
     const empty = list.filter((q, i) => answers[i] === undefined).length;
-    if (empty && !await confirmBox(`${empty} soal belum dijawab. Kumpulkan sekarang?`, 'Kumpulkan')) return;
-    if (!over) finish();
+    if (empty && !confirm(`${empty} soal belum dijawab. Kumpulkan sekarang?`)) return;
+    finish();
   }
 
   function tick() {
@@ -133,8 +128,6 @@ export function runQuiz(box, {id, questions, exam = false, seconds = 0, onDone})
     box.querySelector('#again').addEventListener('click', () => runQuiz(box, {id, questions: list, exam, seconds, onDone}));
     typeset(box);
     scrollTo(0, 0);
-    countUp(box.querySelector('.done .dial strong'));
-    if (value >= 70) confetti();
     onDone?.(value);
   }
 

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {load, save, markDone, stats} from '../js/store.js';
+import {load, save, markDone, stats} from '../assets/js/store.js';
 const box = v => ({getItem: () => v, setItem() {}});
 const blocked = {getItem() { throw Error(); }, setItem() { throw Error(); }};
 test('data rusak atau diblokir -> kosong', () => {
@@ -17,8 +17,8 @@ test('detik jadi jam', () => {
   assert.equal(stats({...load(box(null)), seconds: {x: 3600, y: 1800}}).hours, 1.5);
 });
 
-import {reduce, merge, events} from '../js/store.js';
-import {score} from '../js/quiz-score.js';
+import {reduce, merge, events} from '../assets/js/store.js';
+import {score} from '../assets/js/quiz-score.js';
 const empty = () => load(box(null));
 test('reduce: detik ditambah, kuis dicatat, bab terakhir', () => {
   let s = reduce(empty(), {type: 'seconds', date: '2026-12-27', n: 30});
@@ -49,7 +49,7 @@ test('skor kuis', () => {
   assert.equal(score([], [0, 1]), 0);
 });
 
-import {streak, chapterSteps, badges} from '../js/insights.js';
+import {streak, chapterSteps, badges} from '../assets/js/insights.js';
 test('streak: hari beruntun, kemarin masih dihitung', () => {
   const s = {...empty(), seconds: {'2026-12-25': 60, '2026-12-26': 60}, quizzes: [{date: '2026-12-24', score: 50}]};
   assert.equal(streak(s, '2026-12-27'), 3);

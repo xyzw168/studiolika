@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bab 1: Eksponen dan Logaritma | Studiolika</title>
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
+  <script>
+    (function () {
+      var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
+      document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="../assets/css/app.css">
+  <script>window.MathJax = {tex: {inlineMath: [['$', '$'], ['\\(', '\\)']]}};</script>
+  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="../assets/js/cards-data.js">
+  <link rel="modulepreload" href="../assets/js/chapter.js">
+  <link rel="modulepreload" href="../assets/js/content/k10.js">
+  <link rel="modulepreload" href="../assets/js/content/k11.js">
+  <link rel="modulepreload" href="../assets/js/content/k12.js">
+  <link rel="modulepreload" href="../assets/js/content/kuliah.js">
+  <link rel="modulepreload" href="../assets/js/content/skd.js">
+  <link rel="modulepreload" href="../assets/js/content/snbt.js">
+  <link rel="modulepreload" href="../assets/js/firebase-config.js">
+  <link rel="modulepreload" href="../assets/js/icons.js">
+  <link rel="modulepreload" href="../assets/js/lessons.js">
+  <link rel="modulepreload" href="../assets/js/library.js">
+  <link rel="modulepreload" href="../assets/js/motion.js">
+  <link rel="modulepreload" href="../assets/js/paths.js">
+  <link rel="modulepreload" href="../assets/js/polish.js">
+  <link rel="modulepreload" href="../assets/js/prefs.js">
+  <link rel="modulepreload" href="../assets/js/progress.js">
+  <link rel="modulepreload" href="../assets/js/quiz-data.js">
+  <link rel="modulepreload" href="../assets/js/search.js">
+  <link rel="modulepreload" href="../assets/js/shell.js">
+  <link rel="modulepreload" href="../assets/js/store.js">
+  <link rel="modulepreload" href="../assets/js/tools.js">
+</head>
+<body>
+  <div class="app">
+    <div class="top">
+      <nav id="nav" aria-label="Menu utama"></nav>
+      <div class="actions">
+        <button id="theme" type="button" class="round"></button>
+        <a id="account" class="pill solid" href="login.html">Masuk</a>
+      </div>
+    </div>
+    <main class="page">
+<a class="back" href="materi.html?jalur=10&amp;mapel=Matematika">Kembali</a><h1>Bab 1: Eksponen dan Logaritma</h1>
+<article class="materi">
+<div class="video-section">
+            <h3>Video Pembelajaran: Eksponen dan Logaritma</h3>
+            <iframe 
+                width="100%" 
+                height="450" 
+                src="https://www.youtube.com/embed/lScgN1qnirY?si=67wgzyh_XMdQvjee" 
+                title="Sifat - sifat eksponen, Matematika kelas 10 kurikulum merdeka" 
+                frameborder="0" 
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowfullscreen>
+            </iframe>
+        </div>
+
+        <h2>Ringkasan Materi</h2>
+        <div class="two-column-ringkasan">
+            
+            <div class="kolom">
+                <h3>Ringkasan Materi Eksponen</h3>
+                
+                <h4>1. Pengertian Eksponen</h4>
+                <p>Eksponen adalah cara singkat untuk menuliskan perkalian berulang suatu bilangan.</p>
+                <p><strong>Bentuk Umum:</strong> $a^n$</p>
+                <ul>
+                    <li>$a$ adalah <strong>basis</strong> atau bilangan pokok.</li>
+                    <li>$n$ adalah <strong>eksponen</strong> atau pangkat.</li>
+                </ul>
+                <p>Contoh: $2^3$ (dibaca "dua pangkat tiga") berarti $2 \times 2 \times 2 = 8$.</p>
+                
+                <h4>2. Jenis-jenis Eksponen</h4>
+                <ul>
+                    <li>Pangkat Bilangan Asli (Positif): Contoh: $5^4$.</li>
+                    <li>Pangkat Nol: $a^0 = 1$ (dengan $a \ne 0$).</li>
+                    <li>Pangkat Bulat Negatif: $a^{-n} = \frac{1}{a^n}$ (dengan $a \ne 0$).</li>
+                    <li>Pangkat Rasional (Pecahan): $a^{\frac{m}{n}} = \sqrt[n]{a^m}$.</li>
+                </ul>
+                
+                <h4>3. Sifat-sifat Operasi Eksponen</h4>
+                <ul>
+                    <li>Perkalian: $a^m \times a^n = a^{m+n}$.</li>
+                    <li>Pembagian: $\frac{a^m}{a^n} = a^{m-n}$.</li>
+                    <li>Perpangkatan: $(a^m)^n = a^{mn}$.</li>
+                    <li>Perkalian Basis Berbeda: $(ab)^m = a^m b^m$.</li>
+                    <li>Pembagian Basis Berbeda: $(\frac{a}{b})^m = \frac{a^m}{b^m}$ (dengan $b \ne 0$).</li>
+                </ul>
+                
+                <h4>4. Aplikasi Eksponen</h4>
+                <ul>
+                    <li>Persamaan Eksponen: Digunakan untuk menyelesaikan persamaan di mana variabelnya ada di posisi pangkat. Contoh: Jika $a^{f(x)} = a^{g(x)}$, maka $f(x) = g(x)$.</li>
+                    <li>Fungsi Eksponen: Digunakan untuk memodelkan pertumbuhan atau peluruhan, seperti pertumbuhan populasi.</li>
+                </ul>
+            </div>
+            
+            <div class="kolom">
+                <h3>Ringkasan Materi Logaritma</h3>
+                
+                <p>Logaritma adalah kebalikan dari eksponen. Berfungsi untuk mencari pangkat (eksponen) dari suatu bilangan pokok (basis) hingga menghasilkan nilai tertentu.</p>
+                
+                <p><strong>Bentuk Umum Logaritma:</strong></p>
+                $$^a\log b = c \iff a^c = b$$
+                <ul>
+                    <li>$a$: basis atau bilangan pokok, dengan syarat $a>0$ dan $a \ne 1$.</li>
+                    <li>$b$: numerus (bilangan yang dicari logaritmanya), dengan syarat $b>0$.</li>
+                    <li>$c$: hasil logaritma.</li>
+                </ul>
+                
+                <h4>Sifat-sifat Logaritma</h4>
+                <ul>
+                    <li>Sifat perkalian: $^a\log(x \cdot y) = ^a\log x + ^a\log y$.</li>
+                    <li>Sifat pembagian: $^a\log (\frac{x}{y}) = ^a\log x - ^a\log y$.</li>
+                    <li>Sifat perpangkatan: $^a\log x^n = n \cdot ^a\log x$.</li>
+                    <li>Sifat perubahan basis: $^a\log x = \frac{^p\log x}{^p\log a}$ atau $^a\log x = \frac{1}{^x\log a}$.</li>
+                    <li>Sifat identitas: $^a\log a = 1$.</li>
+                    <li>Sifat numerus 1: $^a\log 1 = 0$.</li>
+                    <li>Sifat kebalikan basis-numerus: $^a\log b \cdot ^b\log a = 1$.</li>
+                    <li>Sifat pangkat logaritma: $a^{^a\log b} = b$.</li>
+                </ul>
+                
+                <h4>Contoh Soal Logaritma</h4>
+                <div class="contoh-soal">
+                    <p><strong>Contoh 1:</strong> Hitunglah nilai dari $^2\log 8$.</p>
+                    <p>Penyelesaian: Kita tahu bahwa $2^3 = 8$. Jadi, $^2\log 8 = 3$.</p>
+                </div>
+                
+                <h4>Manfaat Logaritma</h4>
+                <ul>
+                    <li>Menghitung laju pertumbuhan (biologi dan ekonomi).</li>
+                    <li>Mengukur tingkat intensitas (skala Richter, desibel).</li>
+                </ul>
+            </div>
+        </div>
+</article>
+<div class="row">
+  <a class="pill ghost" href="kartu.html?id=mtk10-bab1">Kartu hafalan</a>
+  <button id="done" type="button" class="pill solid">Tandai selesai</button>
+  <a class="pill ghost" href="kuis.html?id=mtk10-bab1">Latihan soal bab 1</a>
+  <a class="pill ghost" href="bab2.html">Bab selanjutnya</a>
+</div>
+    </main>
+  </div>
+  <script type="module" blocking="render">
+    import {chapterPage} from '../assets/js/chapter.js';
+    chapterPage('mtk10-bab1');
+  </script>
+</body>
+</html>

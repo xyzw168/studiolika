@@ -1,7 +1,6 @@
 // Alat baca di halaman materi: tandai, ukuran huruf, mode fokus, catatan, dan garis kemajuan.
 import {marks, toggleMark, notes, setNote} from './library.js';
 import {get, set} from './prefs.js';
-import {toast} from './polish.js';
 
 export function studyTools(id, article) {
   const bar = document.createElement('div');
@@ -35,7 +34,7 @@ export function studyTools(id, article) {
   };
   bar.addEventListener('click', e => {
     const action = e.target.dataset.do;
-    if (action === 'mark') toast(toggleMark(id) ? 'Disimpan ke Koleksi' : 'Dihapus dari Koleksi');
+    if (action === 'mark') toggleMark(id);
     if (action === 'small' || action === 'big') { size = Math.min(22, Math.max(14, size + (action === 'big' ? 2 : -2))); set('sl_size', size); }
     if (action === 'focus') e.target.setAttribute('aria-pressed', document.body.classList.toggle('reading'));
     paint();

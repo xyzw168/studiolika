@@ -1,11 +1,9 @@
 import {mountShell} from './shell.js';
 import {apply, applyLater, today} from './progress.js';
-import {toast} from './polish.js';
-import {confetti} from './motion.js';
 
 mountShell('fokus', '../');
 const $ = sel => document.querySelector(sel);
-let sound, length = 25 * 60, left = length, running = false, last = 0, pending = 0, timer;
+let length = 25 * 60, left = length, running = false, last = 0, pending = 0, timer;
 
 function draw() {
   const s = Math.ceil(left);
@@ -26,29 +24,14 @@ function tick() {
   const step = Math.min(left, (now - last) / 1000);
   last = now; left -= step; pending += step;
   if (pending >= 30) flush();
-  if (left <= 0) { stop(); chime(); confetti(); toast('Sesi fokus selesai'); $('#message').textContent = 'Selesai! Waktunya istirahat sebentar.'; }
+  if (left <= 0) { stop(); $('#message').textContent = 'Selesai! Waktunya istirahat sebentar.'; }
   draw();
-}
-function chime() {
-  if (!sound) return;
-  [660, 880, 1100].forEach((pitch, i) => {
-    const tone = sound.createOscillator(), volume = sound.createGain(), at = sound.currentTime + i * .18;
-    tone.frequency.value = pitch;
-    volume.gain.setValueAtTime(.15, at);
-    volume.gain.exponentialRampToValueAtTime(.001, at + .5);
-    tone.connect(volume).connect(sound.destination);
-    tone.start(at);
-    tone.stop(at + .5);
-  });
 }
 function stop() { running = false; clearInterval(timer); flush(); }
 
 $('#start').addEventListener('click', () => {
   if (running) { tick(); stop(); return draw(); }
   if (left <= 0) left = length;
-  // Suara harus disiapkan dari klik pengguna.
-  sound ??= window.AudioContext && new AudioContext();
-  sound?.resume();
   running = true; last = Date.now(); $('#message').textContent = '';
   timer = setInterval(tick, 500);
   draw();

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import {level, heat} from '../js/insights.js';
+import {level, heat} from '../assets/js/insights.js';
 
 const empty = {done: {}, quizzes: [], seconds: {}};
 

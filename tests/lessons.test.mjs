@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert';
-import {LESSONS, PATHS, inPath, pathFor, pickNext, pickTryout, TRYOUTS} from '../js/lessons.js';
+import {LESSONS, PATHS, inPath, pathFor, pickNext, pickTryout, TRYOUTS} from '../assets/js/lessons.js';
 
 test('id unik dan tiap jalur punya materi lengkap', () => {
   assert.equal(new Set(LESSONS.map(l => l.id)).size, LESSONS.length);

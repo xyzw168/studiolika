@@ -2,8 +2,7 @@ import {mountShell, icon} from './shell.js';
 import {stats, events} from './store.js';
 import {read, today} from './progress.js';
 import {byId} from './lessons.js';
-import {badges, streak, level, heat} from './insights.js';
-import {countUp} from './motion.js';
+import {badges, streak} from './insights.js';
 
 mountShell('tracker', '../');
 const state = read();
@@ -19,17 +18,6 @@ document.querySelector('#stats').innerHTML = [
   ['green', 'clock', streak(state, today()), 'Hari beruntun'],
 ].map(([tone, ic, value, label]) =>
   `<div class="stat ${tone}">${icon(ic)}<strong>${value}</strong><span>${label}</span></div>`).join('');
-
-document.querySelectorAll('#stats strong').forEach(el => countUp(el));
-
-const rank = level(state);
-document.querySelector('#level').innerHTML = `<p><strong>Level ${rank.level}</strong><small>${rank.xp} / ${rank.next} XP</small></p>
-  <span class="bar"><b style="width:${rank.percent}%"></b></span>
-  <p class="hint">XP didapat dari materi selesai, skor terbaik kuis, dan menit belajar.</p>`;
-document.querySelector('#heat').innerHTML = heat(state, today()).map(d => {
-  const tone = !d.active ? 0 : d.minutes < 10 ? 1 : d.minutes < 25 ? 2 : 3;
-  return `<i data-n="${tone}" title="${d.date}: ${d.minutes} menit"></i>`;
-}).join('');
 
 const days = [...Array(7)].map((_, i) => {
   const d = new Date();

@@ -38,23 +38,3 @@ export function badges(state, today) {
     ['streak', 'Tiga hari beruntun', 'Belajar 3 hari berturut-turut', streak(state, today) >= 3],
   ].map(([id, title, how, earned]) => ({id, title, how, earned}));
 }
-
-// Poin dari materi selesai, skor terbaik tiap kuis (mengulang tidak menambah), dan menit belajar.
-export function level(state) {
-  const best = {};
-  for (const q of state.quizzes) best[q.id] = Math.max(best[q.id] ?? 0, Number(q.score) || 0);
-  const minutes = Math.floor(Object.values(state.seconds).reduce((a, n) => a + n, 0) / 60);
-  const xp = Object.keys(state.done).length * 50 + Math.round(Object.values(best).reduce((a, n) => a + n, 0) / 2) + minutes;
-  const n = Math.floor(Math.sqrt(xp / 100)) + 1;
-  const floor = 100 * (n - 1) ** 2, next = 100 * n ** 2;
-  return {xp, level: n, next, percent: Math.round((xp - floor) / (next - floor) * 100)};
-}
-
-// Menit per hari, mulai dari Senin sebelas minggu lalu sampai hari ini.
-export function heat(state, today) {
-  const back = 77 + (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7;
-  return Array.from({length: back + 1}, (_, i) => {
-    const date = shift(today, i - back);
-    return {date, minutes: Math.round((state.seconds[date] || 0) / 60), active: (state.seconds[date] || 0) > 0};
-  });
-}

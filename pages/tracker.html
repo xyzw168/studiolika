@@ -4,16 +4,37 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Progres | Studiolika</title>
-  <link rel="icon" href="../img/favicon.svg">
-  <link rel="apple-touch-icon" href="../img/icon-192.png">
+  <link rel="icon" href="../assets/img/favicon.svg">
+  <link rel="apple-touch-icon" href="../assets/img/icon-192.png">
   <script>
     (function () {
       var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
       document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
     })();
   </script>
-  <link rel="stylesheet" href="../css/app.css">
+  <link rel="stylesheet" href="../assets/css/app.css">
   
+  <link rel="preload" href="../assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="modulepreload" href="../assets/js/cards-data.js">
+  <link rel="modulepreload" href="../assets/js/content/k10.js">
+  <link rel="modulepreload" href="../assets/js/content/k11.js">
+  <link rel="modulepreload" href="../assets/js/content/k12.js">
+  <link rel="modulepreload" href="../assets/js/content/kuliah.js">
+  <link rel="modulepreload" href="../assets/js/content/skd.js">
+  <link rel="modulepreload" href="../assets/js/content/snbt.js">
+  <link rel="modulepreload" href="../assets/js/firebase-config.js">
+  <link rel="modulepreload" href="../assets/js/icons.js">
+  <link rel="modulepreload" href="../assets/js/insights.js">
+  <link rel="modulepreload" href="../assets/js/lessons.js">
+  <link rel="modulepreload" href="../assets/js/motion.js">
+  <link rel="modulepreload" href="../assets/js/paths.js">
+  <link rel="modulepreload" href="../assets/js/polish.js">
+  <link rel="modulepreload" href="../assets/js/progress.js">
+  <link rel="modulepreload" href="../assets/js/quiz-data.js">
+  <link rel="modulepreload" href="../assets/js/search.js">
+  <link rel="modulepreload" href="../assets/js/shell.js">
+  <link rel="modulepreload" href="../assets/js/store.js">
+  <link rel="modulepreload" href="../assets/js/tracker.js">
 </head>
 <body>
   <div class="app">
@@ -21,7 +42,7 @@
       <nav id="nav" aria-label="Menu utama"></nav>
       <div class="actions">
         <button id="theme" type="button" class="round"></button>
-        <a id="account" class="pill solid" href="../login.html">Masuk</a>
+        <a id="account" class="pill solid" href="login.html">Masuk</a>
       </div>
     </div>
     <main class="page">
@@ -29,7 +50,7 @@
     </main>
   </div>
   <script type="module" blocking="render">
-    import '../js/tracker.js';
+    import '../assets/js/tracker.js';
   </script>
 </body>
 </html>

@@ -16,6 +16,12 @@ const ERRORS = {
   'auth/popup-closed-by-user': 'Jendela Google ditutup sebelum selesai.',
   'auth/popup-blocked': 'Jendela Google diblokir browser. Izinkan pop-up.',
   'auth/too-many-requests': 'Terlalu banyak percobaan. Tunggu sebentar.',
+  'auth/operation-not-allowed': 'Metode masuk ini belum diaktifkan di Firebase Authentication.',
+  'auth/admin-restricted-operation': 'Metode masuk ini belum diaktifkan di Firebase Authentication.',
+  'auth/unauthorized-domain': 'Domain situs belum diizinkan di Firebase Authentication.',
+  'permission-denied': 'Akses Firestore ditolak. Periksa aturan di firestore.rules.',
+  'failed-precondition': 'Firestore belum siap. Buat database Firestore di Firebase Console.',
+  'unavailable': 'Layanan Firebase tidak tersedia. Periksa koneksi lalu coba lagi.',
 };
 
 async function run(task, success) {
@@ -45,7 +51,7 @@ if (user) {
   });
 } else if (!firebaseConfig) {
   $('#notice').hidden = false;
-  $('#notice').textContent = 'Akun belum aktif. Kamu tetap bisa belajar, progres disimpan di browser ini.';
+  $('#notice').textContent = 'Login dan daftar belum aktif karena konfigurasi Firebase belum dipasang. Ikuti langkah setup Firebase di README.md. Kamu tetap bisa belajar; progres disimpan di browser ini.';
   document.querySelectorAll('#forms input, #forms select, #forms button').forEach(el => { el.disabled = true; });
 }
 
@@ -72,16 +78,4 @@ $('#forgot').addEventListener('click', () => {
   const email = form.elements.email;
   if (!email.value || !email.checkValidity()) { $('#message').textContent = 'Isi email dulu.'; return email.focus(); }
   run(auth => auth.reset(email.value), 'Kalau email terdaftar, tautan ganti password sudah dikirim.');
-});
-
-// Tombol lihat password.
-const password = document.querySelector('[name="password"]');
-const peek = Object.assign(document.createElement('button'), {type: 'button', className: 'chip', textContent: 'Lihat'});
-const row = Object.assign(document.createElement('span'), {className: 'password'});
-password.replaceWith(row);
-row.append(password, peek);
-peek.addEventListener('click', () => {
-  const hidden = password.type === 'password';
-  password.type = hidden ? 'text' : 'password';
-  peek.textContent = hidden ? 'Sembunyikan' : 'Lihat';
 });

@@ -30,7 +30,7 @@ export function ask(text, yes) {
 }
 
 let ready = false;
-export function polish(base) {
+export function polish() {
   if (ready) return;
   ready = true;
   const head = document.head, root = document.documentElement;
