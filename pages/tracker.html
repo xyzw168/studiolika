@@ -2,8 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Progres | Studiolika</title>
+  <link rel="icon" href="../img/favicon.svg">
+  <link rel="apple-touch-icon" href="../img/icon-192.png">
   <script>
     (function () {
       var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
@@ -23,10 +25,10 @@
       </div>
     </div>
     <main class="page">
-<h1>Progres belajar</h1><div id="stats"></div><h2>Lencana</h2><ul id="badges"></ul><h2>7 hari terakhir</h2><div id="days" class="panel"></div><h2>Riwayat</h2><ol id="timeline" class="panel"></ol>
+<h1>Progres belajar</h1><div id="stats"></div><section id="level" class="panel level"></section><h2>12 minggu terakhir</h2><div class="panel"><div id="heat" role="img" aria-label="Peta hari belajar 12 minggu terakhir"></div></div><h2>Lencana</h2><ul id="badges"></ul><h2>7 hari terakhir</h2><div id="days" class="panel"></div><h2>Riwayat</h2><ol id="timeline" class="panel"></ol>
     </main>
   </div>
-  <script type="module">
+  <script type="module" blocking="render">
     import '../js/tracker.js';
   </script>
 </body>

@@ -2,8 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>TKA | Studiolika</title>
+  <link rel="icon" href="img/favicon.svg">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
   <script>
     (function () {
       var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
@@ -26,7 +28,7 @@
 <h1>Tes Kemampuan Akademik</h1><p>Belum ada soal khusus TKA. Sementara, pakai materi sekolah di bawah.</p><div class="folders"><a class="folder" href="materi.html?jalur=10"><span class="paper"></span><span class="front"><h3>Kelas 10</h3><span>Buka</span></span></a><a class="folder" href="materi.html?jalur=11"><span class="paper"></span><span class="front"><h3>Kelas 11</h3><span>Buka</span></span></a><a class="folder" href="materi.html?jalur=12"><span class="paper"></span><span class="front"><h3>Kelas 12</h3><span>Buka</span></span></a></div>
     </main>
   </div>
-  <script type="module">
+  <script type="module" blocking="render">
     import {mountShell} from './js/shell.js';
     mountShell('materi', '');
   </script>

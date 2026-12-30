@@ -2,8 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Materi | Studiolika</title>
+  <link rel="icon" href="img/favicon.svg">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
   <script>
     (function () {
       var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
@@ -23,12 +25,12 @@
       </div>
     </div>
     <main class="page">
-<a class="back" id="back" href="materi.html">← Semua mapel</a><h1>Materi</h1><nav id="tabs" class="tabs" aria-label="Jalur"></nav>
+<a class="back" id="back" href="materi.html">Kembali</a><h1>Materi</h1><nav id="tabs" class="tabs" aria-label="Jalur"></nav>
 <input id="find" class="find" type="search" placeholder="Cari di jalur ini" aria-label="Cari materi">
 <div id="subjects" class="folders"></div><h2 id="heading"></h2><div id="chapters"></div>
     </main>
   </div>
-  <script type="module">
+  <script type="module" blocking="render">
     import './js/materi.js';
   </script>
 </body>

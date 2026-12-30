@@ -2,6 +2,7 @@ import {mountShell} from './shell.js';
 import {read, apply, today} from './progress.js';
 import {PATHS, byId, inPath, quizHref, cardsHref} from './lessons.js';
 import {trackTime} from './chapter.js';
+import {toast} from './polish.js';
 import {studyTools, watchSections} from './tools.js';
 
 mountShell('materi');
@@ -17,7 +18,7 @@ if (!lesson?.sections) {
   const video = `https://www.youtube.com/results?search_query=${encodeURIComponent(`${lesson.title} ${PATHS[lesson.path].name}`)}`;
   document.title = `${lesson.title} | Studiolika`;
   $('#lesson').innerHTML = `
-    <a class="back" href="materi.html?jalur=${lesson.path}&amp;mapel=${encodeURIComponent(lesson.subject)}">← ${lesson.subject}</a>
+    <a class="back" href="materi.html?jalur=${lesson.path}&amp;mapel=${encodeURIComponent(lesson.subject)}">Kembali</a>
     <header class="lead"><h1>${lesson.title}</h1><p>${PATHS[lesson.path].name}, sekitar ${lesson.minutes} menit</p></header>
     <div class="reader">
       <nav class="toc panel" aria-label="Isi materi">
@@ -53,7 +54,7 @@ if (!lesson?.sections) {
     done.disabled = Boolean(read().done[lesson.id]);
     done.textContent = done.disabled ? 'Sudah selesai ✓' : 'Tandai selesai';
   };
-  done.addEventListener('click', () => { apply({type: 'done', id: lesson.id, date: today()}); paint(); });
+  done.addEventListener('click', () => { apply({type: 'done', id: lesson.id, date: today()}); paint(); toast('Mantap, materi selesai. +50 XP'); });
   paint();
   apply({type: 'last', id: lesson.id});
   trackTime();

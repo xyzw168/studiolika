@@ -2,8 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>SKD | Studiolika</title>
+  <link rel="icon" href="img/favicon.svg">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
   <script>
     (function () {
       var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
@@ -23,10 +25,10 @@
       </div>
     </div>
     <main class="page">
-<a class="back" href="index.html">← Beranda</a><h1>Materi SKD</h1><div class="folders"><div class="folder soon"><span class="paper"></span><span class="front"><h3>TWK</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>TIU</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>TKP</h3><span>Segera hadir</span></span></div></div>
+<a class="back" href="index.html">Kembali</a><h1>Materi SKD</h1><p>Materi SKD sedang disiapkan. Sambil menunggu, latihan penalaran di jalur SNBT bisa membantu.</p><p><a class="pill solid" href="materi.html?jalur=snbt">Buka jalur SNBT</a></p><div class="folders"><div class="folder soon"><span class="paper"></span><span class="front"><h3>TWK</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>TIU</h3><span>Segera hadir</span></span></div><div class="folder soon"><span class="paper"></span><span class="front"><h3>TKP</h3><span>Segera hadir</span></span></div></div>
     </main>
   </div>
-  <script type="module">
+  <script type="module" blocking="render">
     import {mountShell} from './js/shell.js';
     mountShell('materi', '');
   </script>

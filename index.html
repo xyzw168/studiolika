@@ -2,8 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Studiolika - Studio Belajar</title>
+  <link rel="icon" href="img/favicon.svg">
+  <link rel="apple-touch-icon" href="img/icon-192.png">
   <script>
     (function () {
       var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
@@ -11,7 +13,7 @@
     })();
   </script>
   <link rel="stylesheet" href="css/app.css">
-  <script type="module" src="js/home.js"></script>
+  <script type="module" blocking="render" src="js/home.js"></script>
 </head>
 <body>
   <div class="app">

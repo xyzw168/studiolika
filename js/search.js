@@ -27,7 +27,16 @@ export function searchDialog(base, icon) {
   };
   input.addEventListener('input', draw);
   input.addEventListener('keydown', e => {
-    if (e.key === 'Enter') { e.preventDefault(); hits.querySelector('a')?.click(); }
+    const links = [...hits.querySelectorAll('a')];
+    const at = links.findIndex(a => a.ariaSelected === 'true');
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      if (!links.length) return;
+      const to = (at + (e.key === 'ArrowDown' ? 1 : at < 0 ? 0 : -1) + links.length) % links.length;
+      links.forEach((a, i) => { a.ariaSelected = String(i === to); });
+      links[to].scrollIntoView({block: 'nearest'});
+    }
+    if (e.key === 'Enter') { e.preventDefault(); (links[at] ?? links[0])?.click(); }
   });
   const open = () => { if (dialog.open) return; input.value = ''; draw(); dialog.showModal(); input.focus(); };
   dialog.addEventListener('click', e => { if (e.target === dialog) dialog.close(); });

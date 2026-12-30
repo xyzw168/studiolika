@@ -2,8 +2,10 @@
 <html lang="id">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Fokus | Studiolika</title>
+  <link rel="icon" href="../img/favicon.svg">
+  <link rel="apple-touch-icon" href="../img/icon-192.png">
   <script>
     (function () {
       var t; try { t = localStorage.getItem('sl_theme'); } catch (e) {}
@@ -30,7 +32,7 @@
 <p id="message" role="status"></p><p class="hint">Waktu fokus masuk ke target harian. Biarkan halaman ini tetap terbuka.</p></div>
     </main>
   </div>
-  <script type="module">
+  <script type="module" blocking="render">
     import '../js/focus.js';
   </script>
 </body>
