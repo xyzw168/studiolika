@@ -28,7 +28,7 @@ const ICONS = {
 };
 export const icon = (name, fill = false) =>
   `<svg viewBox="0 0 256 256" aria-hidden="true">${(ICONS[name] ?? ICONS.book)[fill ? 1 : 0]}</svg>`;
-const SUBJECTS = [[/matematika|kuantitatif|limit|statistika|tiu/i, 'math'], [/fisika/i, 'atom'], [/kimia/i, 'flask'], [/biologi/i, 'leaf'],
+const SUBJECTS = [[/matematika diskret/i, 'code'], [/matematika|kuantitatif|kalkulus|statistika|tiu|akuntansi/i, 'math'], [/fisika/i, 'atom'], [/kimia/i, 'flask'], [/biologi/i, 'leaf'],
   [/inggris/i, 'globe'], [/indonesia|bacaan|menulis|pemahaman|akademik/i, 'text'], [/algoritma|informatika/i, 'code'],
-  [/penalaran/i, 'brain'], [/twk/i, 'flag'], [/tkp/i, 'target']];
+  [/penalaran|sosiologi/i, 'brain'], [/pancasila|warganegaraan|hukum/i, 'flag'], [/ekonomi/i, 'target'], [/twk/i, 'flag'], [/tkp/i, 'target']];
 export const subjectIcon = name => icon(SUBJECTS.find(([re]) => re.test(name))?.[1] ?? 'book', true);

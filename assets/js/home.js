@@ -55,9 +55,9 @@ function paintPath() {
     mascot.classList.add('hop');
   });
 
-  $('#path h2').textContent = path ? 'Jalur belajarmu' : 'Kamu lagi di mana?';
-  $('#paths').innerHTML = Object.entries(PATHS).map(([key, p]) =>
-    `<button type="button" data-path="${key}" aria-pressed="${key === path}"><strong>${p.name}</strong><small>${p.note}</small></button>`).join('');
+  $('#path').innerHTML = `<a class="panel banner" href="${url('pages/profil.html')}">
+    <div><h2>${path ? `Tujuanmu: ${PATHS[path].name}` : 'Kamu lagi di mana?'}</h2><p>${path ? PATHS[path].note : 'Pilih tujuan belajar di Profil.'}</p></div>
+    <span class="pill ${path ? 'ghost' : 'solid'}">${path ? 'Ubah' : 'Pilih'}</span></a>`;
 
   for (const el of document.querySelectorAll('[data-path-only]')) el.hidden = !path;
   if (!path) return;
@@ -78,13 +78,6 @@ function paintPath() {
   $('#chapters').innerHTML = lessonCards(state, soon.length ? soon : list.slice(0, 4));
 }
 
-$('#paths').addEventListener('click', e => {
-  const key = e.target.closest('button')?.dataset.path;
-  if (!key) return;
-  prefs.set('sl_path', key);
-  const update = () => { paintPath(); $(`[data-path="${key}"]`).focus({preventScroll: true}); };
-  document.startViewTransition ? document.startViewTransition(update) : update();
-});
 paintPath();
 
 const active = activeDays(state);

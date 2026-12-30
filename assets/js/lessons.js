@@ -9,6 +9,14 @@ import kuliah from './content/kuliah.js';
 import snbt from './content/snbt.js';
 import skd from './content/skd.js';
 
+export const RUMPUN = {
+  'Wajib umum': ['Pancasila', 'Kewarganegaraan', 'Menulis Akademik'],
+  'Teknik dan komputer': ['Kalkulus', 'Algoritma', 'Matematika Diskret', 'Fisika Dasar'],
+  'Sains dan kesehatan': ['Biologi Dasar', 'Statistika', 'Kalkulus'],
+  'Ekonomi dan bisnis': ['Pengantar Ekonomi', 'Akuntansi Dasar', 'Statistika'],
+  'Sosial dan hukum': ['Pengantar Hukum', 'Pengantar Sosiologi', 'Statistika'],
+};
+
 export const PATHS = {
   '10': {name: 'Kelas 10', note: 'Fondasi SMA'},
   '11': {name: 'Kelas 11', note: 'Pendalaman'},
@@ -48,23 +56,3 @@ export function pickNext(path, last, percent) {
   const recent = list.find(l => l.id === last);
   return open(recent) ? recent : list.find(open) ?? list[0];
 }
-
-// Try out: ambil beberapa soal tiap subtes SNBT, diacak.
-export function pickTryout(counts, random = Math.random) {
-  return inPath('snbt').flatMap(l => {
-    const pool = [...l.quiz];
-    for (let i = pool.length - 1; i > 0; i--) {
-      const j = Math.floor(random() * (i + 1));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
-    }
-    return pool.slice(0, counts[l.id] ?? 0).map(q => ({...q, group: l.subject, from: l.id}));
-  });
-}
-
-// Proporsi seperlima dari struktur UTBK-SNBT 2027.
-export const TRYOUTS = {
-  mini: {name: 'Mini', minutes: 39, counts: {'snbt-induktif': 2, 'snbt-deduktif': 2, 'snbt-kuantitatif': 2,
-    'snbt-ppu': 4, 'snbt-pbm': 4, 'snbt-pk': 4, 'snbt-ilmu': 6, 'snbt-inggris': 4, 'snbt-pm': 4}},
-  penuh: {name: 'Semua soal', minutes: 88, counts: Object.fromEntries(
-    ['induktif', 'deduktif', 'kuantitatif', 'ppu', 'pbm', 'pk', 'ilmu', 'inggris', 'pm'].map(k => [`snbt-${k}`, 8]))},
-};

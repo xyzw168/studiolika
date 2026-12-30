@@ -3,7 +3,7 @@ import {apply, applyLater, today} from './progress.js';
 import {toast} from './polish.js';
 import {confetti} from './motion.js';
 
-mountShell('fokus');
+mountShell('profil');
 const $ = sel => document.querySelector(sel);
 let sound, length = 25 * 60, left = length, running = false, last = 0, pending = 0, timer;
 
