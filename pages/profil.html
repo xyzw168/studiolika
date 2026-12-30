@@ -19,13 +19,14 @@
   <link rel="modulepreload" href="../assets/js/content/k10.js">
   <link rel="modulepreload" href="../assets/js/content/k11.js">
   <link rel="modulepreload" href="../assets/js/content/k12.js">
-  <link rel="modulepreload" href="../assets/js/content/kuliah.js">
+  <link rel="modulepreload" href="../assets/js/content/otomasi1.js">
+  <link rel="modulepreload" href="../assets/js/content/otomasi2.js">
   <link rel="modulepreload" href="../assets/js/content/skd.js">
   <link rel="modulepreload" href="../assets/js/content/snbt.js">
   <link rel="modulepreload" href="../assets/js/firebase-config.js">
   <link rel="modulepreload" href="../assets/js/icons.js">
-  <link rel="modulepreload" href="../assets/js/insights.js">
   <link rel="modulepreload" href="../assets/js/lessons.js">
+  <link rel="modulepreload" href="../assets/js/make-lesson.js">
   <link rel="modulepreload" href="../assets/js/motion.js">
   <link rel="modulepreload" href="../assets/js/paths.js">
   <link rel="modulepreload" href="../assets/js/polish.js">
@@ -36,7 +37,6 @@
   <link rel="modulepreload" href="../assets/js/search.js">
   <link rel="modulepreload" href="../assets/js/shell.js">
   <link rel="modulepreload" href="../assets/js/store.js">
-  <link rel="modulepreload" href="../assets/js/ui.js">
 </head>
 <body>
   <div class="app">
@@ -48,25 +48,31 @@
       </div>
     </div>
     <main class="page">
-<h1>Profil</h1>
-<section class="panel me"><span id="avatar" class="avatar"></span><div><h2 id="who"></h2><p id="now"></p></div><span id="session"></span></section>
-<h2>Sekarang mau apa?</h2>
-<div id="goals" class="folders" role="group" aria-label="Tujuan belajar"></div>
-<section id="rumpunbox" class="panel" hidden><h2>Rumpun prodimu</h2><div id="rumpun" class="tabs" role="group" aria-label="Rumpun"></div></section>
+<div class="profile">
+<section class="panel me"><span id="avatar" class="avatar"></span><h1 id="who">Profil</h1><p id="sub"></p></section>
+<section class="panel"><h2>Tujuan belajar</h2>
+  <label class="field">Sekarang lagi fokus ke<select id="goal"></select></label>
+  <a id="open" class="pill ghost" hidden>Buka materinya</a>
+</section>
 <section class="panel"><h2>Biodata</h2>
   <form id="bio" class="bio">
     <label>Nama panggilan<input name="name" maxlength="40" autocomplete="nickname"></label>
     <label>Sekolah atau kampus<input name="school" maxlength="60"></label>
     <label>Kota<input name="city" maxlength="40"></label>
     <label>Target kampus<input name="campus" maxlength="60"></label>
-    <label>Target prodi<input name="major" maxlength="60"></label>
+    <label>Target atau prodi<input name="major" maxlength="60"></label>
     <button class="pill solid">Simpan biodata</button>
   </form>
   <p class="hint" id="where"></p>
 </section>
-<div class="folders">
-  <a class="folder lilac" href="koleksi.html"><span class="paper"></span><span class="front"><h3>Koleksiku</h3><span>Catatan, tanda, soal salah</span></span></a>
-  <a class="folder peach" href="fokus.html"><span class="paper"></span><span class="front"><h3>Timer fokus</h3><span>Belajar tanpa gangguan</span></span></a>
+<section class="panel"><h2>Lainnya</h2>
+  <div class="lesson-list">
+    <a class="row-item" href="koleksi.html"><span class="name"><strong>Koleksiku</strong><small>Catatan, tanda, soal salah</small></span></a>
+    <a class="row-item" href="fokus.html"><span class="name"><strong>Timer fokus</strong><small>Belajar tanpa gangguan</small></span></a>
+    <a class="row-item" href="tracker.html"><span class="name"><strong>Progres belajar</strong><small>XP, runtutan hari, riwayat</small></span></a>
+  </div>
+  <div id="session"></div>
+</section>
 </div>
     </main>
   </div>

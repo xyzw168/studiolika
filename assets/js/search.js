@@ -9,6 +9,7 @@ export function searchDialog(icon) {
       [`Kartu hafalan ${l.title}`, 'Latihan', cardsHref(l)],
     ]),
     ['Try out SNBT', 'Latihan', 'pages/tryout-snbt.html'],
+    ['TKA', 'Simulasi dan materi', 'pages/tka.html'],
     ['Catatan, tanda, dan soal salah', 'Halaman', 'pages/koleksi.html'],
     ['Timer fokus', 'Alat', 'pages/fokus.html'],
     ['Progres dan lencana', 'Halaman', 'pages/tracker.html'],

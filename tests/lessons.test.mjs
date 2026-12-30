@@ -25,10 +25,23 @@ test('materi berikutnya selalu dari jalur yang dipilih', () => {
   assert.equal(pickNext('12', second.id, l => l === second ? 100 : 0), inPath('12')[0]);
 });
 
-test('tiap materi punya gambar, dan tiap matkul kuliah punya rumpun', async () => {
+test('tiap materi punya gambar, dan tiap matkul semester 1 dan 2 punya materi', async () => {
   const {VISUALS} = await import('../assets/js/visuals.js');
-  const {RUMPUN} = await import('../assets/js/lessons.js');
+  const {MATKUL} = await import('../assets/js/prodi.js');
   for (const l of LESSONS.filter(l => l.sections)) assert.ok(VISUALS[l.id], l.id);
-  const grouped = new Set(Object.values(RUMPUN).flat());
-  for (const l of inPath('kuliah')) assert.ok(grouped.has(l.subject), l.subject);
+  for (const l of inPath('kuliah')) assert.ok(MATKUL.some(m => m.name === l.subject && m.sem === l.sem), l.id);
+  for (const m of MATKUL) {
+    const own = inPath('kuliah').filter(l => l.subject === m.name);
+    assert.ok(own.length >= (m.prac ? 2 : 1), m.name);
+  }
+});
+
+test('TKA: jumlah soal dan waktu sesuai, tanpa soal ganda', async () => {
+  const {TKA, tkaBank} = await import('../assets/js/tka-data.js');
+  for (const s of TKA) {
+    const list = tkaBank(s.id);
+    assert.equal(list.length, s.count, s.id);
+    assert.equal(new Set(list.map(q => `${q.s ?? ''}${q.q}`)).size, list.length, s.id);
+    assert.equal(s.seconds, s.group === 'Wajib' ? 75 * 60 : 60 * 60);
+  }
 });
