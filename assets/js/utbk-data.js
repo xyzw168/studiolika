@@ -9,7 +9,7 @@ export const SUBTESTS = [
   {id: 'ppu', name: 'Pengetahuan dan Pemahaman Umum', group: 'Tes Potensi Skolastik', seconds: 15 * 60, count: 20, lessons: ['ppu']},
   {id: 'pbm', name: 'Pemahaman Bacaan dan Menulis', group: 'Tes Potensi Skolastik', seconds: 25 * 60, count: 20, lessons: ['pbm']},
   {id: 'pk', name: 'Pengetahuan Kuantitatif', group: 'Tes Potensi Skolastik', seconds: 20 * 60, count: 20, lessons: ['pk']},
-  {id: 'lip', name: 'Literasi Ilmu Pengetahuan', group: 'Tes Literasi', seconds: 42.5 * 60, count: 30, lessons: ['ilmu']},
+  {id: 'lip', name: 'Literasi Bahasa Indonesia', group: 'Tes Literasi', seconds: 42.5 * 60, count: 30, lessons: ['ilmu']},
   {id: 'lbe', name: 'Literasi Bahasa Inggris', group: 'Tes Literasi', seconds: 20 * 60, count: 20, lessons: ['inggris']},
   {id: 'pm', name: 'Penalaran Matematika', group: 'Tes Literasi', seconds: 42.5 * 60, count: 20, lessons: ['pm']},
 ];

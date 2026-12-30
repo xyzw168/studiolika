@@ -52,14 +52,10 @@ export function mountShell(active) {
   if (firebaseConfig) import('./auth.js').catch(error => console.warn('Akun tidak bisa dimuat:', error));
 }
 
-// Halaman berikutnya diambil lebih dulu saat tautan disentuh, plus bisa dipasang dan dibuka offline.
+// Bisa dipasang; service worker menyimpan semua berkas supaya pindah menu cepat dan bisa offline.
 function fastPages() {
   if (!document.querySelector('link[rel="manifest"]')) {
     document.head.append(Object.assign(document.createElement('link'), {rel: 'manifest', href: url('manifest.webmanifest')}));
-  }
-  if (HTMLScriptElement.supports?.('speculationrules')) {
-    document.head.append(Object.assign(document.createElement('script'), {type: 'speculationrules',
-      textContent: JSON.stringify({prefetch: [{where: {href_matches: '/*'}, eagerness: 'moderate'}]})}));
   }
   navigator.serviceWorker?.register(url('sw.js')).catch(() => {});
 }

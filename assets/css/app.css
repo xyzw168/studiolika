@@ -84,7 +84,7 @@ h1 { margin: 0; }
 .art { height: 74px; }
 @media (min-width: 1041px) { #folders { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; } }
 .art { bottom: 18px; }
-.course { min-height: 162px; }
+
 .mascot { border: 0; background: radial-gradient(closest-side, rgb(255 255 255 / .55) 70%, transparent 72%); cursor: pointer; border-radius: 24px; padding: 0; }
 .mascot img { display: block; width: 100%; height: auto; filter: drop-shadow(0 14px 12px rgb(110 40 70 / .22)); }
 :root[data-theme="dark"] .mascot { background: radial-gradient(closest-side, rgb(255 255 255 / .1) 70%, transparent 72%); }
@@ -577,3 +577,27 @@ body.exam .to-top, body.exam main > h1, body.exam main > .back { display: none; 
 .lobby ul { padding-left: 18px; line-height: 1.7; }
 .part > summary { font-weight: 700; cursor: pointer; }
 @media (max-width: 860px) { .cbt { grid-template-columns: minmax(0, 1fr); } .cbt-map { grid-template-columns: repeat(8, 1fr); } }
+
+/* Profil biasa: satu kolom, kartu identitas lalu daftar pengaturan. */
+.profile { display: grid; gap: 14px; width: 100%; max-width: 640px; margin-inline: auto; }
+.profile .me { display: grid; justify-items: center; text-align: center; gap: 6px; }
+.profile .me h1, .profile .me p { margin: 0; overflow-wrap: anywhere; }
+.profile .me p { color: var(--muted); }
+.profile .panel > h2 { margin-top: 0; }
+.profile .field { display: grid; gap: 6px; font-weight: 500; }
+.profile select { width: 100%; min-height: 46px; padding: 0 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--side); color: var(--ink); font: 500 15px var(--font); }
+.profile #open { margin-top: 10px; }
+.profile #session { margin-top: 12px; display: grid; }
+
+/* Kuliah: daftar matkul ringkas. */
+.courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.course { display: flex; gap: 14px; align-items: center; padding: 14px; border-radius: 20px; background: var(--side); border: 1px solid var(--line); color: var(--ink); text-decoration: none; min-width: 0; }
+.course .ic { flex: none; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 14px; background: var(--folder); color: #1d231b; }
+.course .ic svg { width: 24px; height: 24px; }
+.course .name { display: grid; gap: 5px; flex: 1; min-width: 0; }
+.course small { color: var(--muted); font-size: 12px; }
+.exams { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 12px; }
+.panel.part summary { cursor: pointer; font-weight: 700; }
+.course.pink .ic { background: var(--pink); } .course.green .ic { background: var(--green); } .course.lilac .ic { background: var(--lilac); } .course.peach .ic { background: var(--peach); }
+.courses { align-content: start; align-items: start; grid-auto-rows: max-content; flex: none; }
+@media (max-width: 480px) { .folders { grid-template-columns: repeat(auto-fill, minmax(148px, 1fr)); gap: 10px; } .folders .front h3 { font-size: 15px; } }
