@@ -10,7 +10,7 @@ const NAV = [
   ['profil', 'Profil', 'pages/profil.html', 'user'],
 ];
 
-const EXTRA = [['TRO Undip', 'pages/materi.html?jalur=tro', 'atom'], ['Timer fokus', 'pages/fokus.html', 'clock'], ['Koleksiku', 'pages/koleksi.html', 'redo']];
+const EXTRA = [['Timer fokus', 'pages/fokus.html', 'clock'], ['Koleksiku', 'pages/koleksi.html', 'redo']];
 
 import {account, flushLater} from './progress.js';
 import {firebaseConfig} from './firebase-config.js';

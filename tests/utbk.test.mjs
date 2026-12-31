@@ -1,6 +1,7 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {SUBTESTS, bank} from '../assets/js/utbk-data.js';
+import {SUBTESTS, bank, score} from '../assets/js/utbk-data.js';
+import {checkChoices} from '../assets/js/ptn.js';
 
 test('jumlah soal dan waktu sama dengan UTBK: 160 soal, 195 menit', () => {
   assert.equal(SUBTESTS.reduce((a, s) => a + s.count, 0), 160);
@@ -17,4 +18,26 @@ test('tiap soal punya 5 pilihan unik, kunci sah, dan tidak kembar', () => {
     assert.ok(!seen.has(key), q.q);
     seen.add(key);
   }
+});
+
+test('skor 200 sampai 1000 dan literasi terbagi dua kelompok sama besar', () => {
+  assert.equal(score(0, 20), 200);
+  assert.equal(score(20, 20), 1000);
+  assert.equal(bank('lip').filter(q => q.g === 'saintek').length, 15);
+  assert.equal(bank('lip').filter(q => q.g === 'soshum').length, 15);
+});
+
+test('kombinasi pilihan prodi mengikuti aturan SNBT', () => {
+  const c = (jenjang, i) => ({ptn: 'Universitas Diponegoro', jenjang, prodi: `Prodi ${i}`});
+  const check = (...j) => checkChoices(j.map(c));
+  assert.equal(check('s1'), '');
+  assert.equal(check('s1', 's1'), '');
+  assert.equal(check('s1', 's1', 'd4'), '');
+  assert.equal(check('s1', 's1', 'd4', 'd3'), '');
+  assert.equal(check('s1', 'd3', 'd3', 'd3'), '');
+  assert.notEqual(check(), '');
+  assert.notEqual(check('s1', 's1', 's1'), '');
+  assert.notEqual(check('d4', 'd4', 'd4'), '');
+  assert.notEqual(check('s1', 's1', 'd4', 'd4'), '');
+  assert.notEqual(check('d4', 'd4', 'd3', 'd3'), '');
 });

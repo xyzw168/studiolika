@@ -1,4 +1,4 @@
-// Menu TKA: simulasi (3 wajib + 2 pilihan) dan materi per mapel.
+// Menu TKA: try out (3 wajib + 2 pilihan) dan materi per mapel.
 import {runExam, minutes} from './exam.js';
 import {TKA, tkaBank} from './tka-data.js';
 import {LESSONS} from './lessons.js';
@@ -10,15 +10,15 @@ const choice = TKA.filter(s => s.group === 'Pilihan');
 const MATERI = ['Bahasa Indonesia', 'Matematika', 'Bahasa Inggris', 'Fisika', 'Kimia', 'Biologi'];
 
 runExam({save: 'sl_tka', quizId: 'tka-tryout', word: 'mapel', subs: TKA, bank: tkaBank,
-  title: 'SIMULASI TKA', subtitle: 'Tes Kemampuan Akademik', intro(box, {full: begin, single}) {
+  title: 'TRY OUT TKA', subtitle: 'Tes Kemampuan Akademik', intro(box, {full: begin, single}) {
   let picked = get('sl_tka_pick', ['mtl', 'fis']).filter(id => choice.some(s => s.id === id)).slice(0, 2);
   box.innerHTML = `
     <div class="panel start">
-      <h2>Simulasi lengkap</h2>
+      <h2>Try out lengkap</h2>
       <p>3 mapel wajib dan 2 mapel pilihan. Tiap mapel punya waktu sendiri. Soal latihan buatan Studiolika (pilihan ganda), bukan soal resmi.</p>
       <p><strong>Pilih 2 mapel pilihan</strong></p>
       <div class="tabs" role="group" aria-label="Mapel pilihan">${choice.map(s => `<button type="button" data-pick="${s.id}">${s.name}</button>`).join('')}</div>
-      <button type="button" class="pill solid" id="full">Mulai simulasi</button>
+      <button type="button" class="pill solid" id="full">Mulai try out</button>
     </div>
     <h2>Latih satu mapel</h2>
     <div class="folders">${TKA.map((s, i) => `<button type="button" class="folder ${TONES[i % TONES.length]}" data-sub="${s.id}">
