@@ -40,7 +40,7 @@ const most = Math.max(30, ...days.map(d => d.min));
 document.querySelector('#days').innerHTML = days.map(d =>
   `<div><span class="column"><i style="height:${d.min / most * 100}%"></i></span><strong>${d.min} mnt</strong><small>${d.label}</small></div>`).join('');
 
-const name = id => id === 'snbt-tryout' ? 'try out SNBT' : id === 'tka-tryout' ? 'try out TKA' : byId(id)?.title ?? 'materi';
+const name = id => id === 'snbt-tryout' ? 'try out UTBK' : id === 'tka-tryout' ? 'try out TKA' : byId(id)?.title ?? 'materi';
 const text = {
   done: e => ['green', `Menyelesaikan ${name(e.id)}`],
   quiz: e => ['pink', `Latihan ${name(e.id)}, skor ${Number(e.score) || 0}`],

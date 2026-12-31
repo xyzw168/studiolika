@@ -67,7 +67,7 @@ function paintPath() {
   const tiles = [
     ['green', 'test', 'Kuis cepat', `${next.quiz.length} soal ${next.subject}`, quizHref(next)],
     ['lilac', 'cards', 'Kartu hafalan', 'Balik kartu, ingat inti', cardsHref(next)],
-    ...(path === 'snbt' ? [['peach', 'chart', 'Try out SNBT', 'Berwaktu, dibahas di akhir', url('pages/tryout-snbt.html')]] : []),
+    ...(path === 'snbt' ? [['peach', 'chart', 'Try out', 'Berwaktu, dibahas di akhir', url('pages/tryout-snbt.html')]] : []),
   ];
   $('#quick').innerHTML = tiles.map(tile).join('');
   $('#subjects').innerHTML = subjectFolders(state, path, subjects(path));
@@ -80,7 +80,6 @@ paintPath();
 
 const missed = wrong().length;
 $('#tools').innerHTML = [
-  ['lilac', 'atom', 'TRO Undip', 'Materi khusus prodi', `${url('pages/materi.html')}?jalur=tro`],
   ['peach', 'clock', 'Timer fokus', 'Belajar tanpa gangguan', url('pages/fokus.html')],
   ['pink', 'redo', 'Koleksiku', missed ? `${missed} soal salah menunggu` : 'Catatan dan soal salah', url('pages/koleksi.html')],
 ].map(tile).join('');

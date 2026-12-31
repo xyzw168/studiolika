@@ -25,7 +25,7 @@ export const PATHS = {
   '12': {name: 'Kelas 12', note: 'Menuju kelulusan'},
   snbt: {name: 'SNBT', note: 'Latihan UTBK 2027'},
   skd: {name: 'SKD', note: 'Latihan CPNS'},
-  tro: {name: 'TRO Undip', note: 'Teknologi Rekayasa Otomasi'},
+  tro: {name: 'TRO', note: 'Teknologi Rekayasa Otomasi'},
   kuliah: {name: 'Kuliah umum', note: 'Matkul dasar lintas prodi'},
 };
 

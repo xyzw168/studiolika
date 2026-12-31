@@ -2,7 +2,7 @@
 // daftar jenjang -> folder mapel (?jalur=) -> daftar materi (?jalur=&mapel=).
 import {mountShell} from './shell.js';
 import {read, account} from './progress.js';
-import {MATKUL, PRODI} from './prodi.js';
+import {MATKUL} from './prodi.js';
 import {PATHS, RUMPUN, pathFor, subjects, inPath, quizHref, cardsHref} from './lessons.js';
 import {stepsOf, TONES} from './ui.js';
 import {subjectIcon, icon} from './icons.js';
@@ -11,7 +11,7 @@ import * as prefs from './prefs.js';
 
 const SKS = (m, l) => `${m.sks} SKS${m.prac ? `, praktikum 2 SKS` : ''}, ${l} modul`;
 
-const GROUPS = [['SMA', ['10', '11', '12']], ['Persiapan ujian', ['snbt', 'tka', 'skd']], ['Perguruan tinggi', ['kuliah']]];
+const GROUPS = [['SMA', ['10', '11', '12']], ['Persiapan ujian', ['snbt', 'tka', 'skd']], ['Perguruan tinggi', ['kuliah', 'tro']]];
 
 export function hub(kind) {
   const drill = kind === 'tryout';
@@ -51,13 +51,11 @@ export function hub(kind) {
 
   function home() {
     const exams = drill ? `<div class="exams">
-      <a class="panel banner" href="${url('pages/tryout-snbt.html')}"><div><h2>Try out SNBT</h2><p>160 soal, 7 subtes, waktu seperti UTBK.</p></div><span class="pill solid">Buka</span></a>
+      <a class="panel banner" href="${url('pages/tryout-snbt.html')}"><div><h2>Try out</h2><p>UTBK SNBT: 160 soal, 7 subtes.</p></div><span class="pill solid">Buka</span></a>
       <a class="panel banner" href="${url('pages/tka.html')}"><div><h2>Try out TKA</h2><p>3 mapel wajib dan 2 pilihan.</p></div><span class="pill solid">Buka</span></a></div>` : '';
-    const tro = `<a class="panel tro-card" href="${link('tro')}"><span class="ic">${icon('atom', true)}</span>
-      <span><small>Khusus prodi</small><strong>Teknologi Rekayasa Otomasi Undip</strong><span>${inPath('tro').length} modul, semester 1 dan 2</span></span></a>`;
-    return exams + tro + GROUPS.map(([label, keys], g) => `<h2>${label}</h2><div class="folders">${keys.map((k, i) => k === 'tka'
+    return exams + GROUPS.map(([label, keys], g) => `<h2>${label}</h2><div class="folders">${keys.map((k, i) => k === 'tka'
       ? folder(url('pages/tka.html'), TONES[(g + i) % TONES.length], icon('test', true), 'TKA', 'Wajib dan pilihan', false)
-      : folder(link(k), TONES[(g + i) % TONES.length], icon(k === 'snbt' ? 'target' : k === 'skd' ? 'flag' : 'cap', true), PATHS[k].name,
+      : folder(link(k), TONES[(g + i) % TONES.length], icon(k === 'snbt' ? 'target' : k === 'skd' ? 'flag' : k === 'tro' ? 'atom' : 'cap', true), PATHS[k].name,
         `${inPath(k).length} materi${k === mine ? ', tujuanmu' : ''}`, k === mine)).join('')}</div>`).join('');
   }
 
@@ -94,9 +92,9 @@ export function hub(kind) {
   document.title = `${subject || (path ? PATHS[path].name : title)} | Studiolika`;
   $('#hub').innerHTML = `
     ${back ? `<a class="back" href="${back}">Kembali</a>` : ''}
-    <h1>${subject || rumpun || (path === 'tro' ? PRODI : path === 'kuliah' ? PATHS.kuliah.name : path ? `${title} ${PATHS[path].name}` : title)}</h1>
+    <h1>${subject || rumpun || (path === 'tro' ? 'TRO' : path === 'kuliah' ? PATHS.kuliah.name : path ? `${title} ${PATHS[path].name}` : title)}</h1>
     ${course ? `<p class="total">Semester ${sem}, kode ${course.code}${course.prac ? ` dan ${course.prac}` : ''}</p>`
-      : path === 'tro' && !subject ? '<p class="total">Khusus prodi TRO Undip. Ringkasan buatan Studiolika, cek juga RPS dosenmu.</p>'
+      : path === 'tro' && !subject ? '<p class="total">Khusus prodi TRO. Ringkasan buatan Studiolika, cek juga RPS dosenmu.</p>'
       : path === 'kuliah' && !subject && !rumpun ? '<p class="total">Matkul dasar yang dipakai banyak prodi. Pilih rumpunmu.</p>'
       : subject ? `<p class="total">${PATHS[path].name}</p>` : ''}
     <input id="find" class="find" type="search" placeholder="Cari materi" aria-label="Cari materi">

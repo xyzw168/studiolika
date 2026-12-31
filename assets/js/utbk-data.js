@@ -14,4 +14,15 @@ export const SUBTESTS = [
   {id: 'pm', code: 'PM', name: 'Penalaran Matematika', group: 'Tes Literasi', seconds: 42.5 * 60, count: 20, lessons: ['pm']},
 ];
 
-export const bank = id => [...from(...SUBTESTS.find(s => s.id === id).lessons), ...extra[id]];
+// Skor Literasi Bahasa Indonesia dirinci per kelompok, seperti di lembar hasil UTBK.
+const group = q => ({...q, g: /gula|biji|gambut|terumbu karang/i.test(q.s ?? q.q) ? 'saintek' : 'soshum'});
+export const bank = id => {
+  const list = [...from(...SUBTESTS.find(s => s.id === id).lessons), ...extra[id]];
+  return id === 'lip' ? list.map(group) : list;
+};
+
+// Tambah try out baru di sini, dengan bank soalnya sendiri.
+export const TRYOUTS = [{id: 'snbt-tryout', name: 'Try Out #1'}];
+
+// Perkiraan skor 200 sampai 1000 dari jumlah benar. UTBK asli memakai IRT, jadi angkanya bisa berbeda.
+export const score = (right, total) => Math.round(200 + 800 * right / total);
