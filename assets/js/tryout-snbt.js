@@ -91,6 +91,6 @@ function result(box, {done, parts, ok, total, number, again}) {
   sheet(box, r, again);
 }
 
-runExam({save: 'sl_utbk_p01', quizId: TRYOUTS[0].id, word: 'subtes', subs: SUBTESTS, bank, result,
+runExam({save: 'sl_utbk_p02', quizId: TRYOUTS[0].id, word: 'subtes', subs: SUBTESTS, bank, result,
   title: 'TRY OUT UTBK', subtitle: 'Seleksi Nasional Berdasarkan Tes',
   intro(box, start) { choices().length ? menu(box, start) : pickProdi(box, () => menu(box, start)); }});
