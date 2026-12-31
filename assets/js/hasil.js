@@ -20,7 +20,7 @@ export function card(r) {
       <div><h3>Tes Potensi Skolastik</h3>
         ${line('Penalaran Umum', s.pu)}${line('Pengetahuan dan Pemahaman Umum', s.ppu)}${line('Pemahaman Bacaan dan Menulis', s.pbm)}${line('Pengetahuan Kuantitatif', s.pk)}
         <h3>Tes Literasi</h3>
-        ${line('Literasi Bahasa Indonesia', s.lip)}${line('Saintek', s.saintek, true)}${line('Soshum', s.soshum, true)}
+        ${line('Literasi Ilmu Pengetahuan', s.lip)}${line('Saintek', s.saintek, true)}${line('Soshum', s.soshum, true)}
         ${line('Literasi Bahasa Inggris', s.lbe)}${line('Penalaran Matematika', s.pm)}
       </div>
     </div>

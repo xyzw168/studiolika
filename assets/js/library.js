@@ -1,7 +1,7 @@
 // Koleksi belajar pribadi: tanda, catatan, soal salah, tugas, dan target ujian. Disimpan di browser ini.
 import {get, set} from './prefs.js';
 
-export const KEYS = ['sl_marks', 'sl_notes', 'sl_wrong', 'sl_tasks', 'sl_exam', 'sl_bio', 'sl_utbk', 'sl_rumpun', 'sl_tka', 'sl_tka_pick', 'sl_nomor', 'sl_prodi', 'sl_hasil'];
+export const KEYS = ['sl_marks', 'sl_notes', 'sl_wrong', 'sl_tasks', 'sl_exam', 'sl_bio', 'sl_utbk', 'sl_utbk_p01', 'sl_rumpun', 'sl_tka', 'sl_tka_pick', 'sl_nomor', 'sl_prodi', 'sl_hasil'];
 
 export const marks = () => get('sl_marks', []);
 export function toggleMark(id) {

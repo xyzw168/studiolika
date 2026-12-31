@@ -49,7 +49,7 @@ function menu(box, {full, single}) {
       ${TRYOUTS.map(t => `<button type="button" class="sim-full" data-try="${t.id}"><strong>${t.name}</strong><span>7 subtes, 160 soal, 195 menit</span></button>`).join('')}
       <h3>Latihan per subtes</h3>
       <div class="sim-grid">${SUBTESTS.map(s => `<button type="button" data-sub="${s.id}"><strong>${s.code}</strong><span>${s.name}</span><small>${s.count} soal, ${minutes(s.seconds)}</small></button>`).join('')}</div>
-      <p class="hint">Soal buatan Studiolika mengikuti pola UTBK, bukan soal resmi.</p>
+      <p class="hint">Soal mengikuti pola UTBK, bukan soal resmi.</p>
     </div>
     ${past.length ? `<div class="panel past"><h2>Hasil sebelumnya</h2>${past.map((r, i) => `<button type="button" class="row-item" data-past="${i}"><span class="name"><strong>${safe(r.tryout)}</strong><small>${r.date}</small></span><b>${r.average}</b></button>`).join('')}</div>` : ''}`;
   box.querySelector('#edit').addEventListener('click', () => pickProdi(box, () => menu(box, {full, single})));
@@ -91,6 +91,6 @@ function result(box, {done, parts, ok, total, number, again}) {
   sheet(box, r, again);
 }
 
-runExam({save: 'sl_utbk', quizId: TRYOUTS[0].id, word: 'subtes', subs: SUBTESTS, bank, result,
+runExam({save: 'sl_utbk_p01', quizId: TRYOUTS[0].id, word: 'subtes', subs: SUBTESTS, bank, result,
   title: 'TRY OUT UTBK', subtitle: 'Seleksi Nasional Berdasarkan Tes',
   intro(box, start) { choices().length ? menu(box, start) : pickProdi(box, () => menu(box, start)); }});

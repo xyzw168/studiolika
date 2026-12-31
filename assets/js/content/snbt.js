@@ -194,7 +194,7 @@ export default [
   {
     id: 'snbt-ilmu',
     path: 'snbt',
-    subject: 'Literasi Bahasa Indonesia',
+    subject: 'Literasi Ilmu Pengetahuan',
     title: 'Membaca Teks Sains dan Sosial-Humaniora',
     minutes: 18,
     sections: [
