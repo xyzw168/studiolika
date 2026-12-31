@@ -9,6 +9,7 @@ import otomasi1 from './content/otomasi1.js';
 import otomasi2 from './content/otomasi2.js';
 import kuliah from './content/kuliah.js';
 import snbt from './content/snbt.js';
+import snbt2 from './content/snbt2.js';
 import skd from './content/skd.js';
 
 export const RUMPUN = {
@@ -36,7 +37,7 @@ const old = (n, title) => {
 };
 
 export const LESSONS = [old(1, 'Eksponen dan Logaritma'), old(2, 'Barisan dan Deret'),
-  ...k10, ...k11, ...k12, ...snbt, ...skd, ...kuliah, ...otomasi2, ...otomasi1]
+  ...k10, ...k11, ...k12, ...snbt, ...snbt2, ...skd, ...kuliah, ...otomasi2, ...otomasi1]
   .map(l => ({href: url(`pages/belajar.html?id=${l.id}`), ...l}));
 
 export const byId = id => LESSONS.find(l => l.id === id);

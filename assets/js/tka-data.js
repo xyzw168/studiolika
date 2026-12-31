@@ -1,6 +1,6 @@
 // TKA SMA/MA: 3 mapel wajib dan 2 pilihan. Jumlah soal dan waktu menurut jadwal TKA 2026.
 import {LESSONS} from './lessons.js';
-import {bank as utbk} from './utbk-data.js';
+import {oldBank as utbk} from './utbk-data.js';
 import {lesson} from './make-lesson.js';
 
 const from = (...ids) => ids.flatMap(id => LESSONS.find(l => l.id === id).quiz.map(q => ({...q, from: id})));

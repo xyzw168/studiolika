@@ -1,6 +1,7 @@
 import {mountShell} from './shell.js';
 import {read} from './progress.js';
 import {byId} from './lessons.js';
+import {SUBTESTS, bank} from './utbk-data.js';
 import {marks, notes, wrong} from './library.js';
 import {lessonCards} from './ui.js';
 import {runQuiz, quizKeys} from './quiz.js';
@@ -8,8 +9,11 @@ import {runQuiz, quizKeys} from './quiz.js';
 mountShell('profil');
 const $ = sel => document.querySelector(sel);
 const questions = () => wrong().flatMap(x => {
-  const q = byId(x.from)?.quiz.find(item => item.q === x.q);
-  return q ? [{...q, from: x.from, group: byId(x.from).title}] : [];
+  // Soal try out paket ditandai p01:<subtes>. Teks soal bisa sama antar bacaan, ambil yang pertama.
+  const id = x.from.startsWith('p01:') ? x.from.slice(4) : null;
+  const source = id ? {quiz: bank(id), title: SUBTESTS.find(s => s.id === id).name} : byId(x.from);
+  const q = source?.quiz.find(item => item.q === x.q);
+  return q ? [{...q, from: x.from, group: source.title}] : [];
 });
 
 function paintWrong() {

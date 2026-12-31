@@ -706,3 +706,10 @@ nav .extra svg { width: 20px; height: 20px; flex: none; }
   body, body *:has(.kartu) { display: block !important; position: static !important; width: auto !important; max-width: none !important; min-height: 0 !important; height: auto !important; margin: 0 !important; padding: 0 !important; transform: none !important; }
   .kartu { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
+
+/* Tabel dan gambar di dalam bacaan soal */
+.stimulus svg, .ask svg { display: block; max-width: 100%; height: auto; margin: 8px auto; color: inherit; }
+.stimulus table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 8px 0; }
+.stimulus th, .stimulus td { padding: 6px 10px; border: 1px solid currentColor; text-align: left; vertical-align: top; }
+/* Gaya ikon global mengisi semua svg; gambar soal yang hanya bergaris harus tetap kosong. */
+.stimulus svg[fill="none"], .ask svg[fill="none"] { fill: none; }
