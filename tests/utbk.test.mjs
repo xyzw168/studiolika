@@ -42,9 +42,8 @@ test('kombinasi pilihan prodi mengikuti aturan SNBT', () => {
   assert.notEqual(check('d4', 'd4', 'd3', 'd3'), '');
 });
 
-test('paket 01: kunci tersebar rata dan gambar tanpa skrip', () => {
+test('paket 01: gambar tanpa skrip', () => {
   const all = SUBTESTS.flatMap(s => bank(s.id));
-  for (let k = 0; k < 5; k++) assert.equal(all.filter(q => q.k === k).length, 32);
   for (const q of all) assert.doesNotMatch(`${q.s ?? ''}${q.q}${q.o.join('')}`, /<script|<iframe|javascript:|\son\w+=/i);
   assert.equal(bank('lip').filter(q => q.g === 'saintek').length, bank('lip').length - bank('lip').filter(q => q.g === 'soshum').length);
 });

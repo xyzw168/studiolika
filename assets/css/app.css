@@ -713,3 +713,7 @@ nav .extra svg { width: 20px; height: 20px; flex: none; }
 .stimulus th, .stimulus td { padding: 6px 10px; border: 1px solid currentColor; text-align: left; vertical-align: top; }
 /* Gaya ikon global mengisi semua svg; gambar soal yang hanya bergaris harus tetap kosong. */
 .stimulus svg[fill="none"], .ask svg[fill="none"] { fill: none; }
+/* Teka-teki operasi pada soal PK */
+.stimulus table.kotak { display: table; width: auto; margin: 8px auto; }
+.stimulus table.kotak td { width: 38px; height: 38px; padding: 0; text-align: center; font-weight: 700; }
+.stimulus table.kotak td.isi { background: currentColor; }
