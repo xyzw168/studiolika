@@ -16,8 +16,8 @@ const all = () => cards.map((_, i) => i);
 let queue = all().filter(i => !known(id).includes(i));
 let flipped = false;
 
-$('#card').innerHTML = `<span class="face front"><small>Pertanyaan</small><span></span><small>Ketuk untuk balik</small></span>
-  <span class="face back"><small>Jawaban</small><span></span><small>Geser kanan kalau hafal</small></span>`;
+$('#card').innerHTML = `<span class="face ask-side"><small>Pertanyaan</small><span></span><small>Ketuk untuk balik</small></span>
+  <span class="face answer-side"><small>Jawaban</small><span></span><small>Geser kanan kalau hafal</small></span>`;
 const faces = document.querySelectorAll('#card .face > span');
 let shown;
 

@@ -17,6 +17,8 @@ import {firebaseConfig} from './firebase-config.js';
 import {searchDialog} from './search.js';
 import {swapTheme} from './motion.js';
 import {polish} from './polish.js';
+import {mountJalur} from './jalur.js';
+import './pasang.js';
 
 const dark = () => document.documentElement.dataset.theme === 'dark';
 
@@ -26,6 +28,8 @@ export function mountShell(active) {
   document.querySelector('#nav').innerHTML =
     `<a class="brand" href="${url('index.html')}"><i></i>Studiolika</a><div class="links">${links}</div><div class="extra">${EXTRA.map(([label, href, ic]) =>
       `<a href="${url(href)}">${icon(ic)}<span>${label}</span></a>`).join('')}</div>`;
+
+  mountJalur(document.querySelector('#nav'));
 
   const button = document.querySelector('#theme');
   const paint = () => {

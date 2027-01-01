@@ -28,11 +28,14 @@
   <link rel="modulepreload" href="../assets/js/content/snbt.js">
   <link rel="modulepreload" href="../assets/js/content/snbt2.js">
   <link rel="modulepreload" href="../assets/js/firebase-config.js">
+  <link rel="modulepreload" href="../assets/js/harian.js">
   <link rel="modulepreload" href="../assets/js/icons.js">
+  <link rel="modulepreload" href="../assets/js/jalur.js">
   <link rel="modulepreload" href="../assets/js/lessons.js">
   <link rel="modulepreload" href="../assets/js/library.js">
   <link rel="modulepreload" href="../assets/js/make-lesson.js">
   <link rel="modulepreload" href="../assets/js/motion.js">
+  <link rel="modulepreload" href="../assets/js/pasang.js">
   <link rel="modulepreload" href="../assets/js/paths.js">
   <link rel="modulepreload" href="../assets/js/polish.js">
   <link rel="modulepreload" href="../assets/js/prefs.js">
@@ -59,12 +62,28 @@
     </main>
   </div>
   <script type="module" blocking="render">
-    import {quizPage} from '../assets/js/quiz.js';
+    import {quizPage, runQuiz, quizKeys} from '../assets/js/quiz.js';
+    import {PATHS} from '../assets/js/lessons.js';
+    import {harian} from '../assets/js/harian.js';
+    import {mountShell} from '../assets/js/shell.js';
+    import {set} from '../assets/js/prefs.js';
+    import {today} from '../assets/js/progress.js';
     import {byId} from '../assets/js/lessons.js';
-    const lesson = byId(new URLSearchParams(location.search).get('id')) ?? byId('mtk10-bab1');
+    const query = new URLSearchParams(location.search);
+    if (query.get('id') === 'harian') {
+      const path = Object.hasOwn(PATHS, query.get('jalur')) ? query.get('jalur') : 'snbt';
+      mountShell('tryout');
+      document.querySelector('h1').textContent = `Tantangan harian ${PATHS[path].name}`;
+      document.querySelector('#source').href = '../index.html';
+      const box = document.querySelector('#quiz');
+      quizKeys(box);
+      runQuiz(box, {questions: harian(path), onDone: () => set('sl_harian', today())});
+    } else {
+    const lesson = byId(query.get('id')) ?? byId('mtk10-bab1');
     document.querySelector('h1').textContent = `Latihan: ${lesson.title}`;
     document.querySelector('#source').href = lesson.href;
     quizPage(lesson.id);
+    }
   </script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 import {mountShell} from './shell.js';
 import {read, account} from './progress.js';
 import {MATKUL} from './prodi.js';
-import {PATHS, RUMPUN, pathFor, subjects, inPath, quizHref, cardsHref} from './lessons.js';
+import {PATHS, RUMPUN, COMBINED, pathFor, subjects, inPath, quizHref, cardsHref} from './lessons.js';
 import {stepsOf, TONES} from './ui.js';
 import {subjectIcon, icon} from './icons.js';
 import {url} from './paths.js';
@@ -11,7 +11,7 @@ import * as prefs from './prefs.js';
 
 const SKS = (m, l) => `${m.sks} SKS${m.prac ? `, praktikum 2 SKS` : ''}, ${l} modul`;
 
-const GROUPS = [['SMA', ['10', '11', '12']], ['Persiapan ujian', ['snbt', 'tka', 'skd']], ['Perguruan tinggi', ['kuliah', 'tro']]];
+const GROUPS = [['SMA', ['10', '11', '12']], ['Persiapan ujian', ['snbt', 'tka', 'skd', 'um']], ['Perguruan tinggi', ['kuliah', 'tro']]];
 
 export function hub(kind) {
   const drill = kind === 'tryout';
@@ -51,11 +51,17 @@ export function hub(kind) {
 
   function home() {
     const exams = drill ? `<div class="exams">
-      <a class="panel banner" href="${url('pages/tryout-snbt.html')}"><div><h2>Try out</h2><p>UTBK SNBT: 160 soal, 7 subtes.</p></div><span class="pill solid">Buka</span></a>
-      <a class="panel banner" href="${url('pages/tka.html')}"><div><h2>Try out TKA</h2><p>3 mapel wajib dan 2 pilihan.</p></div><span class="pill solid">Buka</span></a></div>` : '';
-    return exams + GROUPS.map(([label, keys], g) => `<h2>${label}</h2><div class="folders">${keys.map((k, i) => k === 'tka'
+      <a class="panel banner" href="${url('pages/tryout-snbt.html')}"><div><h2>Try out UTBK</h2><p>160 soal, 7 subtes.</p></div><span class="pill solid">Buka</span></a>
+      <a class="panel banner" href="${url('pages/tka.html')}"><div><h2>Try out TKA</h2><p>3 mapel wajib dan 2 pilihan.</p></div><span class="pill solid">Buka</span></a>
+      <a class="panel banner" href="${url('pages/tryout-skd.html')}"><div><h2>Try out SKD</h2><p>Kedinasan: 110 soal, 100 menit.</p></div><span class="pill solid">Buka</span></a></div>` : '';
+    const own = mine && !['tro', 'kuliah'].includes(mine)
+      ? `<h2>Untuk ${PATHS[mine].name}</h2><div class="folders">${subjects(mine).map((name, i) => {
+        const list = inPath(mine).filter(l => l.subject === name);
+        return folder(link(mine, name), TONES[i % TONES.length], subjectIcon(name), name, `${list.length} materi, ${done(list)} tuntas`);
+      }).join('')}</div>` : '';
+    return exams + own + GROUPS.map(([label, keys], g) => `<h2>${label}</h2><div class="folders">${keys.map((k, i) => k === 'tka'
       ? folder(url('pages/tka.html'), TONES[(g + i) % TONES.length], icon('test', true), 'TKA', 'Wajib dan pilihan', false)
-      : folder(link(k), TONES[(g + i) % TONES.length], icon(k === 'snbt' ? 'target' : k === 'skd' ? 'flag' : k === 'tro' ? 'atom' : 'cap', true), PATHS[k].name,
+      : folder(link(k), TONES[(g + i) % TONES.length], icon(k === 'snbt' ? 'target' : k === 'skd' ? 'flag' : k === 'um' ? 'atom' : k === 'tro' ? 'atom' : 'cap', true), PATHS[k].name,
         `${inPath(k).length} materi${k === mine ? ', tujuanmu' : ''}`, k === mine)).join('')}</div>`).join('');
   }
 
@@ -103,7 +109,7 @@ export function hub(kind) {
   function paint() {
     const words = $('#find').value.toLowerCase().trim().split(/\s+/).filter(Boolean);
     if (!words.length) { $('#view').innerHTML = view(); return; }
-    const scope = path ? inPath(path) : Object.keys(PATHS).flatMap(inPath);
+    const scope = path ? inPath(path) : Object.keys(PATHS).filter(k => !COMBINED[k]).flatMap(inPath);
     const found = scope.filter(l => (!rumpun || RUMPUN[rumpun].includes(l.subject)) && (!subject || l.subject === subject) && words.every(w => `${l.title} ${l.subject}`.toLowerCase().includes(w)));
     $('#view').innerHTML = found.length ? rows(found) : '<p>Tidak ketemu. Coba kata lain.</p>';
   }

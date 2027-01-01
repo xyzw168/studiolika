@@ -54,16 +54,19 @@ function menu(box, start) {
   const past = history();
   const [state, tone] = status();
   box.innerHTML = `
-    <h2 class="to-title">Try out reguler</h2>
+    ${get(SAVE, null) || past.length ? '' : `<div class="panel to-progress"><div class="dial" style="--p:0"><div><strong>0%</strong></div></div>
+      <div><span class="to-status">Belum dimulai</span><h2>${TRYOUTS[0].name}</h2><p>Subtes 1 dari ${SUBTESTS.length}, ${SUBTESTS[0].name}</p></div>
+      <button type="button" class="pill solid" id="begin">Mulai</button></div>`}
+    <h2 class="to-title">Pilih paket</h2>
     <div class="to-shelf">
-      <article class="to-card">${banner('SNBT 2027', 'Try out reguler', '#1')}
+      <article class="to-card">${banner('SNBT 2027', 'Try out UTBK', '#1')}
         <div class="to-info"><span class="to-status ${tone}">${state}</span><h3>${TRYOUTS[0].name}</h3><p>${META}</p><p>Bisa dikerjakan kapan saja.</p>
           <button type="button" class="pill solid" id="open">Lihat detail</button></div></article>
-      <article class="to-card">${banner('SNBT 2027', 'Try out reguler', '#2')}
+      <article class="to-card">${banner('SNBT 2027', 'Try out UTBK', '#2')}
         <div class="to-info"><span class="to-status">Akan datang</span><h3>Try Out #2</h3><p>${META}</p><p>Soalnya belum jadi.</p>
           <button type="button" class="pill ghost" disabled>Belum tersedia</button></div></article>
     </div>
-    ${past.length ? `<div class="panel past"><h2>Sudah dikerjakan</h2>${past.map((r, i) => `<button type="button" class="row-item" data-past="${i}"><span class="name"><strong>${safe(r.tryout)}</strong><small>${r.date}</small></span><b>${r.average}</b></button>`).join('')}</div>` : ''}
+    ${past.length ? `<div class="panel past"><h2>Sudah dikerjakan</h2>${past.map((r, i) => `<button type="button" class="row-item" data-past="${i}"><span class="name"><strong>${safe(r.tryout)}</strong><small>${r.date}</small><span class="bar" role="img" aria-label="Skor ${Number(r.average) || 0} dari 1000"><b style="width:${(Number(r.average) || 0) / 10}%"></b></span></span><b>${r.average}</b></button>`).join('')}</div>` : ''}
     <h2 class="to-title">Try out TKA</h2>
     <div class="to-shelf">
       <article class="to-card">${banner('SMA dan SMK', 'Try out TKA', '', 'tka')}
@@ -72,20 +75,22 @@ function menu(box, start) {
     </div>
     <div class="panel"><div class="split"><h2>Jurusan pilihanmu</h2><button type="button" class="pill ghost" id="edit">Ubah</button></div>
       <ol class="chosen">${choices().map(c => `<li><strong>${safe(c.prodi)}</strong><small>${safe(JENJANG[c.jenjang])}, ${safe(c.ptn)}</small></li>`).join('')}</ol></div>`;
+  box.querySelector('#begin')?.addEventListener('click', () => start.full(SUBTESTS.map(s => s.id)));
   box.querySelector('#open').addEventListener('click', () => detail(box, start));
   box.querySelector('#edit').addEventListener('click', () => pickProdi(box, () => menu(box, start)));
   box.querySelectorAll('[data-past]').forEach(b => b.addEventListener('click', () => sheet(box, past[b.dataset.past], () => menu(box, start))));
 }
 
 function detail(box, start) {
+  const best = get('sl_sub', {});
   box.innerHTML = `
     <div class="to-detail">
       <button type="button" class="back" id="list">Daftar try out</button>
-      ${banner('SNBT 2027', 'Try out reguler', '#1')}
+      ${banner('SNBT 2027', 'Try out UTBK', '#1')}
       <div class="panel"><h2>${TRYOUTS[0].name}</h2><p>7 subtes, ${META}. Soal mengikuti pola UTBK, bukan soal resmi.</p>
         <button type="button" class="pill solid" id="full">Mulai try out lengkap</button></div>
       <div class="panel to-subs"><h3>Atau kerjakan per subtes</h3>
-        ${SUBTESTS.map(s => `<button type="button" data-sub="${s.id}"><span><strong>${s.name}</strong><small>${s.count} soal, ${minutes(s.seconds)}</small></span><b>Mulai</b></button>`).join('')}</div>
+        ${SUBTESTS.map(s => `<button type="button" data-sub="${s.id}"><span><strong>${s.name}</strong><small>${s.count} soal, ${minutes(s.seconds)}${best[s.id] ? `. Skor terbaik ${Number(best[s.id])}` : ''}</small></span><b>${best[s.id] ? 'Ulangi' : 'Mulai'}</b></button>`).join('')}</div>
     </div>`;
   box.querySelector('#list').addEventListener('click', () => menu(box, start));
   box.querySelector('#full').addEventListener('click', () => start.full(SUBTESTS.map(s => s.id)));
@@ -113,6 +118,8 @@ function result(box, {done, parts, ok, total, number, again}) {
   }
   if (done.single) {
     const p = parts[0];
+    const best = get('sl_sub', {});
+    set('sl_sub', {...best, [p.s.id]: Math.max(scores[p.s.id], best[p.s.id] ?? 0)});
     box.innerHTML = `<div class="panel done"><h2>${p.s.name}</h2><p class="big-score">${scores[p.s.id]}</p><p>${ok} dari ${total} benar. Perkiraan skor 200 sampai 1000.</p>
       <button type="button" class="pill solid" id="again">Kembali ke awal</button></div>`;
     box.querySelector('#again').addEventListener('click', again);
@@ -124,6 +131,8 @@ function result(box, {done, parts, ok, total, number, again}) {
     average: Math.round(parts.reduce((a, p) => a + scores[p.s.id], 0) / parts.length), right: ok, total};
   set('sl_hasil', [r, ...history()].slice(0, 5));
   sheet(box, r, again);
+  const weak = parts.map(p => p.s).sort((a, b) => scores[a.id] - scores[b.id])[0];
+  box.insertAdjacentHTML('beforeend', `<a class="panel banner no-print" href="${url(`pages/materi.html?jalur=snbt&mapel=${encodeURIComponent(weak.name)}`)}"><div><h2>Fokus berikutnya: ${weak.name}</h2><p>Skor paling rendah, ${scores[weak.id]}. Buka materinya.</p></div><span class="pill solid">Buka</span></a>`);
 }
 
 runExam({save: SAVE, quizId: TRYOUTS[0].id, word: 'subtes', subs: SUBTESTS, bank, result,

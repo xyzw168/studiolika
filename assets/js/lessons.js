@@ -25,9 +25,18 @@ export const PATHS = {
   '11': {name: 'Kelas 11', note: 'Pendalaman'},
   '12': {name: 'Kelas 12', note: 'Menuju kelulusan'},
   snbt: {name: 'SNBT', note: 'Latihan UTBK 2027'},
-  skd: {name: 'SKD', note: 'Latihan CPNS'},
+  skd: {name: 'SKD Kedinasan', note: 'Seleksi sekolah kedinasan'},
   tro: {name: 'TRO', note: 'Teknologi Rekayasa Otomasi'},
   kuliah: {name: 'Kuliah umum', note: 'Matkul dasar lintas prodi'},
+  tka: {name: 'TKA', note: 'Tes Kemampuan Akademik'},
+  um: {name: 'Ujian Mandiri', note: 'Bekal dari materi SNBT dan kelas 12'},
+};
+
+// Jalur gabungan tidak punya materi sendiri, hanya mengumpulkan dari jalur lain.
+const TKA_MAPEL = ['Bahasa Indonesia', 'Matematika', 'Bahasa Inggris', 'Fisika', 'Kimia', 'Biologi'];
+export const COMBINED = {
+  tka: l => ['10', '11', '12'].includes(l.path) && TKA_MAPEL.includes(l.subject),
+  um: l => ['snbt', '12'].includes(l.path),
 };
 
 const old = (n, title) => {
@@ -41,7 +50,7 @@ export const LESSONS = [old(1, 'Eksponen dan Logaritma'), old(2, 'Barisan dan De
   .map(l => ({href: url(`pages/belajar.html?id=${l.id}`), ...l}));
 
 export const byId = id => LESSONS.find(l => l.id === id);
-export const inPath = path => LESSONS.filter(l => l.path === path);
+export const inPath = path => LESSONS.filter(COMBINED[path] ?? (l => l.path === path));
 export const subjects = path => [...new Set(inPath(path).map(l => l.subject))];
 export const quizHref = l => url(`pages/kuis.html?id=${l.id}`);
 export const cardsHref = l => url(`pages/kartu.html?id=${l.id}`);
