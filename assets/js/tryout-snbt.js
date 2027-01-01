@@ -4,6 +4,7 @@ import {SUBTESTS, TRYOUTS, bank, score} from './utbk-data.js';
 import {PTN, JENJANG, PRODI_LIST, checkChoices} from './ptn.js';
 import {card} from './hasil.js';
 import {account, today} from './progress.js';
+import {url} from './paths.js';
 import {get, set} from './prefs.js';
 
 const choices = () => get('sl_prodi', []);
@@ -39,23 +40,57 @@ function pickProdi(box, done) {
   });
 }
 
-function menu(box, {full, single}) {
+const SAVE = 'sl_utbk_p02';
+const META = '3 jam 15 menit, 160 soal';
+const banner = (label, name, no, tone = '') => `<div class="to-banner ${tone}"><small>${label}</small><strong>${name}</strong>${no ? `<b>${no}</b>` : ''}<img src="${url('assets/img/maskot.webp')}" width="600" height="600" alt=""></div>`;
+
+// Status dibaca dari data di perangkat ini saja.
+function status() {
+  if (get(SAVE, null)) return ['Sedang dikerjakan', 'live'];
+  return history().length ? ['Sudah dikerjakan', ''] : ['Tersedia', ''];
+}
+
+function menu(box, start) {
   const past = history();
+  const [state, tone] = status();
   box.innerHTML = `
-    <div class="panel"><div class="split"><h2>Pilihanmu</h2><button type="button" class="pill ghost" id="edit">Ubah</button></div>
-      <ol class="chosen">${choices().map(c => `<li><strong>${safe(c.prodi)}</strong><small>${safe(JENJANG[c.jenjang])}, ${safe(c.ptn)}</small></li>`).join('')}</ol></div>
-    <div class="panel sim">
-      <h2>Pilih try out</h2>
-      ${TRYOUTS.map(t => `<button type="button" class="sim-full" data-try="${t.id}"><strong>${t.name}</strong><span>7 subtes, 160 soal, 195 menit</span></button>`).join('')}
-      <h3>Latihan per subtes</h3>
-      <div class="sim-grid">${SUBTESTS.map(s => `<button type="button" data-sub="${s.id}"><strong>${s.code}</strong><span>${s.name}</span><small>${s.count} soal, ${minutes(s.seconds)}</small></button>`).join('')}</div>
-      <p class="hint">Soal mengikuti pola UTBK, bukan soal resmi.</p>
+    <h2 class="to-title">Try out reguler</h2>
+    <div class="to-shelf">
+      <article class="to-card">${banner('SNBT 2027', 'Try out reguler', '#1')}
+        <div class="to-info"><span class="to-status ${tone}">${state}</span><h3>${TRYOUTS[0].name}</h3><p>${META}</p><p>Bisa dikerjakan kapan saja.</p>
+          <button type="button" class="pill solid" id="open">Lihat detail</button></div></article>
+      <article class="to-card">${banner('SNBT 2027', 'Try out reguler', '#2')}
+        <div class="to-info"><span class="to-status">Akan datang</span><h3>Try Out #2</h3><p>${META}</p><p>Soalnya belum jadi.</p>
+          <button type="button" class="pill ghost" disabled>Belum tersedia</button></div></article>
     </div>
-    ${past.length ? `<div class="panel past"><h2>Hasil sebelumnya</h2>${past.map((r, i) => `<button type="button" class="row-item" data-past="${i}"><span class="name"><strong>${safe(r.tryout)}</strong><small>${r.date}</small></span><b>${r.average}</b></button>`).join('')}</div>` : ''}`;
-  box.querySelector('#edit').addEventListener('click', () => pickProdi(box, () => menu(box, {full, single})));
-  box.querySelectorAll('[data-try]').forEach(b => b.addEventListener('click', () => full(SUBTESTS.map(s => s.id))));
-  box.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => single(b.dataset.sub)));
-  box.querySelectorAll('[data-past]').forEach(b => b.addEventListener('click', () => sheet(box, past[b.dataset.past], () => menu(box, {full, single}))));
+    ${past.length ? `<div class="panel past"><h2>Sudah dikerjakan</h2>${past.map((r, i) => `<button type="button" class="row-item" data-past="${i}"><span class="name"><strong>${safe(r.tryout)}</strong><small>${r.date}</small></span><b>${r.average}</b></button>`).join('')}</div>` : ''}
+    <h2 class="to-title">Try out TKA</h2>
+    <div class="to-shelf">
+      <article class="to-card">${banner('SMA dan SMK', 'Try out TKA', '', 'tka')}
+        <div class="to-info"><h3>Tes Kemampuan Akademik</h3><p>Pilih mapel wajib dan pilihanmu.</p>
+          <a class="pill solid" href="tka.html">Buka TKA</a></div></article>
+    </div>
+    <div class="panel"><div class="split"><h2>Jurusan pilihanmu</h2><button type="button" class="pill ghost" id="edit">Ubah</button></div>
+      <ol class="chosen">${choices().map(c => `<li><strong>${safe(c.prodi)}</strong><small>${safe(JENJANG[c.jenjang])}, ${safe(c.ptn)}</small></li>`).join('')}</ol></div>`;
+  box.querySelector('#open').addEventListener('click', () => detail(box, start));
+  box.querySelector('#edit').addEventListener('click', () => pickProdi(box, () => menu(box, start)));
+  box.querySelectorAll('[data-past]').forEach(b => b.addEventListener('click', () => sheet(box, past[b.dataset.past], () => menu(box, start))));
+}
+
+function detail(box, start) {
+  box.innerHTML = `
+    <div class="to-detail">
+      <button type="button" class="back" id="list">Daftar try out</button>
+      ${banner('SNBT 2027', 'Try out reguler', '#1')}
+      <div class="panel"><h2>${TRYOUTS[0].name}</h2><p>7 subtes, ${META}. Soal mengikuti pola UTBK, bukan soal resmi.</p>
+        <button type="button" class="pill solid" id="full">Mulai try out lengkap</button></div>
+      <div class="panel to-subs"><h3>Atau kerjakan per subtes</h3>
+        ${SUBTESTS.map(s => `<button type="button" data-sub="${s.id}"><span><strong>${s.name}</strong><small>${s.count} soal, ${minutes(s.seconds)}</small></span><b>Mulai</b></button>`).join('')}</div>
+    </div>`;
+  box.querySelector('#list').addEventListener('click', () => menu(box, start));
+  box.querySelector('#full').addEventListener('click', () => start.full(SUBTESTS.map(s => s.id)));
+  box.querySelectorAll('[data-sub]').forEach(b => b.addEventListener('click', () => start.single(b.dataset.sub)));
+  scrollTo(0, 0);
 }
 
 function sheet(box, r, back) {
@@ -91,6 +126,6 @@ function result(box, {done, parts, ok, total, number, again}) {
   sheet(box, r, again);
 }
 
-runExam({save: 'sl_utbk_p02', quizId: TRYOUTS[0].id, word: 'subtes', subs: SUBTESTS, bank, result,
+runExam({save: SAVE, quizId: TRYOUTS[0].id, word: 'subtes', subs: SUBTESTS, bank, result,
   title: 'TRY OUT UTBK', subtitle: 'Seleksi Nasional Berdasarkan Tes',
   intro(box, start) { choices().length ? menu(box, start) : pickProdi(box, () => menu(box, start)); }});
