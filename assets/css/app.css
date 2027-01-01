@@ -283,8 +283,8 @@ button.choice { border-radius: 20px; min-height: 50px; }
 .score.ok { background: var(--green); color: var(--ink); }
 #drills { display: grid; gap: 10px; }
 .banner { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; background: var(--peach); }
-.start + .panel table, #quiz table { width: 100%; border-collapse: collapse; }
-#quiz th, #quiz td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
+.start + .panel table, :where(#quiz) table { width: 100%; border-collapse: collapse; }
+:where(#quiz) th, :where(#quiz) td { text-align: left; padding: 6px 4px; border-bottom: 1px solid var(--line); }
 @media (max-width: 860px) {
   .reader { grid-template-columns: minmax(0, 1fr); }
   .toc { position: static; display: flex; flex-wrap: wrap; }
@@ -586,15 +586,7 @@ body.exam .to-top, body.exam main > h1, body.exam main > .back { display: none; 
 /* Simulasi ujian: tata letaknya meniru layar ujian berbasis komputer. */
 :root { --cbt-bg: #eef1f6; --cbt-card: #fff; --cbt-line: #d5dbe6; --cbt-ink: #1d2738; --cbt-soft: #5f6c85; --cbt-title: #1e3a8a; --cbt-blue: #1f3fae; }
 :root[data-theme="dark"] { --cbt-bg: #10131a; --cbt-card: #181d27; --cbt-line: #2d3546; --cbt-ink: #eef1f8; --cbt-soft: #a7b0c4; --cbt-title: #b3c3ff; --cbt-blue: #3f5fd0; }
-.sim, .mode-head, .mode-card { width: 100%; max-width: 720px; margin-inline: auto; }
-.sim { display: grid; gap: 10px; text-align: center; }
-.sim h2, .sim h3, .sim p { margin: 0; }
-.sim-full { display: grid; gap: 4px; padding: 16px; border: 0; border-radius: 14px; background: #15803d; color: #fff; font: 400 15px var(--font); cursor: pointer; }
-.sim-full strong { font-size: 20px; }
-.sim-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-.sim-grid button { display: grid; gap: 2px; padding: 12px 8px; border-radius: 14px; border: 2px solid var(--cbt-line); background: var(--cbt-card); color: var(--cbt-soft); font: 400 13px var(--font); cursor: pointer; min-width: 0; }
-.sim-grid button:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.sim-grid strong { color: var(--cbt-title); font-size: 19px; }
+.mode-head, .mode-card { width: 100%; max-width: 720px; margin-inline: auto; }
 .mode-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .mode-head h2 { margin: 0; }
 .mode-card ul { padding-left: 20px; line-height: 1.7; }
@@ -717,3 +709,32 @@ nav .extra svg { width: 20px; height: 20px; flex: none; }
 .stimulus table.kotak { display: table; width: auto; margin: 8px auto; }
 .stimulus table.kotak td { width: 38px; height: 38px; padding: 0; text-align: center; font-weight: 700; }
 .stimulus table.kotak td.isi { background: currentColor; }
+/* Rak try out dan halaman isi try out */
+.to-title { margin: 8px 0 0; font-size: 22px; }
+.to-shelf { display: grid; grid-auto-flow: column; grid-auto-columns: min(300px, 84%); gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; }
+.to-card { display: flex; flex-direction: column; overflow: hidden; scroll-snap-align: start; border: 1px solid var(--line); border-radius: 22px; background: var(--side); min-width: 0; }
+.to-banner { position: relative; display: grid; align-content: center; justify-items: start; gap: 4px; min-height: 150px; padding: 18px 120px 18px 18px; background: linear-gradient(135deg, #ffd9ea, #d9f4c7); color: #1d231b; }
+.to-banner small { font-weight: 700; } .to-banner strong { font-size: 26px; line-height: 1.1; }
+.to-banner b { padding: 3px 10px; border-radius: 8px; background: #1d231b; color: #fff; font-size: 13px; }
+.to-banner img { position: absolute; right: 2px; bottom: 0; width: 125px; height: 125px; object-fit: contain; }
+.to-banner.tka { background: linear-gradient(135deg, #dcd8ff, #c9ecff); }
+.to-info { display: flex; flex: 1; flex-direction: column; align-items: flex-start; gap: 8px; padding: 16px; }
+.to-info h3 { margin: 0; font-size: 18px; } .to-info p { margin: 0; color: var(--muted); font-size: 14px; }
+.to-info .pill { align-self: stretch; margin-top: auto; text-decoration: none; }
+.to-status { padding: 4px 12px; border-radius: 99px; background: var(--folder); font-size: 13px; font-weight: 700; }
+.to-status.live { background: #ffe1e1; color: #a51d1d; }
+.to-detail { display: grid; gap: 14px; width: 100%; max-width: 720px; margin-inline: auto; }
+.to-detail .back { border: 1px solid var(--line); cursor: pointer; font-family: var(--font); }
+.to-detail .to-banner { border-radius: 22px; }
+.to-subs { padding: 6px 0; } .to-subs h3 { margin: 10px 16px 6px; }
+.to-subs button { display: flex; justify-content: space-between; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 10px 16px; border: 0; border-top: 1px solid var(--line); background: none; color: var(--ink); font: 400 14px var(--font); text-align: left; cursor: pointer; }
+.to-subs small { display: block; color: var(--muted); } .to-subs b { flex: none; font-size: 13px; }
+.to-detail .panel:not(.to-subs) { display: grid; justify-items: start; gap: 10px; } .to-detail .panel h2, .to-detail .panel p { margin: 0; }
+/* Seperti di kertas: putih dengan blok hitam, juga di mode gelap */
+.stimulus table.kotak { background: #fff; color: #111; }
+.stimulus table.kotak td { border: 1.5px solid #111; text-align: center; vertical-align: middle; }
+.stimulus table.kotak td.isi { background: #111; }
+/* Tabel lebar digeser di dalam kotaknya, tidak melebarkan halaman */
+.cbt-main { grid-template-columns: minmax(0, 1fr); }
+.stimulus { min-width: 0; }
+.stimulus table:not(.kotak) th, .stimulus table:not(.kotak) td { padding: 6px; }
