@@ -44,7 +44,8 @@ function intro() {
   const saved = get(SAVE, null);
   const past = result ? [] : read().quizzes.filter(q => q.id === quizId).slice(-5).reverse();
   box.innerHTML = `
-    ${saved ? `<div class="panel resume"><p><strong>Ada try out yang belum selesai.</strong> Waktunya terus berjalan.</p>
+    ${saved ? `<div class="panel resume"><div class="to-progress"><div class="dial" style="--p:${Math.round(saved.at / saved.ids.length * 100)}"><div><strong>${Math.round(saved.at / saved.ids.length * 100)}%</strong></div></div>
+      <div><h2>Belum selesai</h2><p>${Word} ${saved.at + 1} dari ${saved.ids.length}, ${subs.find(s => s.id === saved.ids[saved.at])?.name ?? ''}. ${saved.ends ? 'Waktunya terus berjalan.' : ''}</p></div></div>
       <div class="row"><button type="button" class="pill solid" id="resume">Lanjutkan</button><button type="button" class="pill ghost" id="drop">Hapus</button></div></div>` : ''}
     <div id="setup" class="view"></div>
     ${past.length ? `<div class="panel"><h2>Hasil sebelumnya</h2>${past.map(q => `<p>${q.date}: skor ${Number(q.score) || 0}</p>`).join('')}</div>` : ''}`;
@@ -228,6 +229,17 @@ function finish() {
   scrollTo(0, 0);
 }
 
+// Papan ketik: A sampai E atau 1 sampai 5 memilih jawaban, panah kiri dan kanan pindah soal.
+addEventListener('keydown', e => {
+  if (!run?.ends || e.ctrlKey || e.metaKey || e.altKey || document.querySelector('dialog[open]') || e.target.matches('input, textarea, select')) return;
+  const key = e.key.toLowerCase();
+  const pickAt = key.length === 1 ? Math.max('abcde'.indexOf(key), '12345'.indexOf(key)) : -1;
+  if (pickAt >= 0) box.querySelector(`.opt[data-j="${pickAt}"]`)?.click();
+  else if (key === 'arrowleft') box.querySelector('#prev')?.click();
+  else if (key === 'arrowright' && run.no + 1 < questions().length) box.querySelector('#next')?.click();
+  else return;
+  e.preventDefault();
+});
 addEventListener('beforeunload', e => { if (run?.ends) e.preventDefault(); });
 intro();
 }

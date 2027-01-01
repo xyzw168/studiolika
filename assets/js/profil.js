@@ -4,6 +4,7 @@ import {PATHS, pathFor} from './lessons.js';
 import {url} from './paths.js';
 import {toast} from './polish.js';
 import * as prefs from './prefs.js';
+import {installPanel} from './pasang.js';
 import {firebaseConfig} from './firebase-config.js';
 
 mountShell('profil');
@@ -59,3 +60,4 @@ $('#logout')?.addEventListener('click', async () => {
 });
 paintHead(bio());
 paintGoal();
+installPanel(document.querySelector('.profile').appendChild(Object.assign(document.createElement('section'), {className: 'panel install'})));

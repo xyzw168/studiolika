@@ -67,7 +67,10 @@ function paintPath() {
   const tiles = [
     ['green', 'test', 'Kuis cepat', `${next.quiz.length} soal ${next.subject}`, quizHref(next)],
     ['lilac', 'cards', 'Kartu hafalan', 'Balik kartu, ingat inti', cardsHref(next)],
-    ...(path === 'snbt' ? [['peach', 'chart', 'Try out', 'Berwaktu, dibahas di akhir', url('pages/tryout-snbt.html')]] : []),
+    ['pink', 'target', 'Tantangan harian', prefs.get('sl_harian', '') === now ? 'Sudah dikerjakan hari ini' : '5 soal baru tiap hari', url(`pages/kuis.html?id=harian&jalur=${path}`)],
+    ...(path === 'skd' ? [['peach', 'chart', 'Try out SKD', '110 soal, 100 menit', url('pages/tryout-skd.html')]] : []),
+    ...(['snbt', 'um'].includes(path) ? [['peach', 'chart', 'Try out UTBK', 'Berwaktu, dibahas di akhir', url('pages/tryout-snbt.html')]] : []),
+    ...(['tka', '12'].includes(path) ? [['peach', 'chart', 'Try out TKA', 'Wajib dan pilihan', url('pages/tka.html')]] : []),
   ];
   $('#quick').innerHTML = tiles.map(tile).join('');
   $('#subjects').innerHTML = subjectFolders(state, path, subjects(path));
