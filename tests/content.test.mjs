@@ -21,3 +21,15 @@ test('setiap materi lengkap dan kunci jawabannya sah', () => {
     }
   }
 });
+
+test('materi lengkap SNBT: semua terpasang, soal HOTS sah', async () => {
+  const {default: dalam} = await import('../assets/js/dalam.js');
+  const {LESSONS, inPath} = await import('../assets/js/lessons.js');
+  assert.deepEqual(Object.keys(dalam).sort(), inPath('snbt').map(l => l.id).sort());
+  for (const [id, d] of Object.entries(dalam)) {
+    assert.equal(LESSONS.find(l => l.id === id).sections, d.sections, id);
+    assert.ok(d.sections.length >= 5 && new Set(d.sections.map(s => s.h)).size === d.sections.length, id);
+    assert.equal(d.quiz.length, 8, id);
+    for (const q of d.quiz) assert.ok(q.why && q.o.length === 5 && new Set(q.o).size === 5 && q.o[q.k], `${id}: ${q.q}`);
+  }
+});

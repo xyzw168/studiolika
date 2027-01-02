@@ -11,6 +11,7 @@ import kuliah from './content/kuliah.js';
 import snbt from './content/snbt.js';
 import snbt2 from './content/snbt2.js';
 import skd from './content/skd.js';
+import dalam from './dalam.js';
 
 export const RUMPUN = {
   'Wajib umum': ['Pancasila', 'Kewarganegaraan', 'Menulis Akademik'],
@@ -47,7 +48,9 @@ const old = (n, title) => {
 
 export const LESSONS = [old(1, 'Eksponen dan Logaritma'), old(2, 'Barisan dan Deret'),
   ...k10, ...k11, ...k12, ...snbt, ...snbt2, ...skd, ...kuliah, ...otomasi2, ...otomasi1]
-  .map(l => ({href: url(`pages/belajar.html?id=${l.id}`), ...l}));
+  .map(l => ({href: url(`pages/belajar.html?id=${l.id}`), ...l}))
+  // Materi SNBT memakai bagian dan soal versi lengkap dari dalam.js.
+  .map(l => dalam[l.id] ? {...l, minutes: l.minutes + 25, sections: dalam[l.id].sections, quiz: dalam[l.id].quiz} : l);
 
 export const byId = id => LESSONS.find(l => l.id === id);
 export const inPath = path => LESSONS.filter(COMBINED[path] ?? (l => l.path === path));

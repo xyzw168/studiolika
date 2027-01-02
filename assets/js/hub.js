@@ -50,10 +50,16 @@ export function hub(kind) {
   };
 
   function home() {
-    const exams = drill ? `<div class="exams">
-      <a class="panel banner" href="${url('pages/tryout-snbt.html')}"><div><h2>Try out UTBK</h2><p>160 soal, 7 subtes.</p></div><span class="pill solid">Buka</span></a>
-      <a class="panel banner" href="${url('pages/tka.html')}"><div><h2>Try out TKA</h2><p>3 mapel wajib dan 2 pilihan.</p></div><span class="pill solid">Buka</span></a>
-      <a class="panel banner" href="${url('pages/tryout-skd.html')}"><div><h2>Try out SKD</h2><p>Kedinasan: 110 soal, 100 menit.</p></div><span class="pill solid">Buka</span></a></div>` : '';
+    const exam = (page, tone, label, name, meta, saved) => `<article class="to-card">
+      <div class="to-banner ${tone}"><small>${label}</small><strong>${name}</strong><img src="${url('assets/img/maskot.webp')}" width="600" height="600" alt=""></div>
+      <div class="to-info"><span class="to-status ${prefs.get(saved, null) ? 'live' : ''}">${prefs.get(saved, null) ? 'Sedang dikerjakan' : 'Tersedia'}</span><p>${meta}</p>
+        <a class="pill solid" href="${url(page)}">${prefs.get(saved, null) ? 'Lanjutkan' : 'Lihat detail'}</a></div></article>`;
+    const cards = [
+      [['snbt', 'um'], exam('pages/tryout-snbt.html', '', 'SNBT 2027', 'Try out UTBK', '160 soal, 7 subtes, 195 menit', 'sl_utbk_p02')],
+      [['tka'], exam('pages/tka.html', 'tka', 'SMA dan SMK', 'Try out TKA', '3 mapel wajib dan 2 pilihan', 'sl_tka')],
+      [['skd'], exam('pages/tryout-skd.html', 'skd', 'Sekolah kedinasan', 'Try out SKD', '110 soal, 100 menit', 'sl_skd_run')],
+    ].sort((a, b) => b[0].includes(mine) - a[0].includes(mine));
+    const exams = drill ? `<h2>Try out</h2><div class="to-shelf">${cards.map(c => c[1]).join('')}</div>` : '';
     const own = mine && !['tro', 'kuliah'].includes(mine)
       ? `<h2>Untuk ${PATHS[mine].name}</h2><div class="folders">${subjects(mine).map((name, i) => {
         const list = inPath(mine).filter(l => l.subject === name);

@@ -773,3 +773,15 @@ nav .extra svg { width: 20px; height: 20px; flex: none; }
 h2 + #quiz { margin-inline: 0; }
 .groups small { color: var(--muted); }
 .install ul { padding-left: 18px; display: grid; gap: 6px; } .install h2 { margin-bottom: 8px; } .install p { margin-bottom: 10px; }
+.to-banner.skd { background: linear-gradient(135deg, #ffe4bd, #ffd9ea); }
+.hub .to-shelf { flex: none; grid-auto-columns: minmax(min(260px, 84%), 1fr); }
+.materi section table { max-width: 100%; }
+/* Tabel di dalam soal: angka tidak boleh patah, geser kalau sempit. */
+.stimulus { overflow-x: auto; }
+#quiz .stimulus td { white-space: nowrap; }
+@media (max-width: 760px) {
+  #quiz .stimulus th, #quiz .stimulus td { padding: 4px 6px; font-size: .85rem; }
+  .hub .to-shelf { grid-auto-flow: row; grid-template-columns: minmax(0, 1fr); overflow: visible; }
+  .hub .to-banner { min-height: 104px; }
+  .hub .to-banner img { width: 96px; height: 96px; }
+}
